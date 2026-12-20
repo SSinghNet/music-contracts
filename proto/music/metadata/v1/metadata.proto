@@ -118,6 +118,7 @@ message Edition {
   string barcode = 5;
   repeated Label labels = 6;
   repeated Medium media = 7;
+  string disambiguation = 8;
 }
 
 message Label {
@@ -222,6 +223,7 @@ message GetArtistResponse {
 
 message GetReleaseRequest {
   string id = 1;
+  string edition_id = 2;
 }
 
 message GetReleaseResponse {
@@ -257,4 +259,6 @@ message ReleaseMatch {
   ReleaseSummary release = 1;
   double confidence = 2;
   string recording_id = 3;
+  string edition_id = 4;
+  string edition_note = 5;
 }

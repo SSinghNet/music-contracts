@@ -635,16 +635,17 @@ func (x *Release) GetUnavailableSources() []Source {
 }
 
 type Edition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Date          *date.Date             `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
-	Country       string                 `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
-	Barcode       string                 `protobuf:"bytes,5,opt,name=barcode,proto3" json:"barcode,omitempty"`
-	Labels        []*Label               `protobuf:"bytes,6,rep,name=labels,proto3" json:"labels,omitempty"`
-	Media         []*Medium              `protobuf:"bytes,7,rep,name=media,proto3" json:"media,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title          string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Date           *date.Date             `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
+	Country        string                 `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
+	Barcode        string                 `protobuf:"bytes,5,opt,name=barcode,proto3" json:"barcode,omitempty"`
+	Labels         []*Label               `protobuf:"bytes,6,rep,name=labels,proto3" json:"labels,omitempty"`
+	Media          []*Medium              `protobuf:"bytes,7,rep,name=media,proto3" json:"media,omitempty"`
+	Disambiguation string                 `protobuf:"bytes,8,opt,name=disambiguation,proto3" json:"disambiguation,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Edition) Reset() {
@@ -724,6 +725,13 @@ func (x *Edition) GetMedia() []*Medium {
 		return x.Media
 	}
 	return nil
+}
+
+func (x *Edition) GetDisambiguation() string {
+	if x != nil {
+		return x.Disambiguation
+	}
+	return ""
 }
 
 type Label struct {
@@ -1721,6 +1729,7 @@ func (x *GetArtistResponse) GetArtist() *Artist {
 type GetReleaseRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	EditionId     string                 `protobuf:"bytes,2,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1758,6 +1767,13 @@ func (*GetReleaseRequest) Descriptor() ([]byte, []int) {
 func (x *GetReleaseRequest) GetId() string {
 	if x != nil {
 		return x.Id
+	}
+	return ""
+}
+
+func (x *GetReleaseRequest) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
 	}
 	return ""
 }
@@ -2059,6 +2075,8 @@ type ReleaseMatch struct {
 	Release       *ReleaseSummary        `protobuf:"bytes,1,opt,name=release,proto3" json:"release,omitempty"`
 	Confidence    float64                `protobuf:"fixed64,2,opt,name=confidence,proto3" json:"confidence,omitempty"`
 	RecordingId   string                 `protobuf:"bytes,3,opt,name=recording_id,json=recordingId,proto3" json:"recording_id,omitempty"`
+	EditionId     string                 `protobuf:"bytes,4,opt,name=edition_id,json=editionId,proto3" json:"edition_id,omitempty"`
+	EditionNote   string                 `protobuf:"bytes,5,opt,name=edition_note,json=editionNote,proto3" json:"edition_note,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2114,6 +2132,20 @@ func (x *ReleaseMatch) GetRecordingId() string {
 	return ""
 }
 
+func (x *ReleaseMatch) GetEditionId() string {
+	if x != nil {
+		return x.EditionId
+	}
+	return ""
+}
+
+func (x *ReleaseMatch) GetEditionNote() string {
+	if x != nil {
+		return x.EditionNote
+	}
+	return ""
+}
+
 var File_music_metadata_v1_metadata_proto protoreflect.FileDescriptor
 
 const file_music_metadata_v1_metadata_proto_rawDesc = "" +
@@ -2157,7 +2189,7 @@ const file_music_metadata_v1_metadata_proto_rawDesc = "" +
 	"\x06rating\x18\f \x01(\v2\x19.music.metadata.v1.RatingR\x06rating\x12J\n" +
 	"\x0flistening_stats\x18\r \x01(\v2!.music.metadata.v1.ListeningStatsR\x0elisteningStats\x124\n" +
 	"\aedition\x18\x0e \x01(\v2\x1a.music.metadata.v1.EditionR\aedition\x12J\n" +
-	"\x13unavailable_sources\x18\x0f \x03(\x0e2\x19.music.metadata.v1.SourceR\x12unavailableSources\"\xed\x01\n" +
+	"\x13unavailable_sources\x18\x0f \x03(\x0e2\x19.music.metadata.v1.SourceR\x12unavailableSources\"\x95\x02\n" +
 	"\aEdition\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12%\n" +
@@ -2165,7 +2197,8 @@ const file_music_metadata_v1_metadata_proto_rawDesc = "" +
 	"\acountry\x18\x04 \x01(\tR\acountry\x12\x18\n" +
 	"\abarcode\x18\x05 \x01(\tR\abarcode\x120\n" +
 	"\x06labels\x18\x06 \x03(\v2\x18.music.metadata.v1.LabelR\x06labels\x12/\n" +
-	"\x05media\x18\a \x03(\v2\x19.music.metadata.v1.MediumR\x05media\"R\n" +
+	"\x05media\x18\a \x03(\v2\x19.music.metadata.v1.MediumR\x05media\x12&\n" +
+	"\x0edisambiguation\x18\b \x01(\tR\x0edisambiguation\"R\n" +
 	"\x05Label\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
@@ -2236,9 +2269,11 @@ const file_music_metadata_v1_metadata_proto_rawDesc = "" +
 	"\x10GetArtistRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"F\n" +
 	"\x11GetArtistResponse\x121\n" +
-	"\x06artist\x18\x01 \x01(\v2\x19.music.metadata.v1.ArtistR\x06artist\"#\n" +
+	"\x06artist\x18\x01 \x01(\v2\x19.music.metadata.v1.ArtistR\x06artist\"B\n" +
 	"\x11GetReleaseRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"J\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"edition_id\x18\x02 \x01(\tR\teditionId\"J\n" +
 	"\x12GetReleaseResponse\x124\n" +
 	"\arelease\x18\x01 \x01(\v2\x1a.music.metadata.v1.ReleaseR\arelease\"\xaa\x01\n" +
 	"\x19ListArtistReleasesRequest\x12\x1b\n" +
@@ -2260,13 +2295,16 @@ const file_music_metadata_v1_metadata_proto_rawDesc = "" +
 	"\x05match\x18\x01 \x01(\v2\x1f.music.metadata.v1.ReleaseMatchR\x05match\x12?\n" +
 	"\n" +
 	"candidates\x18\x02 \x03(\v2\x1f.music.metadata.v1.ReleaseMatchR\n" +
-	"candidates\"\x8e\x01\n" +
+	"candidates\"\xd0\x01\n" +
 	"\fReleaseMatch\x12;\n" +
 	"\arelease\x18\x01 \x01(\v2!.music.metadata.v1.ReleaseSummaryR\arelease\x12\x1e\n" +
 	"\n" +
 	"confidence\x18\x02 \x01(\x01R\n" +
 	"confidence\x12!\n" +
-	"\frecording_id\x18\x03 \x01(\tR\vrecordingId*Z\n" +
+	"\frecording_id\x18\x03 \x01(\tR\vrecordingId\x12\x1d\n" +
+	"\n" +
+	"edition_id\x18\x04 \x01(\tR\teditionId\x12!\n" +
+	"\fedition_note\x18\x05 \x01(\tR\veditionNote*Z\n" +
 	"\n" +
 	"EntityType\x12\x1b\n" +
 	"\x17ENTITY_TYPE_UNSPECIFIED\x10\x00\x12\x16\n" +
