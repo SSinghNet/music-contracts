@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            tools/go.sum
+      - name: Check for comments
+        run: |
+          if grep -rnE '(^|[[:space:]])//|/\*' --include='*.proto' proto; then
+            exit 1
+          fi
+      - name: Lint
+        run: go tool -modfile=tools/go.mod buf lint
+      - name: Check formatting
+        run: go tool -modfile=tools/go.mod buf format -d --exit-code
+      - name: Check for breaking changes
+        run: |
+          if git cat-file -e "$BASE_REF:buf.yaml" 2>/dev/null; then
+            go tool -modfile=tools/go.mod buf breaking --against ".git#ref=$BASE_REF"
+          fi
+      - name: Check generated code
+        run: |
+          go tool -modfile=tools/go.mod buf generate
+          test -z "$(git status --porcelain)"
+      - name: Vet
+        run: go vet ./...

@@ -1,0 +1,260 @@
+syntax = "proto3";
+
+package music.metadata.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/duration.proto";
+import "google/type/date.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/metadata/v1;metadatav1";
+
+service MetadataService {
+  rpc Search(SearchRequest) returns (SearchResponse) {
+    option (google.api.http) = {get: "/v1/search"};
+  }
+
+  rpc GetArtist(GetArtistRequest) returns (GetArtistResponse) {
+    option (google.api.http) = {get: "/v1/artists/{id}"};
+  }
+
+  rpc GetRelease(GetReleaseRequest) returns (GetReleaseResponse) {
+    option (google.api.http) = {get: "/v1/releases/{id}"};
+  }
+
+  rpc ListArtistReleases(ListArtistReleasesRequest) returns (ListArtistReleasesResponse) {
+    option (google.api.http) = {get: "/v1/artists/{artist_id}/releases"};
+  }
+
+  rpc MatchRelease(MatchReleaseRequest) returns (MatchReleaseResponse) {
+    option (google.api.http) = {
+      post: "/v1/releases:match"
+      body: "*"
+    };
+  }
+}
+
+enum EntityType {
+  ENTITY_TYPE_UNSPECIFIED = 0;
+  ENTITY_TYPE_ARTIST = 1;
+  ENTITY_TYPE_RELEASE = 2;
+}
+
+enum ArtistType {
+  ARTIST_TYPE_UNSPECIFIED = 0;
+  ARTIST_TYPE_PERSON = 1;
+  ARTIST_TYPE_GROUP = 2;
+  ARTIST_TYPE_ORCHESTRA = 3;
+  ARTIST_TYPE_CHOIR = 4;
+  ARTIST_TYPE_CHARACTER = 5;
+  ARTIST_TYPE_OTHER = 6;
+}
+
+enum ReleaseType {
+  RELEASE_TYPE_UNSPECIFIED = 0;
+  RELEASE_TYPE_ALBUM = 1;
+  RELEASE_TYPE_EP = 2;
+  RELEASE_TYPE_SINGLE = 3;
+  RELEASE_TYPE_BROADCAST = 4;
+  RELEASE_TYPE_OTHER = 5;
+}
+
+enum ReleaseKind {
+  RELEASE_KIND_UNSPECIFIED = 0;
+  RELEASE_KIND_ALBUM = 1;
+  RELEASE_KIND_TRACK = 2;
+}
+
+enum Source {
+  SOURCE_UNSPECIFIED = 0;
+  SOURCE_LISTENBRAINZ = 1;
+  SOURCE_WIKIPEDIA = 2;
+}
+
+message Artist {
+  string id = 1;
+  string name = 2;
+  string sort_name = 3;
+  ArtistType type = 4;
+  string disambiguation = 5;
+  string country = 6;
+  string area = 7;
+  google.type.Date begin_date = 8;
+  google.type.Date end_date = 9;
+  bool ended = 10;
+  repeated string aliases = 11;
+  repeated Genre genres = 12;
+  repeated Link links = 13;
+  SourcedText bio = 14;
+  string image_url = 15;
+  Rating rating = 16;
+  ListeningStats listening_stats = 17;
+  repeated ArtistRef similar_artists = 18;
+  repeated Source unavailable_sources = 19;
+}
+
+message Release {
+  string id = 1;
+  string title = 2;
+  repeated ArtistCredit artist_credits = 3;
+  ReleaseType primary_type = 4;
+  repeated string secondary_types = 5;
+  google.type.Date first_release_date = 6;
+  string disambiguation = 7;
+  repeated Genre genres = 8;
+  repeated Link links = 9;
+  string cover_art_url = 10;
+  SourcedText description = 11;
+  Rating rating = 12;
+  ListeningStats listening_stats = 13;
+  Edition edition = 14;
+  repeated Source unavailable_sources = 15;
+}
+
+message Edition {
+  string id = 1;
+  string title = 2;
+  google.type.Date date = 3;
+  string country = 4;
+  string barcode = 5;
+  repeated Label labels = 6;
+  repeated Medium media = 7;
+}
+
+message Label {
+  string id = 1;
+  string name = 2;
+  string catalog_number = 3;
+}
+
+message Medium {
+  int32 position = 1;
+  string format = 2;
+  string title = 3;
+  repeated Track tracks = 4;
+}
+
+message Track {
+  int32 position = 1;
+  string number = 2;
+  string title = 3;
+  google.protobuf.Duration duration = 4;
+  string recording_id = 5;
+  repeated ArtistCredit artist_credits = 6;
+}
+
+message ArtistCredit {
+  string artist_id = 1;
+  string name = 2;
+  string join_phrase = 3;
+}
+
+message ArtistRef {
+  string id = 1;
+  string name = 2;
+}
+
+message Genre {
+  string name = 1;
+  int32 votes = 2;
+}
+
+message Link {
+  string type = 1;
+  string url = 2;
+}
+
+message SourcedText {
+  string text = 1;
+  string source_url = 2;
+  string license = 3;
+}
+
+message Rating {
+  double value = 1;
+  int32 votes = 2;
+}
+
+message ListeningStats {
+  int64 listen_count = 1;
+  int64 listener_count = 2;
+}
+
+message ArtistSummary {
+  string id = 1;
+  string name = 2;
+  ArtistType type = 3;
+  string disambiguation = 4;
+  string country = 5;
+}
+
+message ReleaseSummary {
+  string id = 1;
+  string title = 2;
+  repeated ArtistCredit artist_credits = 3;
+  ReleaseType primary_type = 4;
+  repeated string secondary_types = 5;
+  google.type.Date first_release_date = 6;
+  string cover_art_url = 7;
+}
+
+message SearchRequest {
+  string query = 1;
+  repeated EntityType types = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message SearchResponse {
+  repeated ArtistSummary artists = 1;
+  int32 total_artists = 2;
+  repeated ReleaseSummary releases = 3;
+  int32 total_releases = 4;
+  string next_page_token = 5;
+}
+
+message GetArtistRequest {
+  string id = 1;
+}
+
+message GetArtistResponse {
+  Artist artist = 1;
+}
+
+message GetReleaseRequest {
+  string id = 1;
+}
+
+message GetReleaseResponse {
+  Release release = 1;
+}
+
+message ListArtistReleasesRequest {
+  string artist_id = 1;
+  repeated ReleaseType types = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListArtistReleasesResponse {
+  repeated ReleaseSummary releases = 1;
+  int32 total_releases = 2;
+  string next_page_token = 3;
+}
+
+message MatchReleaseRequest {
+  string title = 1;
+  repeated string artists = 2;
+  ReleaseKind kind = 3;
+  google.type.Date reference_date = 4;
+}
+
+message MatchReleaseResponse {
+  ReleaseMatch match = 1;
+  repeated ReleaseMatch candidates = 2;
+}
+
+message ReleaseMatch {
+  ReleaseSummary release = 1;
+  double confidence = 2;
+  string recording_id = 3;
+}
