@@ -33,6 +33,13 @@ service AdminService {
     };
   }
 
+  rpc RetryPendingItems(RetryPendingItemsRequest) returns (RetryPendingItemsResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/pending/retry"
+      body: "*"
+    };
+  }
+
   rpc DismissPendingItem(DismissPendingItemRequest) returns (DismissPendingItemResponse) {
     option (google.api.http) = {
       post: "/v1/admin/pending/{id}/dismiss"
@@ -152,6 +159,10 @@ service AdminService {
   rpc GetIngestStatus(GetIngestStatusRequest) returns (GetIngestStatusResponse) {
     option (google.api.http) = {get: "/v1/admin/ingest"};
   }
+
+  rpc ListScrapeJobs(ListScrapeJobsRequest) returns (ListScrapeJobsResponse) {
+    option (google.api.http) = {get: "/v1/admin/scrape-jobs"};
+  }
 }
 
 enum PendingKind {
@@ -173,6 +184,13 @@ enum CoverSource {
   COVER_SOURCE_UNSPECIFIED = 0;
   COVER_SOURCE_COVER_ART_ARCHIVE = 1;
   COVER_SOURCE_ADMIN = 2;
+}
+
+enum ScrapeJobStatus {
+  SCRAPE_JOB_STATUS_UNSPECIFIED = 0;
+  SCRAPE_JOB_STATUS_STARTED = 1;
+  SCRAPE_JOB_STATUS_COMPLETED = 2;
+  SCRAPE_JOB_STATUS_FAILED = 3;
 }
 
 message PendingItem {
@@ -251,6 +269,25 @@ message SourceCount {
   int64 releases = 2;
 }
 
+message ScrapeSource {
+  string source = 1;
+  int64 published = 2;
+  int64 failed_fetches = 3;
+  string error = 4;
+}
+
+message ScrapeJob {
+  string id = 1;
+  ScrapeJobStatus status = 2;
+  int32 pages = 3;
+  int64 published = 4;
+  int64 errors = 5;
+  string error = 6;
+  repeated ScrapeSource sources = 7;
+  google.protobuf.Timestamp started_at = 8;
+  google.protobuf.Timestamp finished_at = 9;
+}
+
 message ListPendingItemsRequest {
   repeated PendingKind kinds = 1;
   repeated PendingStatus statuses = 2;
@@ -292,6 +329,14 @@ message RetryPendingItemRequest {
 
 message RetryPendingItemResponse {
   PendingItem item = 1;
+}
+
+message RetryPendingItemsRequest {
+  repeated string sources = 1;
+}
+
+message RetryPendingItemsResponse {
+  int32 retried_count = 1;
 }
 
 message DismissPendingItemRequest {
@@ -498,4 +543,14 @@ message GetIngestStatusResponse {
   repeated SourceCount sources = 2;
   int32 retrying_count = 3;
   int32 escalated_count = 4;
+}
+
+message ListScrapeJobsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListScrapeJobsResponse {
+  repeated ScrapeJob jobs = 1;
+  string next_page_token = 2;
 }

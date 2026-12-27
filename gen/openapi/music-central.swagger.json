@@ -224,6 +224,38 @@
         ]
       }
     },
+    "/v1/admin/pending/retry": {
+      "post": {
+        "operationId": "AdminService_RetryPendingItems",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RetryPendingItemsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RetryPendingItemsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/pending/{id}": {
       "get": {
         "operationId": "AdminService_GetPendingItem",
@@ -786,6 +818,43 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/scrape-jobs": {
+      "get": {
+        "operationId": "AdminService_ListScrapeJobs",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListScrapeJobsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
             "type": "string"
           }
         ],
@@ -1669,6 +1738,40 @@
         ]
       }
     },
+    "/v1/me/release-states": {
+      "get": {
+        "operationId": "LibraryService_ListMyReleaseStates",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListMyReleaseStatesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_ids",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      }
+    },
     "/v1/me/spotify": {
       "get": {
         "operationId": "SpotifyService_GetSpotifyLink",
@@ -2500,6 +2603,37 @@
         ]
       }
     },
+    "/v1/usernames/{username}": {
+      "get": {
+        "operationId": "LibraryService_GetUserByUsername",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetUserByUsernameResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ],
+        "security": []
+      }
+    },
     "/v1/users/{id}": {
       "get": {
         "operationId": "LibraryService_GetUser",
@@ -3232,6 +3366,14 @@
         }
       }
     },
+    "GetUserByUsernameResponse": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "$ref": "#/definitions/Profile"
+        }
+      }
+    },
     "GetUserResponse": {
       "type": "object",
       "properties": {
@@ -3381,6 +3523,18 @@
         }
       }
     },
+    "ListMyReleaseStatesResponse": {
+      "type": "object",
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ReleaseState"
+          }
+        }
+      }
+    },
     "ListNewMusicResponse": {
       "type": "object",
       "properties": {
@@ -3434,6 +3588,21 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/ReleaseSummary"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        }
+      }
+    },
+    "ListScrapeJobsResponse": {
+      "type": "object",
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ScrapeJob"
           }
         },
         "next_page_token": {
@@ -3982,6 +4151,21 @@
       ],
       "default": "RELEASE_SORT_UNSPECIFIED"
     },
+    "ReleaseState": {
+      "type": "object",
+      "properties": {
+        "release_id": {
+          "type": "string"
+        },
+        "listened_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review": {
+          "$ref": "#/definitions/Review"
+        }
+      }
+    },
     "ReleaseStats": {
       "type": "object",
       "properties": {
@@ -4140,6 +4324,26 @@
         }
       }
     },
+    "RetryPendingItemsRequest": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "RetryPendingItemsResponse": {
+      "type": "object",
+      "properties": {
+        "retried_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "Review": {
       "type": "object",
       "properties": {
@@ -4166,6 +4370,76 @@
         "updated_at": {
           "type": "string",
           "format": "date-time"
+        }
+      }
+    },
+    "ScrapeJob": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/ScrapeJobStatus"
+        },
+        "pages": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "published": {
+          "type": "string",
+          "format": "int64"
+        },
+        "errors": {
+          "type": "string",
+          "format": "int64"
+        },
+        "error": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ScrapeSource"
+          }
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ScrapeJobStatus": {
+      "type": "string",
+      "enum": [
+        "SCRAPE_JOB_STATUS_UNSPECIFIED",
+        "SCRAPE_JOB_STATUS_STARTED",
+        "SCRAPE_JOB_STATUS_COMPLETED",
+        "SCRAPE_JOB_STATUS_FAILED"
+      ],
+      "default": "SCRAPE_JOB_STATUS_UNSPECIFIED"
+    },
+    "ScrapeSource": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "published": {
+          "type": "string",
+          "format": "int64"
+        },
+        "failed_fetches": {
+          "type": "string",
+          "format": "int64"
+        },
+        "error": {
+          "type": "string"
         }
       }
     },

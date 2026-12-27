@@ -19,24 +19,26 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	LibraryService_PutReview_FullMethodName          = "/music.central.v1.LibraryService/PutReview"
-	LibraryService_DeleteReview_FullMethodName       = "/music.central.v1.LibraryService/DeleteReview"
-	LibraryService_MarkListened_FullMethodName       = "/music.central.v1.LibraryService/MarkListened"
-	LibraryService_UnmarkListened_FullMethodName     = "/music.central.v1.LibraryService/UnmarkListened"
-	LibraryService_ListListened_FullMethodName       = "/music.central.v1.LibraryService/ListListened"
-	LibraryService_ListReleaseReviews_FullMethodName = "/music.central.v1.LibraryService/ListReleaseReviews"
-	LibraryService_GetUser_FullMethodName            = "/music.central.v1.LibraryService/GetUser"
-	LibraryService_ListUserReviews_FullMethodName    = "/music.central.v1.LibraryService/ListUserReviews"
-	LibraryService_ListUserCharts_FullMethodName     = "/music.central.v1.LibraryService/ListUserCharts"
-	LibraryService_ListUserLists_FullMethodName      = "/music.central.v1.LibraryService/ListUserLists"
-	LibraryService_CreateList_FullMethodName         = "/music.central.v1.LibraryService/CreateList"
-	LibraryService_GetList_FullMethodName            = "/music.central.v1.LibraryService/GetList"
-	LibraryService_UpdateList_FullMethodName         = "/music.central.v1.LibraryService/UpdateList"
-	LibraryService_DeleteList_FullMethodName         = "/music.central.v1.LibraryService/DeleteList"
-	LibraryService_ListListItems_FullMethodName      = "/music.central.v1.LibraryService/ListListItems"
-	LibraryService_AddListItem_FullMethodName        = "/music.central.v1.LibraryService/AddListItem"
-	LibraryService_MoveListItem_FullMethodName       = "/music.central.v1.LibraryService/MoveListItem"
-	LibraryService_RemoveListItem_FullMethodName     = "/music.central.v1.LibraryService/RemoveListItem"
+	LibraryService_PutReview_FullMethodName           = "/music.central.v1.LibraryService/PutReview"
+	LibraryService_DeleteReview_FullMethodName        = "/music.central.v1.LibraryService/DeleteReview"
+	LibraryService_MarkListened_FullMethodName        = "/music.central.v1.LibraryService/MarkListened"
+	LibraryService_UnmarkListened_FullMethodName      = "/music.central.v1.LibraryService/UnmarkListened"
+	LibraryService_ListListened_FullMethodName        = "/music.central.v1.LibraryService/ListListened"
+	LibraryService_ListMyReleaseStates_FullMethodName = "/music.central.v1.LibraryService/ListMyReleaseStates"
+	LibraryService_ListReleaseReviews_FullMethodName  = "/music.central.v1.LibraryService/ListReleaseReviews"
+	LibraryService_GetUser_FullMethodName             = "/music.central.v1.LibraryService/GetUser"
+	LibraryService_GetUserByUsername_FullMethodName   = "/music.central.v1.LibraryService/GetUserByUsername"
+	LibraryService_ListUserReviews_FullMethodName     = "/music.central.v1.LibraryService/ListUserReviews"
+	LibraryService_ListUserCharts_FullMethodName      = "/music.central.v1.LibraryService/ListUserCharts"
+	LibraryService_ListUserLists_FullMethodName       = "/music.central.v1.LibraryService/ListUserLists"
+	LibraryService_CreateList_FullMethodName          = "/music.central.v1.LibraryService/CreateList"
+	LibraryService_GetList_FullMethodName             = "/music.central.v1.LibraryService/GetList"
+	LibraryService_UpdateList_FullMethodName          = "/music.central.v1.LibraryService/UpdateList"
+	LibraryService_DeleteList_FullMethodName          = "/music.central.v1.LibraryService/DeleteList"
+	LibraryService_ListListItems_FullMethodName       = "/music.central.v1.LibraryService/ListListItems"
+	LibraryService_AddListItem_FullMethodName         = "/music.central.v1.LibraryService/AddListItem"
+	LibraryService_MoveListItem_FullMethodName        = "/music.central.v1.LibraryService/MoveListItem"
+	LibraryService_RemoveListItem_FullMethodName      = "/music.central.v1.LibraryService/RemoveListItem"
 )
 
 // LibraryServiceClient is the client API for LibraryService service.
@@ -48,8 +50,10 @@ type LibraryServiceClient interface {
 	MarkListened(ctx context.Context, in *MarkListenedRequest, opts ...grpc.CallOption) (*MarkListenedResponse, error)
 	UnmarkListened(ctx context.Context, in *UnmarkListenedRequest, opts ...grpc.CallOption) (*UnmarkListenedResponse, error)
 	ListListened(ctx context.Context, in *ListListenedRequest, opts ...grpc.CallOption) (*ListListenedResponse, error)
+	ListMyReleaseStates(ctx context.Context, in *ListMyReleaseStatesRequest, opts ...grpc.CallOption) (*ListMyReleaseStatesResponse, error)
 	ListReleaseReviews(ctx context.Context, in *ListReleaseReviewsRequest, opts ...grpc.CallOption) (*ListReleaseReviewsResponse, error)
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*GetUserResponse, error)
+	GetUserByUsername(ctx context.Context, in *GetUserByUsernameRequest, opts ...grpc.CallOption) (*GetUserByUsernameResponse, error)
 	ListUserReviews(ctx context.Context, in *ListUserReviewsRequest, opts ...grpc.CallOption) (*ListUserReviewsResponse, error)
 	ListUserCharts(ctx context.Context, in *ListUserChartsRequest, opts ...grpc.CallOption) (*ListUserChartsResponse, error)
 	ListUserLists(ctx context.Context, in *ListUserListsRequest, opts ...grpc.CallOption) (*ListUserListsResponse, error)
@@ -121,6 +125,16 @@ func (c *libraryServiceClient) ListListened(ctx context.Context, in *ListListene
 	return out, nil
 }
 
+func (c *libraryServiceClient) ListMyReleaseStates(ctx context.Context, in *ListMyReleaseStatesRequest, opts ...grpc.CallOption) (*ListMyReleaseStatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMyReleaseStatesResponse)
+	err := c.cc.Invoke(ctx, LibraryService_ListMyReleaseStates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *libraryServiceClient) ListReleaseReviews(ctx context.Context, in *ListReleaseReviewsRequest, opts ...grpc.CallOption) (*ListReleaseReviewsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListReleaseReviewsResponse)
@@ -135,6 +149,16 @@ func (c *libraryServiceClient) GetUser(ctx context.Context, in *GetUserRequest, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserResponse)
 	err := c.cc.Invoke(ctx, LibraryService_GetUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) GetUserByUsername(ctx context.Context, in *GetUserByUsernameRequest, opts ...grpc.CallOption) (*GetUserByUsernameResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserByUsernameResponse)
+	err := c.cc.Invoke(ctx, LibraryService_GetUserByUsername_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -260,8 +284,10 @@ type LibraryServiceServer interface {
 	MarkListened(context.Context, *MarkListenedRequest) (*MarkListenedResponse, error)
 	UnmarkListened(context.Context, *UnmarkListenedRequest) (*UnmarkListenedResponse, error)
 	ListListened(context.Context, *ListListenedRequest) (*ListListenedResponse, error)
+	ListMyReleaseStates(context.Context, *ListMyReleaseStatesRequest) (*ListMyReleaseStatesResponse, error)
 	ListReleaseReviews(context.Context, *ListReleaseReviewsRequest) (*ListReleaseReviewsResponse, error)
 	GetUser(context.Context, *GetUserRequest) (*GetUserResponse, error)
+	GetUserByUsername(context.Context, *GetUserByUsernameRequest) (*GetUserByUsernameResponse, error)
 	ListUserReviews(context.Context, *ListUserReviewsRequest) (*ListUserReviewsResponse, error)
 	ListUserCharts(context.Context, *ListUserChartsRequest) (*ListUserChartsResponse, error)
 	ListUserLists(context.Context, *ListUserListsRequest) (*ListUserListsResponse, error)
@@ -298,11 +324,17 @@ func (UnimplementedLibraryServiceServer) UnmarkListened(context.Context, *Unmark
 func (UnimplementedLibraryServiceServer) ListListened(context.Context, *ListListenedRequest) (*ListListenedResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListListened not implemented")
 }
+func (UnimplementedLibraryServiceServer) ListMyReleaseStates(context.Context, *ListMyReleaseStatesRequest) (*ListMyReleaseStatesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyReleaseStates not implemented")
+}
 func (UnimplementedLibraryServiceServer) ListReleaseReviews(context.Context, *ListReleaseReviewsRequest) (*ListReleaseReviewsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListReleaseReviews not implemented")
 }
 func (UnimplementedLibraryServiceServer) GetUser(context.Context, *GetUserRequest) (*GetUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUser not implemented")
+}
+func (UnimplementedLibraryServiceServer) GetUserByUsername(context.Context, *GetUserByUsernameRequest) (*GetUserByUsernameResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUserByUsername not implemented")
 }
 func (UnimplementedLibraryServiceServer) ListUserReviews(context.Context, *ListUserReviewsRequest) (*ListUserReviewsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUserReviews not implemented")
@@ -448,6 +480,24 @@ func _LibraryService_ListListened_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LibraryService_ListMyReleaseStates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyReleaseStatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).ListMyReleaseStates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_ListMyReleaseStates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).ListMyReleaseStates(ctx, req.(*ListMyReleaseStatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _LibraryService_ListReleaseReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListReleaseReviewsRequest)
 	if err := dec(in); err != nil {
@@ -480,6 +530,24 @@ func _LibraryService_GetUser_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LibraryServiceServer).GetUser(ctx, req.(*GetUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_GetUserByUsername_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserByUsernameRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).GetUserByUsername(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_GetUserByUsername_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).GetUserByUsername(ctx, req.(*GetUserByUsernameRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -710,12 +778,20 @@ var LibraryService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _LibraryService_ListListened_Handler,
 		},
 		{
+			MethodName: "ListMyReleaseStates",
+			Handler:    _LibraryService_ListMyReleaseStates_Handler,
+		},
+		{
 			MethodName: "ListReleaseReviews",
 			Handler:    _LibraryService_ListReleaseReviews_Handler,
 		},
 		{
 			MethodName: "GetUser",
 			Handler:    _LibraryService_GetUser_Handler,
+		},
+		{
+			MethodName: "GetUserByUsername",
+			Handler:    _LibraryService_GetUserByUsername_Handler,
 		},
 		{
 			MethodName: "ListUserReviews",

@@ -5,7 +5,7 @@ gRPC contracts shared by the music services, with generated Go code and an OpenA
 | Package | Served by |
 | --- | --- |
 | `music.metadata.v1` | [music-metadata](https://github.com/SSinghNet/music-metadata) |
-| `music.central.v1` | `music-central` (planned) |
+| `music.central.v1` | [music-central](https://github.com/SSinghNet/music-central) |
 
 The web and mobile apps can generate clients from `gen/openapi/music-central.swagger.json`, which is OpenAPI 2.0.
 

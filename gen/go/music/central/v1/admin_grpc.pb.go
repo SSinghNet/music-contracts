@@ -23,6 +23,7 @@ const (
 	AdminService_GetPendingItem_FullMethodName     = "/music.central.v1.AdminService/GetPendingItem"
 	AdminService_ResolvePendingItem_FullMethodName = "/music.central.v1.AdminService/ResolvePendingItem"
 	AdminService_RetryPendingItem_FullMethodName   = "/music.central.v1.AdminService/RetryPendingItem"
+	AdminService_RetryPendingItems_FullMethodName  = "/music.central.v1.AdminService/RetryPendingItems"
 	AdminService_DismissPendingItem_FullMethodName = "/music.central.v1.AdminService/DismissPendingItem"
 	AdminService_SearchMetadata_FullMethodName     = "/music.central.v1.AdminService/SearchMetadata"
 	AdminService_AddRelease_FullMethodName         = "/music.central.v1.AdminService/AddRelease"
@@ -44,6 +45,7 @@ const (
 	AdminService_UpdateUser_FullMethodName         = "/music.central.v1.AdminService/UpdateUser"
 	AdminService_DeleteUserReview_FullMethodName   = "/music.central.v1.AdminService/DeleteUserReview"
 	AdminService_GetIngestStatus_FullMethodName    = "/music.central.v1.AdminService/GetIngestStatus"
+	AdminService_ListScrapeJobs_FullMethodName     = "/music.central.v1.AdminService/ListScrapeJobs"
 )
 
 // AdminServiceClient is the client API for AdminService service.
@@ -54,6 +56,7 @@ type AdminServiceClient interface {
 	GetPendingItem(ctx context.Context, in *GetPendingItemRequest, opts ...grpc.CallOption) (*GetPendingItemResponse, error)
 	ResolvePendingItem(ctx context.Context, in *ResolvePendingItemRequest, opts ...grpc.CallOption) (*ResolvePendingItemResponse, error)
 	RetryPendingItem(ctx context.Context, in *RetryPendingItemRequest, opts ...grpc.CallOption) (*RetryPendingItemResponse, error)
+	RetryPendingItems(ctx context.Context, in *RetryPendingItemsRequest, opts ...grpc.CallOption) (*RetryPendingItemsResponse, error)
 	DismissPendingItem(ctx context.Context, in *DismissPendingItemRequest, opts ...grpc.CallOption) (*DismissPendingItemResponse, error)
 	SearchMetadata(ctx context.Context, in *SearchMetadataRequest, opts ...grpc.CallOption) (*SearchMetadataResponse, error)
 	AddRelease(ctx context.Context, in *AddReleaseRequest, opts ...grpc.CallOption) (*AddReleaseResponse, error)
@@ -75,6 +78,7 @@ type AdminServiceClient interface {
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*UpdateUserResponse, error)
 	DeleteUserReview(ctx context.Context, in *DeleteUserReviewRequest, opts ...grpc.CallOption) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(ctx context.Context, in *GetIngestStatusRequest, opts ...grpc.CallOption) (*GetIngestStatusResponse, error)
+	ListScrapeJobs(ctx context.Context, in *ListScrapeJobsRequest, opts ...grpc.CallOption) (*ListScrapeJobsResponse, error)
 }
 
 type adminServiceClient struct {
@@ -119,6 +123,16 @@ func (c *adminServiceClient) RetryPendingItem(ctx context.Context, in *RetryPend
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RetryPendingItemResponse)
 	err := c.cc.Invoke(ctx, AdminService_RetryPendingItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) RetryPendingItems(ctx context.Context, in *RetryPendingItemsRequest, opts ...grpc.CallOption) (*RetryPendingItemsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RetryPendingItemsResponse)
+	err := c.cc.Invoke(ctx, AdminService_RetryPendingItems_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -335,6 +349,16 @@ func (c *adminServiceClient) GetIngestStatus(ctx context.Context, in *GetIngestS
 	return out, nil
 }
 
+func (c *adminServiceClient) ListScrapeJobs(ctx context.Context, in *ListScrapeJobsRequest, opts ...grpc.CallOption) (*ListScrapeJobsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListScrapeJobsResponse)
+	err := c.cc.Invoke(ctx, AdminService_ListScrapeJobs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AdminServiceServer is the server API for AdminService service.
 // All implementations must embed UnimplementedAdminServiceServer
 // for forward compatibility.
@@ -343,6 +367,7 @@ type AdminServiceServer interface {
 	GetPendingItem(context.Context, *GetPendingItemRequest) (*GetPendingItemResponse, error)
 	ResolvePendingItem(context.Context, *ResolvePendingItemRequest) (*ResolvePendingItemResponse, error)
 	RetryPendingItem(context.Context, *RetryPendingItemRequest) (*RetryPendingItemResponse, error)
+	RetryPendingItems(context.Context, *RetryPendingItemsRequest) (*RetryPendingItemsResponse, error)
 	DismissPendingItem(context.Context, *DismissPendingItemRequest) (*DismissPendingItemResponse, error)
 	SearchMetadata(context.Context, *SearchMetadataRequest) (*SearchMetadataResponse, error)
 	AddRelease(context.Context, *AddReleaseRequest) (*AddReleaseResponse, error)
@@ -364,6 +389,7 @@ type AdminServiceServer interface {
 	UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserResponse, error)
 	DeleteUserReview(context.Context, *DeleteUserReviewRequest) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(context.Context, *GetIngestStatusRequest) (*GetIngestStatusResponse, error)
+	ListScrapeJobs(context.Context, *ListScrapeJobsRequest) (*ListScrapeJobsResponse, error)
 	mustEmbedUnimplementedAdminServiceServer()
 }
 
@@ -385,6 +411,9 @@ func (UnimplementedAdminServiceServer) ResolvePendingItem(context.Context, *Reso
 }
 func (UnimplementedAdminServiceServer) RetryPendingItem(context.Context, *RetryPendingItemRequest) (*RetryPendingItemResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RetryPendingItem not implemented")
+}
+func (UnimplementedAdminServiceServer) RetryPendingItems(context.Context, *RetryPendingItemsRequest) (*RetryPendingItemsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryPendingItems not implemented")
 }
 func (UnimplementedAdminServiceServer) DismissPendingItem(context.Context, *DismissPendingItemRequest) (*DismissPendingItemResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DismissPendingItem not implemented")
@@ -448,6 +477,9 @@ func (UnimplementedAdminServiceServer) DeleteUserReview(context.Context, *Delete
 }
 func (UnimplementedAdminServiceServer) GetIngestStatus(context.Context, *GetIngestStatusRequest) (*GetIngestStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIngestStatus not implemented")
+}
+func (UnimplementedAdminServiceServer) ListScrapeJobs(context.Context, *ListScrapeJobsRequest) (*ListScrapeJobsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListScrapeJobs not implemented")
 }
 func (UnimplementedAdminServiceServer) mustEmbedUnimplementedAdminServiceServer() {}
 func (UnimplementedAdminServiceServer) testEmbeddedByValue()                      {}
@@ -538,6 +570,24 @@ func _AdminService_RetryPendingItem_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminServiceServer).RetryPendingItem(ctx, req.(*RetryPendingItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_RetryPendingItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetryPendingItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).RetryPendingItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_RetryPendingItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).RetryPendingItems(ctx, req.(*RetryPendingItemsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -920,6 +970,24 @@ func _AdminService_GetIngestStatus_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_ListScrapeJobs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListScrapeJobsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ListScrapeJobs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ListScrapeJobs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ListScrapeJobs(ctx, req.(*ListScrapeJobsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // AdminService_ServiceDesc is the grpc.ServiceDesc for AdminService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -942,6 +1010,10 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RetryPendingItem",
 			Handler:    _AdminService_RetryPendingItem_Handler,
+		},
+		{
+			MethodName: "RetryPendingItems",
+			Handler:    _AdminService_RetryPendingItems_Handler,
 		},
 		{
 			MethodName: "DismissPendingItem",
@@ -1026,6 +1098,10 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetIngestStatus",
 			Handler:    _AdminService_GetIngestStatus_Handler,
+		},
+		{
+			MethodName: "ListScrapeJobs",
+			Handler:    _AdminService_ListScrapeJobs_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
