@@ -2316,6 +2316,18 @@
             "in": "query",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "CHART_KIND_UNSPECIFIED",
+              "CHART_KIND_ALBUM",
+              "CHART_KIND_TRACK"
+            ],
+            "default": "CHART_KIND_UNSPECIFIED"
           }
         ],
         "tags": [
@@ -2633,6 +2645,15 @@
           "format": "int32"
         }
       }
+    },
+    "ChartKind": {
+      "type": "string",
+      "enum": [
+        "CHART_KIND_UNSPECIFIED",
+        "CHART_KIND_ALBUM",
+        "CHART_KIND_TRACK"
+      ],
+      "default": "CHART_KIND_UNSPECIFIED"
     },
     "Cover": {
       "type": "object",

@@ -106,6 +106,12 @@ service LibraryService {
   }
 }
 
+enum ChartKind {
+  CHART_KIND_UNSPECIFIED = 0;
+  CHART_KIND_ALBUM = 1;
+  CHART_KIND_TRACK = 2;
+}
+
 message ChartEntry {
   int32 rank = 1;
   ReleaseSummary release = 2;
@@ -163,6 +169,7 @@ message ListUserChartsRequest {
   int32 year = 2;
   int32 page_size = 3;
   string page_token = 4;
+  ChartKind kind = 5;
 }
 
 message ListUserChartsResponse {

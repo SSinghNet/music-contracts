@@ -23,6 +23,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ChartKind int32
+
+const (
+	ChartKind_CHART_KIND_UNSPECIFIED ChartKind = 0
+	ChartKind_CHART_KIND_ALBUM       ChartKind = 1
+	ChartKind_CHART_KIND_TRACK       ChartKind = 2
+)
+
+// Enum value maps for ChartKind.
+var (
+	ChartKind_name = map[int32]string{
+		0: "CHART_KIND_UNSPECIFIED",
+		1: "CHART_KIND_ALBUM",
+		2: "CHART_KIND_TRACK",
+	}
+	ChartKind_value = map[string]int32{
+		"CHART_KIND_UNSPECIFIED": 0,
+		"CHART_KIND_ALBUM":       1,
+		"CHART_KIND_TRACK":       2,
+	}
+)
+
+func (x ChartKind) Enum() *ChartKind {
+	p := new(ChartKind)
+	*p = x
+	return p
+}
+
+func (x ChartKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ChartKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_music_central_v1_library_proto_enumTypes[0].Descriptor()
+}
+
+func (ChartKind) Type() protoreflect.EnumType {
+	return &file_music_central_v1_library_proto_enumTypes[0]
+}
+
+func (x ChartKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ChartKind.Descriptor instead.
+func (ChartKind) EnumDescriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{0}
+}
+
 type ChartEntry struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Rank          int32                  `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`
@@ -585,6 +634,7 @@ type ListUserChartsRequest struct {
 	Year          int32                  `protobuf:"varint,2,opt,name=year,proto3" json:"year,omitempty"`
 	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Kind          ChartKind              `protobuf:"varint,5,opt,name=kind,proto3,enum=music.central.v1.ChartKind" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -645,6 +695,13 @@ func (x *ListUserChartsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListUserChartsRequest) GetKind() ChartKind {
+	if x != nil {
+		return x.Kind
+	}
+	return ChartKind_CHART_KIND_UNSPECIFIED
 }
 
 type ListUserChartsResponse struct {
@@ -1629,13 +1686,14 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"page_token\x18\x03 \x01(\tR\tpageToken\"u\n" +
 	"\x17ListUserReviewsResponse\x122\n" +
 	"\areviews\x18\x01 \x03(\v2\x18.music.central.v1.ReviewR\areviews\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x80\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xb1\x01\n" +
 	"\x15ListUserChartsRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04year\x18\x02 \x01(\x05R\x04year\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x04 \x01(\tR\tpageToken\"x\n" +
+	"page_token\x18\x04 \x01(\tR\tpageToken\x12/\n" +
+	"\x04kind\x18\x05 \x01(\x0e2\x1b.music.central.v1.ChartKindR\x04kind\"x\n" +
 	"\x16ListUserChartsResponse\x126\n" +
 	"\aentries\x18\x01 \x03(\v2\x1c.music.central.v1.ChartEntryR\aentries\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"k\n" +
@@ -1692,7 +1750,11 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x15RemoveListItemRequest\x12\x17\n" +
 	"\alist_id\x18\x01 \x01(\tR\x06listId\x12\x17\n" +
 	"\aitem_id\x18\x02 \x01(\tR\x06itemId\"\x18\n" +
-	"\x16RemoveListItemResponse2\xcc\x0f\n" +
+	"\x16RemoveListItemResponse*S\n" +
+	"\tChartKind\x12\x1a\n" +
+	"\x16CHART_KIND_UNSPECIFIED\x10\x00\x12\x14\n" +
+	"\x10CHART_KIND_ALBUM\x10\x01\x12\x14\n" +
+	"\x10CHART_KIND_TRACK\x10\x022\xcc\x0f\n" +
 	"\x0eLibraryService\x12\x81\x01\n" +
 	"\tPutReview\x12\".music.central.v1.PutReviewRequest\x1a#.music.central.v1.PutReviewResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\x1a /v1/releases/{release_id}/review\x12\x87\x01\n" +
 	"\fDeleteReview\x12%.music.central.v1.DeleteReviewRequest\x1a&.music.central.v1.DeleteReviewResponse\"(\x82\xd3\xe4\x93\x02\"* /v1/releases/{release_id}/review\x12\x9f\x01\n" +
@@ -1725,94 +1787,97 @@ func file_music_central_v1_library_proto_rawDescGZIP() []byte {
 	return file_music_central_v1_library_proto_rawDescData
 }
 
+var file_music_central_v1_library_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_music_central_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_music_central_v1_library_proto_goTypes = []any{
-	(*ChartEntry)(nil),                 // 0: music.central.v1.ChartEntry
-	(*PutReviewRequest)(nil),           // 1: music.central.v1.PutReviewRequest
-	(*PutReviewResponse)(nil),          // 2: music.central.v1.PutReviewResponse
-	(*DeleteReviewRequest)(nil),        // 3: music.central.v1.DeleteReviewRequest
-	(*DeleteReviewResponse)(nil),       // 4: music.central.v1.DeleteReviewResponse
-	(*ListReleaseReviewsRequest)(nil),  // 5: music.central.v1.ListReleaseReviewsRequest
-	(*ListReleaseReviewsResponse)(nil), // 6: music.central.v1.ListReleaseReviewsResponse
-	(*GetUserRequest)(nil),             // 7: music.central.v1.GetUserRequest
-	(*GetUserResponse)(nil),            // 8: music.central.v1.GetUserResponse
-	(*ListUserReviewsRequest)(nil),     // 9: music.central.v1.ListUserReviewsRequest
-	(*ListUserReviewsResponse)(nil),    // 10: music.central.v1.ListUserReviewsResponse
-	(*ListUserChartsRequest)(nil),      // 11: music.central.v1.ListUserChartsRequest
-	(*ListUserChartsResponse)(nil),     // 12: music.central.v1.ListUserChartsResponse
-	(*ListUserListsRequest)(nil),       // 13: music.central.v1.ListUserListsRequest
-	(*ListUserListsResponse)(nil),      // 14: music.central.v1.ListUserListsResponse
-	(*CreateListRequest)(nil),          // 15: music.central.v1.CreateListRequest
-	(*CreateListResponse)(nil),         // 16: music.central.v1.CreateListResponse
-	(*GetListRequest)(nil),             // 17: music.central.v1.GetListRequest
-	(*GetListResponse)(nil),            // 18: music.central.v1.GetListResponse
-	(*UpdateListRequest)(nil),          // 19: music.central.v1.UpdateListRequest
-	(*UpdateListResponse)(nil),         // 20: music.central.v1.UpdateListResponse
-	(*DeleteListRequest)(nil),          // 21: music.central.v1.DeleteListRequest
-	(*DeleteListResponse)(nil),         // 22: music.central.v1.DeleteListResponse
-	(*ListListItemsRequest)(nil),       // 23: music.central.v1.ListListItemsRequest
-	(*ListListItemsResponse)(nil),      // 24: music.central.v1.ListListItemsResponse
-	(*AddListItemRequest)(nil),         // 25: music.central.v1.AddListItemRequest
-	(*AddListItemResponse)(nil),        // 26: music.central.v1.AddListItemResponse
-	(*MoveListItemRequest)(nil),        // 27: music.central.v1.MoveListItemRequest
-	(*MoveListItemResponse)(nil),       // 28: music.central.v1.MoveListItemResponse
-	(*RemoveListItemRequest)(nil),      // 29: music.central.v1.RemoveListItemRequest
-	(*RemoveListItemResponse)(nil),     // 30: music.central.v1.RemoveListItemResponse
-	(*ReleaseSummary)(nil),             // 31: music.central.v1.ReleaseSummary
-	(*Review)(nil),                     // 32: music.central.v1.Review
-	(*Profile)(nil),                    // 33: music.central.v1.Profile
-	(*List)(nil),                       // 34: music.central.v1.List
-	(*ListItem)(nil),                   // 35: music.central.v1.ListItem
+	(ChartKind)(0),                     // 0: music.central.v1.ChartKind
+	(*ChartEntry)(nil),                 // 1: music.central.v1.ChartEntry
+	(*PutReviewRequest)(nil),           // 2: music.central.v1.PutReviewRequest
+	(*PutReviewResponse)(nil),          // 3: music.central.v1.PutReviewResponse
+	(*DeleteReviewRequest)(nil),        // 4: music.central.v1.DeleteReviewRequest
+	(*DeleteReviewResponse)(nil),       // 5: music.central.v1.DeleteReviewResponse
+	(*ListReleaseReviewsRequest)(nil),  // 6: music.central.v1.ListReleaseReviewsRequest
+	(*ListReleaseReviewsResponse)(nil), // 7: music.central.v1.ListReleaseReviewsResponse
+	(*GetUserRequest)(nil),             // 8: music.central.v1.GetUserRequest
+	(*GetUserResponse)(nil),            // 9: music.central.v1.GetUserResponse
+	(*ListUserReviewsRequest)(nil),     // 10: music.central.v1.ListUserReviewsRequest
+	(*ListUserReviewsResponse)(nil),    // 11: music.central.v1.ListUserReviewsResponse
+	(*ListUserChartsRequest)(nil),      // 12: music.central.v1.ListUserChartsRequest
+	(*ListUserChartsResponse)(nil),     // 13: music.central.v1.ListUserChartsResponse
+	(*ListUserListsRequest)(nil),       // 14: music.central.v1.ListUserListsRequest
+	(*ListUserListsResponse)(nil),      // 15: music.central.v1.ListUserListsResponse
+	(*CreateListRequest)(nil),          // 16: music.central.v1.CreateListRequest
+	(*CreateListResponse)(nil),         // 17: music.central.v1.CreateListResponse
+	(*GetListRequest)(nil),             // 18: music.central.v1.GetListRequest
+	(*GetListResponse)(nil),            // 19: music.central.v1.GetListResponse
+	(*UpdateListRequest)(nil),          // 20: music.central.v1.UpdateListRequest
+	(*UpdateListResponse)(nil),         // 21: music.central.v1.UpdateListResponse
+	(*DeleteListRequest)(nil),          // 22: music.central.v1.DeleteListRequest
+	(*DeleteListResponse)(nil),         // 23: music.central.v1.DeleteListResponse
+	(*ListListItemsRequest)(nil),       // 24: music.central.v1.ListListItemsRequest
+	(*ListListItemsResponse)(nil),      // 25: music.central.v1.ListListItemsResponse
+	(*AddListItemRequest)(nil),         // 26: music.central.v1.AddListItemRequest
+	(*AddListItemResponse)(nil),        // 27: music.central.v1.AddListItemResponse
+	(*MoveListItemRequest)(nil),        // 28: music.central.v1.MoveListItemRequest
+	(*MoveListItemResponse)(nil),       // 29: music.central.v1.MoveListItemResponse
+	(*RemoveListItemRequest)(nil),      // 30: music.central.v1.RemoveListItemRequest
+	(*RemoveListItemResponse)(nil),     // 31: music.central.v1.RemoveListItemResponse
+	(*ReleaseSummary)(nil),             // 32: music.central.v1.ReleaseSummary
+	(*Review)(nil),                     // 33: music.central.v1.Review
+	(*Profile)(nil),                    // 34: music.central.v1.Profile
+	(*List)(nil),                       // 35: music.central.v1.List
+	(*ListItem)(nil),                   // 36: music.central.v1.ListItem
 }
 var file_music_central_v1_library_proto_depIdxs = []int32{
-	31, // 0: music.central.v1.ChartEntry.release:type_name -> music.central.v1.ReleaseSummary
-	32, // 1: music.central.v1.PutReviewResponse.review:type_name -> music.central.v1.Review
-	32, // 2: music.central.v1.ListReleaseReviewsResponse.reviews:type_name -> music.central.v1.Review
-	33, // 3: music.central.v1.GetUserResponse.profile:type_name -> music.central.v1.Profile
-	32, // 4: music.central.v1.ListUserReviewsResponse.reviews:type_name -> music.central.v1.Review
-	0,  // 5: music.central.v1.ListUserChartsResponse.entries:type_name -> music.central.v1.ChartEntry
-	34, // 6: music.central.v1.ListUserListsResponse.lists:type_name -> music.central.v1.List
-	34, // 7: music.central.v1.CreateListResponse.list:type_name -> music.central.v1.List
-	34, // 8: music.central.v1.GetListResponse.list:type_name -> music.central.v1.List
-	34, // 9: music.central.v1.UpdateListResponse.list:type_name -> music.central.v1.List
-	35, // 10: music.central.v1.ListListItemsResponse.items:type_name -> music.central.v1.ListItem
-	35, // 11: music.central.v1.AddListItemResponse.item:type_name -> music.central.v1.ListItem
-	35, // 12: music.central.v1.MoveListItemResponse.item:type_name -> music.central.v1.ListItem
-	1,  // 13: music.central.v1.LibraryService.PutReview:input_type -> music.central.v1.PutReviewRequest
-	3,  // 14: music.central.v1.LibraryService.DeleteReview:input_type -> music.central.v1.DeleteReviewRequest
-	5,  // 15: music.central.v1.LibraryService.ListReleaseReviews:input_type -> music.central.v1.ListReleaseReviewsRequest
-	7,  // 16: music.central.v1.LibraryService.GetUser:input_type -> music.central.v1.GetUserRequest
-	9,  // 17: music.central.v1.LibraryService.ListUserReviews:input_type -> music.central.v1.ListUserReviewsRequest
-	11, // 18: music.central.v1.LibraryService.ListUserCharts:input_type -> music.central.v1.ListUserChartsRequest
-	13, // 19: music.central.v1.LibraryService.ListUserLists:input_type -> music.central.v1.ListUserListsRequest
-	15, // 20: music.central.v1.LibraryService.CreateList:input_type -> music.central.v1.CreateListRequest
-	17, // 21: music.central.v1.LibraryService.GetList:input_type -> music.central.v1.GetListRequest
-	19, // 22: music.central.v1.LibraryService.UpdateList:input_type -> music.central.v1.UpdateListRequest
-	21, // 23: music.central.v1.LibraryService.DeleteList:input_type -> music.central.v1.DeleteListRequest
-	23, // 24: music.central.v1.LibraryService.ListListItems:input_type -> music.central.v1.ListListItemsRequest
-	25, // 25: music.central.v1.LibraryService.AddListItem:input_type -> music.central.v1.AddListItemRequest
-	27, // 26: music.central.v1.LibraryService.MoveListItem:input_type -> music.central.v1.MoveListItemRequest
-	29, // 27: music.central.v1.LibraryService.RemoveListItem:input_type -> music.central.v1.RemoveListItemRequest
-	2,  // 28: music.central.v1.LibraryService.PutReview:output_type -> music.central.v1.PutReviewResponse
-	4,  // 29: music.central.v1.LibraryService.DeleteReview:output_type -> music.central.v1.DeleteReviewResponse
-	6,  // 30: music.central.v1.LibraryService.ListReleaseReviews:output_type -> music.central.v1.ListReleaseReviewsResponse
-	8,  // 31: music.central.v1.LibraryService.GetUser:output_type -> music.central.v1.GetUserResponse
-	10, // 32: music.central.v1.LibraryService.ListUserReviews:output_type -> music.central.v1.ListUserReviewsResponse
-	12, // 33: music.central.v1.LibraryService.ListUserCharts:output_type -> music.central.v1.ListUserChartsResponse
-	14, // 34: music.central.v1.LibraryService.ListUserLists:output_type -> music.central.v1.ListUserListsResponse
-	16, // 35: music.central.v1.LibraryService.CreateList:output_type -> music.central.v1.CreateListResponse
-	18, // 36: music.central.v1.LibraryService.GetList:output_type -> music.central.v1.GetListResponse
-	20, // 37: music.central.v1.LibraryService.UpdateList:output_type -> music.central.v1.UpdateListResponse
-	22, // 38: music.central.v1.LibraryService.DeleteList:output_type -> music.central.v1.DeleteListResponse
-	24, // 39: music.central.v1.LibraryService.ListListItems:output_type -> music.central.v1.ListListItemsResponse
-	26, // 40: music.central.v1.LibraryService.AddListItem:output_type -> music.central.v1.AddListItemResponse
-	28, // 41: music.central.v1.LibraryService.MoveListItem:output_type -> music.central.v1.MoveListItemResponse
-	30, // 42: music.central.v1.LibraryService.RemoveListItem:output_type -> music.central.v1.RemoveListItemResponse
-	28, // [28:43] is the sub-list for method output_type
-	13, // [13:28] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	32, // 0: music.central.v1.ChartEntry.release:type_name -> music.central.v1.ReleaseSummary
+	33, // 1: music.central.v1.PutReviewResponse.review:type_name -> music.central.v1.Review
+	33, // 2: music.central.v1.ListReleaseReviewsResponse.reviews:type_name -> music.central.v1.Review
+	34, // 3: music.central.v1.GetUserResponse.profile:type_name -> music.central.v1.Profile
+	33, // 4: music.central.v1.ListUserReviewsResponse.reviews:type_name -> music.central.v1.Review
+	0,  // 5: music.central.v1.ListUserChartsRequest.kind:type_name -> music.central.v1.ChartKind
+	1,  // 6: music.central.v1.ListUserChartsResponse.entries:type_name -> music.central.v1.ChartEntry
+	35, // 7: music.central.v1.ListUserListsResponse.lists:type_name -> music.central.v1.List
+	35, // 8: music.central.v1.CreateListResponse.list:type_name -> music.central.v1.List
+	35, // 9: music.central.v1.GetListResponse.list:type_name -> music.central.v1.List
+	35, // 10: music.central.v1.UpdateListResponse.list:type_name -> music.central.v1.List
+	36, // 11: music.central.v1.ListListItemsResponse.items:type_name -> music.central.v1.ListItem
+	36, // 12: music.central.v1.AddListItemResponse.item:type_name -> music.central.v1.ListItem
+	36, // 13: music.central.v1.MoveListItemResponse.item:type_name -> music.central.v1.ListItem
+	2,  // 14: music.central.v1.LibraryService.PutReview:input_type -> music.central.v1.PutReviewRequest
+	4,  // 15: music.central.v1.LibraryService.DeleteReview:input_type -> music.central.v1.DeleteReviewRequest
+	6,  // 16: music.central.v1.LibraryService.ListReleaseReviews:input_type -> music.central.v1.ListReleaseReviewsRequest
+	8,  // 17: music.central.v1.LibraryService.GetUser:input_type -> music.central.v1.GetUserRequest
+	10, // 18: music.central.v1.LibraryService.ListUserReviews:input_type -> music.central.v1.ListUserReviewsRequest
+	12, // 19: music.central.v1.LibraryService.ListUserCharts:input_type -> music.central.v1.ListUserChartsRequest
+	14, // 20: music.central.v1.LibraryService.ListUserLists:input_type -> music.central.v1.ListUserListsRequest
+	16, // 21: music.central.v1.LibraryService.CreateList:input_type -> music.central.v1.CreateListRequest
+	18, // 22: music.central.v1.LibraryService.GetList:input_type -> music.central.v1.GetListRequest
+	20, // 23: music.central.v1.LibraryService.UpdateList:input_type -> music.central.v1.UpdateListRequest
+	22, // 24: music.central.v1.LibraryService.DeleteList:input_type -> music.central.v1.DeleteListRequest
+	24, // 25: music.central.v1.LibraryService.ListListItems:input_type -> music.central.v1.ListListItemsRequest
+	26, // 26: music.central.v1.LibraryService.AddListItem:input_type -> music.central.v1.AddListItemRequest
+	28, // 27: music.central.v1.LibraryService.MoveListItem:input_type -> music.central.v1.MoveListItemRequest
+	30, // 28: music.central.v1.LibraryService.RemoveListItem:input_type -> music.central.v1.RemoveListItemRequest
+	3,  // 29: music.central.v1.LibraryService.PutReview:output_type -> music.central.v1.PutReviewResponse
+	5,  // 30: music.central.v1.LibraryService.DeleteReview:output_type -> music.central.v1.DeleteReviewResponse
+	7,  // 31: music.central.v1.LibraryService.ListReleaseReviews:output_type -> music.central.v1.ListReleaseReviewsResponse
+	9,  // 32: music.central.v1.LibraryService.GetUser:output_type -> music.central.v1.GetUserResponse
+	11, // 33: music.central.v1.LibraryService.ListUserReviews:output_type -> music.central.v1.ListUserReviewsResponse
+	13, // 34: music.central.v1.LibraryService.ListUserCharts:output_type -> music.central.v1.ListUserChartsResponse
+	15, // 35: music.central.v1.LibraryService.ListUserLists:output_type -> music.central.v1.ListUserListsResponse
+	17, // 36: music.central.v1.LibraryService.CreateList:output_type -> music.central.v1.CreateListResponse
+	19, // 37: music.central.v1.LibraryService.GetList:output_type -> music.central.v1.GetListResponse
+	21, // 38: music.central.v1.LibraryService.UpdateList:output_type -> music.central.v1.UpdateListResponse
+	23, // 39: music.central.v1.LibraryService.DeleteList:output_type -> music.central.v1.DeleteListResponse
+	25, // 40: music.central.v1.LibraryService.ListListItems:output_type -> music.central.v1.ListListItemsResponse
+	27, // 41: music.central.v1.LibraryService.AddListItem:output_type -> music.central.v1.AddListItemResponse
+	29, // 42: music.central.v1.LibraryService.MoveListItem:output_type -> music.central.v1.MoveListItemResponse
+	31, // 43: music.central.v1.LibraryService.RemoveListItem:output_type -> music.central.v1.RemoveListItemResponse
+	29, // [29:44] is the sub-list for method output_type
+	14, // [14:29] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_library_proto_init() }
@@ -1829,13 +1894,14 @@ func file_music_central_v1_library_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_library_proto_rawDesc), len(file_music_central_v1_library_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_music_central_v1_library_proto_goTypes,
 		DependencyIndexes: file_music_central_v1_library_proto_depIdxs,
+		EnumInfos:         file_music_central_v1_library_proto_enumTypes,
 		MessageInfos:      file_music_central_v1_library_proto_msgTypes,
 	}.Build()
 	File_music_central_v1_library_proto = out.File
