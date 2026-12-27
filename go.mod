@@ -2,6 +2,8 @@ module github.com/SSinghNet/music-contracts
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.35.0
 	google.golang.org/genproto v0.0.0-20261214173527-5f09e1c32006
