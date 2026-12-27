@@ -167,6 +167,7 @@ message ListReleaseReviewsRequest {
 message ListReleaseReviewsResponse {
   repeated Review reviews = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message GetUserRequest {
@@ -194,6 +195,7 @@ message ListUserReviewsRequest {
 message ListUserReviewsResponse {
   repeated Review reviews = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message ListUserChartsRequest {
@@ -207,6 +209,7 @@ message ListUserChartsRequest {
 message ListUserChartsResponse {
   repeated ChartEntry entries = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message ListUserListsRequest {
@@ -218,6 +221,7 @@ message ListUserListsRequest {
 message ListUserListsResponse {
   repeated List lists = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message CreateListRequest {
@@ -262,6 +266,7 @@ message ListListItemsRequest {
 message ListListItemsResponse {
   repeated ListItem items = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message AddListItemRequest {
@@ -316,6 +321,7 @@ message ListListenedRequest {
 message ListListenedResponse {
   repeated ListenedRelease releases = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message ReleaseState {

@@ -1072,6 +1072,44 @@
         ]
       }
     },
+    "/v1/artists": {
+      "get": {
+        "operationId": "CatalogService_ListArtists",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListArtistsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "CatalogService"
+        ],
+        "security": []
+      }
+    },
     "/v1/artists/{id}": {
       "get": {
         "operationId": "CatalogService_GetArtist",
@@ -2051,6 +2089,29 @@
             "type": "string"
           }
         ],
+        "tags": [
+          "CatalogService"
+        ],
+        "security": []
+      }
+    },
+    "/v1/new-music/filters": {
+      "get": {
+        "operationId": "CatalogService_GetNewMusicFilters",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetNewMusicFiltersResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
         "tags": [
           "CatalogService"
         ],
@@ -3321,6 +3382,23 @@
         }
       }
     },
+    "GetNewMusicFiltersResponse": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "special_labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "GetPendingItemResponse": {
       "type": "object",
       "properties": {
@@ -3463,6 +3541,29 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ListArtistsResponse": {
+      "type": "object",
+      "properties": {
+        "artists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ArtistSummary"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3505,6 +3606,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3520,6 +3625,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3547,6 +3656,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3562,6 +3675,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3577,6 +3694,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3592,6 +3713,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3607,6 +3732,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3637,6 +3766,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3652,6 +3785,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3667,6 +3804,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3682,6 +3823,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3697,6 +3842,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3712,6 +3861,10 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -4498,6 +4651,22 @@
         },
         "next_page_token": {
           "type": "string"
+        },
+        "total_releases": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "total_artists": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "total_tags": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "total_lists": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
