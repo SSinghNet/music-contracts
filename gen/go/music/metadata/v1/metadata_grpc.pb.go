@@ -22,6 +22,7 @@ const (
 	MetadataService_Search_FullMethodName             = "/music.metadata.v1.MetadataService/Search"
 	MetadataService_GetArtist_FullMethodName          = "/music.metadata.v1.MetadataService/GetArtist"
 	MetadataService_GetRelease_FullMethodName         = "/music.metadata.v1.MetadataService/GetRelease"
+	MetadataService_GetTrack_FullMethodName           = "/music.metadata.v1.MetadataService/GetTrack"
 	MetadataService_ListArtistReleases_FullMethodName = "/music.metadata.v1.MetadataService/ListArtistReleases"
 	MetadataService_MatchRelease_FullMethodName       = "/music.metadata.v1.MetadataService/MatchRelease"
 )
@@ -33,6 +34,7 @@ type MetadataServiceClient interface {
 	Search(ctx context.Context, in *SearchRequest, opts ...grpc.CallOption) (*SearchResponse, error)
 	GetArtist(ctx context.Context, in *GetArtistRequest, opts ...grpc.CallOption) (*GetArtistResponse, error)
 	GetRelease(ctx context.Context, in *GetReleaseRequest, opts ...grpc.CallOption) (*GetReleaseResponse, error)
+	GetTrack(ctx context.Context, in *GetTrackRequest, opts ...grpc.CallOption) (*GetTrackResponse, error)
 	ListArtistReleases(ctx context.Context, in *ListArtistReleasesRequest, opts ...grpc.CallOption) (*ListArtistReleasesResponse, error)
 	MatchRelease(ctx context.Context, in *MatchReleaseRequest, opts ...grpc.CallOption) (*MatchReleaseResponse, error)
 }
@@ -75,6 +77,16 @@ func (c *metadataServiceClient) GetRelease(ctx context.Context, in *GetReleaseRe
 	return out, nil
 }
 
+func (c *metadataServiceClient) GetTrack(ctx context.Context, in *GetTrackRequest, opts ...grpc.CallOption) (*GetTrackResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTrackResponse)
+	err := c.cc.Invoke(ctx, MetadataService_GetTrack_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *metadataServiceClient) ListArtistReleases(ctx context.Context, in *ListArtistReleasesRequest, opts ...grpc.CallOption) (*ListArtistReleasesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListArtistReleasesResponse)
@@ -102,6 +114,7 @@ type MetadataServiceServer interface {
 	Search(context.Context, *SearchRequest) (*SearchResponse, error)
 	GetArtist(context.Context, *GetArtistRequest) (*GetArtistResponse, error)
 	GetRelease(context.Context, *GetReleaseRequest) (*GetReleaseResponse, error)
+	GetTrack(context.Context, *GetTrackRequest) (*GetTrackResponse, error)
 	ListArtistReleases(context.Context, *ListArtistReleasesRequest) (*ListArtistReleasesResponse, error)
 	MatchRelease(context.Context, *MatchReleaseRequest) (*MatchReleaseResponse, error)
 	mustEmbedUnimplementedMetadataServiceServer()
@@ -122,6 +135,9 @@ func (UnimplementedMetadataServiceServer) GetArtist(context.Context, *GetArtistR
 }
 func (UnimplementedMetadataServiceServer) GetRelease(context.Context, *GetReleaseRequest) (*GetReleaseResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRelease not implemented")
+}
+func (UnimplementedMetadataServiceServer) GetTrack(context.Context, *GetTrackRequest) (*GetTrackResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTrack not implemented")
 }
 func (UnimplementedMetadataServiceServer) ListArtistReleases(context.Context, *ListArtistReleasesRequest) (*ListArtistReleasesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListArtistReleases not implemented")
@@ -204,6 +220,24 @@ func _MetadataService_GetRelease_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MetadataService_GetTrack_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTrackRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MetadataServiceServer).GetTrack(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MetadataService_GetTrack_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MetadataServiceServer).GetTrack(ctx, req.(*GetTrackRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _MetadataService_ListArtistReleases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListArtistReleasesRequest)
 	if err := dec(in); err != nil {
@@ -258,6 +292,10 @@ var MetadataService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRelease",
 			Handler:    _MetadataService_GetRelease_Handler,
+		},
+		{
+			MethodName: "GetTrack",
+			Handler:    _MetadataService_GetTrack_Handler,
 		},
 		{
 			MethodName: "ListArtistReleases",

@@ -21,6 +21,10 @@ service MetadataService {
     option (google.api.http) = {get: "/v1/releases/{id}"};
   }
 
+  rpc GetTrack(GetTrackRequest) returns (GetTrackResponse) {
+    option (google.api.http) = {get: "/v1/tracks/{id}"};
+  }
+
   rpc ListArtistReleases(ListArtistReleasesRequest) returns (ListArtistReleasesResponse) {
     option (google.api.http) = {get: "/v1/artists/{artist_id}/releases"};
   }
@@ -143,6 +147,16 @@ message Track {
   repeated ArtistCredit artist_credits = 6;
 }
 
+message Recording {
+  string id = 1;
+  string title = 2;
+  repeated ArtistCredit artist_credits = 3;
+  google.protobuf.Duration duration = 4;
+  string disambiguation = 5;
+  google.type.Date first_release_date = 6;
+  repeated ReleaseSummary releases = 7;
+}
+
 message ArtistCredit {
   string artist_id = 1;
   string name = 2;
@@ -228,6 +242,14 @@ message GetReleaseRequest {
 
 message GetReleaseResponse {
   Release release = 1;
+}
+
+message GetTrackRequest {
+  string id = 1;
+}
+
+message GetTrackResponse {
+  Recording recording = 1;
 }
 
 message ListArtistReleasesRequest {
