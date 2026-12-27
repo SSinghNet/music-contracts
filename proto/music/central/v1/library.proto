@@ -33,6 +33,10 @@ service LibraryService {
     option (google.api.http) = {get: "/v1/me/listened"};
   }
 
+  rpc ListMyReleaseStates(ListMyReleaseStatesRequest) returns (ListMyReleaseStatesResponse) {
+    option (google.api.http) = {get: "/v1/me/release-states"};
+  }
+
   rpc ListReleaseReviews(ListReleaseReviewsRequest) returns (ListReleaseReviewsResponse) {
     option (google.api.http) = {get: "/v1/releases/{release_id}/reviews"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
@@ -42,6 +46,13 @@ service LibraryService {
 
   rpc GetUser(GetUserRequest) returns (GetUserResponse) {
     option (google.api.http) = {get: "/v1/users/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc GetUserByUsername(GetUserByUsernameRequest) returns (GetUserByUsernameResponse) {
+    option (google.api.http) = {get: "/v1/usernames/{username}"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       security: {}
     };
@@ -163,6 +174,14 @@ message GetUserRequest {
 }
 
 message GetUserResponse {
+  Profile profile = 1;
+}
+
+message GetUserByUsernameRequest {
+  string username = 1;
+}
+
+message GetUserByUsernameResponse {
   Profile profile = 1;
 }
 
@@ -297,4 +316,18 @@ message ListListenedRequest {
 message ListListenedResponse {
   repeated ListenedRelease releases = 1;
   string next_page_token = 2;
+}
+
+message ReleaseState {
+  string release_id = 1;
+  google.protobuf.Timestamp listened_at = 2;
+  Review review = 3;
+}
+
+message ListMyReleaseStatesRequest {
+  repeated string release_ids = 1;
+}
+
+message ListMyReleaseStatesResponse {
+  repeated ReleaseState states = 1;
 }
