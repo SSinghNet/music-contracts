@@ -2856,6 +2856,9 @@
         },
         "musicbrainz_id": {
           "type": "string"
+        },
+        "image_credit": {
+          "$ref": "#/definitions/ImageCredit"
         }
       }
     },
@@ -3234,6 +3237,23 @@
       "properties": {
         "profile": {
           "$ref": "#/definitions/Profile"
+        }
+      }
+    },
+    "ImageCredit": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "license_url": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
         }
       }
     },
