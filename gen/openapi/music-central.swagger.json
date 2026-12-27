@@ -16,6 +16,9 @@
     },
     {
       "name": "LibraryService"
+    },
+    {
+      "name": "SpotifyService"
     }
   ],
   "schemes": [
@@ -1545,6 +1548,43 @@
         ]
       }
     },
+    "/v1/me/listened": {
+      "get": {
+        "operationId": "LibraryService_ListListened",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListListenedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      }
+    },
     "/v1/me/password": {
       "post": {
         "operationId": "AccountService_ChangePassword",
@@ -1626,6 +1666,166 @@
         ],
         "tags": [
           "AccountService"
+        ]
+      }
+    },
+    "/v1/me/spotify": {
+      "get": {
+        "operationId": "SpotifyService_GetSpotifyLink",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetSpotifyLinkResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "tags": [
+          "SpotifyService"
+        ]
+      },
+      "delete": {
+        "operationId": "SpotifyService_DeleteSpotifyLink",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/DeleteSpotifyLinkResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "tags": [
+          "SpotifyService"
+        ]
+      }
+    },
+    "/v1/me/spotify/link": {
+      "post": {
+        "operationId": "SpotifyService_StartSpotifyLink",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/StartSpotifyLinkResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/StartSpotifyLinkRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SpotifyService"
+        ]
+      }
+    },
+    "/v1/me/spotify/link/complete": {
+      "post": {
+        "operationId": "SpotifyService_CompleteSpotifyLink",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CompleteSpotifyLinkResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CompleteSpotifyLinkRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SpotifyService"
+        ]
+      }
+    },
+    "/v1/me/spotify/plays": {
+      "get": {
+        "operationId": "SpotifyService_ListSpotifyPlays",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListSpotifyPlaysResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "tags": [
+          "SpotifyService"
+        ]
+      }
+    },
+    "/v1/me/spotify/releases": {
+      "post": {
+        "operationId": "SpotifyService_AddSpotifyRelease",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/AddSpotifyReleaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AddSpotifyReleaseRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SpotifyService"
         ]
       }
     },
@@ -1921,6 +2121,64 @@
           "CatalogService"
         ],
         "security": []
+      }
+    },
+    "/v1/releases/{release_id}/listened": {
+      "delete": {
+        "operationId": "LibraryService_UnmarkListened",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UnmarkListenedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      },
+      "put": {
+        "operationId": "LibraryService_MarkListened",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/MarkListenedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
       }
     },
     "/v1/releases/{release_id}/review": {
@@ -2500,6 +2758,34 @@
         }
       }
     },
+    "AddSpotifyReleaseRequest": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "artists": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "type": {
+          "$ref": "#/definitions/ReleaseType"
+        },
+        "release_date": {
+          "$ref": "#/definitions/Date"
+        }
+      }
+    },
+    "AddSpotifyReleaseResponse": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "$ref": "#/definitions/Release"
+        }
+      }
+    },
     "Any": {
       "type": "object",
       "properties": {
@@ -2655,6 +2941,20 @@
       ],
       "default": "CHART_KIND_UNSPECIFIED"
     },
+    "CompleteSpotifyLinkRequest": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      }
+    },
+    "CompleteSpotifyLinkResponse": {
+      "type": "object"
+    },
     "Cover": {
       "type": "object",
       "properties": {
@@ -2793,6 +3093,9 @@
     "DeleteReviewResponse": {
       "type": "object"
     },
+    "DeleteSpotifyLinkResponse": {
+      "type": "object"
+    },
     "DeleteTagResponse": {
       "type": "object"
     },
@@ -2908,6 +3211,21 @@
       "properties": {
         "release": {
           "$ref": "#/definitions/Release"
+        }
+      }
+    },
+    "GetSpotifyLinkResponse": {
+      "type": "object",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "linked": {
+          "type": "boolean"
+        },
+        "linked_at": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     },
@@ -3028,6 +3346,21 @@
         }
       }
     },
+    "ListListenedResponse": {
+      "type": "object",
+      "properties": {
+        "releases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ListenedRelease"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        }
+      }
+    },
     "ListNewMusicResponse": {
       "type": "object",
       "properties": {
@@ -3085,6 +3418,21 @@
         },
         "next_page_token": {
           "type": "string"
+        }
+      }
+    },
+    "ListSpotifyPlaysResponse": {
+      "type": "object",
+      "properties": {
+        "now_playing": {
+          "$ref": "#/definitions/SpotifyNowPlaying"
+        },
+        "recent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/SpotifyPlay"
+          }
         }
       }
     },
@@ -3178,6 +3526,18 @@
         }
       }
     },
+    "ListenedRelease": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "$ref": "#/definitions/ReleaseSummary"
+        },
+        "marked_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
     "LoginRequest": {
       "type": "object",
       "properties": {
@@ -3206,6 +3566,9 @@
       }
     },
     "LogoutResponse": {
+      "type": "object"
+    },
+    "MarkListenedResponse": {
       "type": "object"
     },
     "Medium": {
@@ -3919,6 +4282,102 @@
         }
       }
     },
+    "SpotifyAlbum": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "artists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/SpotifyName"
+          }
+        },
+        "release_date": {
+          "$ref": "#/definitions/Date"
+        },
+        "cover_url": {
+          "type": "string"
+        }
+      }
+    },
+    "SpotifyName": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "SpotifyNowPlaying": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "$ref": "#/definitions/SpotifyTrack"
+        },
+        "playing": {
+          "type": "boolean"
+        },
+        "progress": {
+          "type": "string"
+        }
+      }
+    },
+    "SpotifyPlay": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "$ref": "#/definitions/SpotifyTrack"
+        },
+        "played_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "SpotifyTrack": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "artists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/SpotifyName"
+          }
+        },
+        "duration": {
+          "type": "string"
+        },
+        "album": {
+          "$ref": "#/definitions/SpotifyAlbum"
+        }
+      }
+    },
+    "StartSpotifyLinkRequest": {
+      "type": "object"
+    },
+    "StartSpotifyLinkResponse": {
+      "type": "object",
+      "properties": {
+        "authorize_url": {
+          "type": "string"
+        }
+      }
+    },
     "Status": {
       "type": "object",
       "properties": {
@@ -4005,6 +4464,9 @@
           "type": "string"
         }
       }
+    },
+    "UnmarkListenedResponse": {
+      "type": "object"
     },
     "UpdateListBody": {
       "type": "object",

@@ -3,6 +3,7 @@ syntax = "proto3";
 package music.central.v1;
 
 import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
 import "music/central/v1/types.proto";
 import "protoc-gen-openapiv2/options/annotations.proto";
 
@@ -18,6 +19,18 @@ service LibraryService {
 
   rpc DeleteReview(DeleteReviewRequest) returns (DeleteReviewResponse) {
     option (google.api.http) = {delete: "/v1/releases/{release_id}/review"};
+  }
+
+  rpc MarkListened(MarkListenedRequest) returns (MarkListenedResponse) {
+    option (google.api.http) = {put: "/v1/releases/{release_id}/listened"};
+  }
+
+  rpc UnmarkListened(UnmarkListenedRequest) returns (UnmarkListenedResponse) {
+    option (google.api.http) = {delete: "/v1/releases/{release_id}/listened"};
+  }
+
+  rpc ListListened(ListListenedRequest) returns (ListListenedResponse) {
+    option (google.api.http) = {get: "/v1/me/listened"};
   }
 
   rpc ListReleaseReviews(ListReleaseReviewsRequest) returns (ListReleaseReviewsResponse) {
@@ -258,3 +271,30 @@ message RemoveListItemRequest {
 }
 
 message RemoveListItemResponse {}
+
+message ListenedRelease {
+  ReleaseSummary release = 1;
+  google.protobuf.Timestamp marked_at = 2;
+}
+
+message MarkListenedRequest {
+  string release_id = 1;
+}
+
+message MarkListenedResponse {}
+
+message UnmarkListenedRequest {
+  string release_id = 1;
+}
+
+message UnmarkListenedResponse {}
+
+message ListListenedRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListListenedResponse {
+  repeated ListenedRelease releases = 1;
+  string next_page_token = 2;
+}

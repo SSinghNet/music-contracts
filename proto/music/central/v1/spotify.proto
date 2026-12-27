@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package music.central.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+import "music/central/v1/types.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1";
+
+service SpotifyService {
+  rpc GetSpotifyLink(GetSpotifyLinkRequest) returns (GetSpotifyLinkResponse) {
+    option (google.api.http) = {get: "/v1/me/spotify"};
+  }
+
+  rpc StartSpotifyLink(StartSpotifyLinkRequest) returns (StartSpotifyLinkResponse) {
+    option (google.api.http) = {
+      post: "/v1/me/spotify/link"
+      body: "*"
+    };
+  }
+
+  rpc CompleteSpotifyLink(CompleteSpotifyLinkRequest) returns (CompleteSpotifyLinkResponse) {
+    option (google.api.http) = {
+      post: "/v1/me/spotify/link/complete"
+      body: "*"
+    };
+  }
+
+  rpc DeleteSpotifyLink(DeleteSpotifyLinkRequest) returns (DeleteSpotifyLinkResponse) {
+    option (google.api.http) = {delete: "/v1/me/spotify"};
+  }
+
+  rpc ListSpotifyPlays(ListSpotifyPlaysRequest) returns (ListSpotifyPlaysResponse) {
+    option (google.api.http) = {get: "/v1/me/spotify/plays"};
+  }
+
+  rpc AddSpotifyRelease(AddSpotifyReleaseRequest) returns (AddSpotifyReleaseResponse) {
+    option (google.api.http) = {
+      post: "/v1/me/spotify/releases"
+      body: "*"
+    };
+  }
+}
+
+message SpotifyName {
+  string name = 1;
+  string url = 2;
+}
+
+message SpotifyTrack {
+  string title = 1;
+  string url = 2;
+  repeated SpotifyName artists = 3;
+  google.protobuf.Duration duration = 4;
+  SpotifyAlbum album = 5;
+}
+
+message SpotifyAlbum {
+  string title = 1;
+  string url = 2;
+  repeated SpotifyName artists = 3;
+  google.type.Date release_date = 4;
+  string cover_url = 5;
+}
+
+message SpotifyPlay {
+  SpotifyTrack track = 1;
+  google.protobuf.Timestamp played_at = 2;
+}
+
+message SpotifyNowPlaying {
+  SpotifyTrack track = 1;
+  bool playing = 2;
+  google.protobuf.Duration progress = 3;
+}
+
+message GetSpotifyLinkRequest {}
+
+message GetSpotifyLinkResponse {
+  bool available = 1;
+  bool linked = 2;
+  google.protobuf.Timestamp linked_at = 3;
+}
+
+message StartSpotifyLinkRequest {}
+
+message StartSpotifyLinkResponse {
+  string authorize_url = 1;
+}
+
+message CompleteSpotifyLinkRequest {
+  string code = 1;
+  string state = 2;
+}
+
+message CompleteSpotifyLinkResponse {}
+
+message DeleteSpotifyLinkRequest {}
+
+message DeleteSpotifyLinkResponse {}
+
+message ListSpotifyPlaysRequest {}
+
+message ListSpotifyPlaysResponse {
+  SpotifyNowPlaying now_playing = 1;
+  repeated SpotifyPlay recent = 2;
+}
+
+message AddSpotifyReleaseRequest {
+  string title = 1;
+  repeated string artists = 2;
+  ReleaseType type = 3;
+  google.type.Date release_date = 4;
+}
+
+message AddSpotifyReleaseResponse {
+  Release release = 1;
+}
