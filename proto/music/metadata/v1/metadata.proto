@@ -94,6 +94,14 @@ message Artist {
   ListeningStats listening_stats = 17;
   repeated ArtistRef similar_artists = 18;
   repeated Source unavailable_sources = 19;
+  ImageCredit image_credit = 20;
+}
+
+message ImageCredit {
+  string author = 1;
+  string license = 2;
+  string license_url = 3;
+  string source_url = 4;
 }
 
 message Release {

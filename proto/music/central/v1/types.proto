@@ -124,6 +124,14 @@ message Artist {
   SourcedText bio = 10;
   repeated Link links = 11;
   string musicbrainz_id = 12;
+  ImageCredit image_credit = 13;
+}
+
+message ImageCredit {
+  string author = 1;
+  string license = 2;
+  string license_url = 3;
+  string source_url = 4;
 }
 
 message ArtistSummary {
