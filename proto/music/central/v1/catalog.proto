@@ -1,0 +1,194 @@
+syntax = "proto3";
+
+package music.central.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+import "music/central/v1/types.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1";
+
+service CatalogService {
+  rpc ListReleases(ListReleasesRequest) returns (ListReleasesResponse) {
+    option (google.api.http) = {get: "/v1/releases"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc GetRelease(GetReleaseRequest) returns (GetReleaseResponse) {
+    option (google.api.http) = {get: "/v1/releases/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc GetArtist(GetArtistRequest) returns (GetArtistResponse) {
+    option (google.api.http) = {get: "/v1/artists/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListArtistReleases(ListArtistReleasesRequest) returns (ListArtistReleasesResponse) {
+    option (google.api.http) = {get: "/v1/artists/{id}/releases"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListTags(ListTagsRequest) returns (ListTagsResponse) {
+    option (google.api.http) = {get: "/v1/tags"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListTagReleases(ListTagReleasesRequest) returns (ListTagReleasesResponse) {
+    option (google.api.http) = {get: "/v1/tags/{id}/releases"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc Search(SearchRequest) returns (SearchResponse) {
+    option (google.api.http) = {get: "/v1/search"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListNewMusic(ListNewMusicRequest) returns (ListNewMusicResponse) {
+    option (google.api.http) = {get: "/v1/new-music"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+}
+
+enum ReleaseSort {
+  RELEASE_SORT_UNSPECIFIED = 0;
+  RELEASE_SORT_NEWEST = 1;
+  RELEASE_SORT_OLDEST = 2;
+  RELEASE_SORT_TITLE = 3;
+  RELEASE_SORT_HIGHEST_SCORE = 4;
+  RELEASE_SORT_RECENTLY_ADDED = 5;
+}
+
+enum SearchType {
+  SEARCH_TYPE_UNSPECIFIED = 0;
+  SEARCH_TYPE_RELEASE = 1;
+  SEARCH_TYPE_ARTIST = 2;
+  SEARCH_TYPE_TAG = 3;
+  SEARCH_TYPE_LIST = 4;
+}
+
+message NewMusicItem {
+  string id = 1;
+  ReleaseSummary release = 2;
+  string source = 3;
+  string link = 4;
+  google.protobuf.Timestamp publish_date = 5;
+  string special_label = 6;
+}
+
+message ListReleasesRequest {
+  string artist_id = 1;
+  string tag_id = 2;
+  repeated ReleaseType types = 3;
+  google.type.Date released_from = 4;
+  google.type.Date released_to = 5;
+  string musicbrainz_id = 6;
+  ReleaseSort sort = 7;
+  int32 page_size = 8;
+  string page_token = 9;
+}
+
+message ListReleasesResponse {
+  repeated ReleaseSummary releases = 1;
+  string next_page_token = 2;
+}
+
+message GetReleaseRequest {
+  string id = 1;
+}
+
+message GetReleaseResponse {
+  Release release = 1;
+}
+
+message GetArtistRequest {
+  string id = 1;
+}
+
+message GetArtistResponse {
+  Artist artist = 1;
+}
+
+message ListArtistReleasesRequest {
+  string id = 1;
+  repeated ReleaseType types = 2;
+  ReleaseSort sort = 3;
+  int32 page_size = 4;
+  string page_token = 5;
+}
+
+message ListArtistReleasesResponse {
+  repeated ReleaseSummary releases = 1;
+  string next_page_token = 2;
+}
+
+message ListTagsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListTagsResponse {
+  repeated Tag tags = 1;
+  string next_page_token = 2;
+}
+
+message ListTagReleasesRequest {
+  string id = 1;
+  repeated ReleaseType types = 2;
+  ReleaseSort sort = 3;
+  int32 page_size = 4;
+  string page_token = 5;
+}
+
+message ListTagReleasesResponse {
+  repeated ReleaseSummary releases = 1;
+  string next_page_token = 2;
+}
+
+message SearchRequest {
+  string q = 1;
+  repeated SearchType types = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message SearchResponse {
+  repeated ReleaseSummary releases = 1;
+  repeated ArtistSummary artists = 2;
+  repeated Tag tags = 3;
+  repeated List lists = 4;
+  string next_page_token = 5;
+}
+
+message ListNewMusicRequest {
+  repeated string sources = 1;
+  repeated string special_labels = 2;
+  repeated ReleaseType types = 3;
+  google.type.Date published_from = 4;
+  google.type.Date published_to = 5;
+  int32 page_size = 6;
+  string page_token = 7;
+}
+
+message ListNewMusicResponse {
+  repeated NewMusicItem items = 1;
+  string next_page_token = 2;
+}

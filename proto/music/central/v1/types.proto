@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package music.central.v1;
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1";
+
+enum ReleaseType {
+  RELEASE_TYPE_UNSPECIFIED = 0;
+  RELEASE_TYPE_ALBUM = 1;
+  RELEASE_TYPE_EP = 2;
+  RELEASE_TYPE_SINGLE = 3;
+  RELEASE_TYPE_BROADCAST = 4;
+  RELEASE_TYPE_OTHER = 5;
+  RELEASE_TYPE_TRACK = 6;
+}
+
+enum TagSource {
+  TAG_SOURCE_UNSPECIFIED = 0;
+  TAG_SOURCE_MUSICBRAINZ = 1;
+  TAG_SOURCE_MANUAL = 2;
+}
+
+message MusicBrainzReference {
+  string release_group_id = 1;
+  string edition_id = 2;
+  string recording_id = 3;
+}
+
+message ArtistCredit {
+  string artist_id = 1;
+  string name = 2;
+  string join_phrase = 3;
+}
+
+message Link {
+  string type = 1;
+  string url = 2;
+}
+
+message SourcedText {
+  string text = 1;
+  string source_url = 2;
+  string license = 3;
+}
+
+message Release {
+  string id = 1;
+  string title = 2;
+  repeated ArtistCredit artist_credits = 3;
+  ReleaseType type = 4;
+  repeated string secondary_types = 5;
+  google.type.Date release_date = 6;
+  google.type.Date first_release_date = 7;
+  string disambiguation = 8;
+  string edition_note = 9;
+  google.protobuf.Duration duration = 10;
+  string cover_url = 11;
+  repeated ReleaseTag tags = 12;
+  repeated Link links = 13;
+  SourcedText description = 14;
+  ReleaseStats stats = 15;
+  repeated Medium media = 16;
+  repeated ReleaseSummary other_editions = 17;
+  MusicBrainzReference musicbrainz = 18;
+}
+
+message ReleaseSummary {
+  string id = 1;
+  string title = 2;
+  repeated ArtistCredit artist_credits = 3;
+  ReleaseType type = 4;
+  google.type.Date release_date = 5;
+  string disambiguation = 6;
+  string edition_note = 7;
+  string cover_url = 8;
+  optional double average_score = 9;
+}
+
+message ReleaseStats {
+  int32 review_count = 1;
+  optional double average_score = 2;
+  int64 listen_count = 3;
+  int64 listener_count = 4;
+  optional double musicbrainz_rating = 5;
+  int32 musicbrainz_votes = 6;
+}
+
+message ReleaseTag {
+  string id = 1;
+  string name = 2;
+  TagSource source = 3;
+}
+
+message Medium {
+  int32 position = 1;
+  string format = 2;
+  string title = 3;
+  repeated Track tracks = 4;
+}
+
+message Track {
+  int32 position = 1;
+  string number = 2;
+  string title = 3;
+  google.protobuf.Duration duration = 4;
+  repeated ArtistCredit artist_credits = 5;
+  string recording_id = 6;
+}
+
+message Artist {
+  string id = 1;
+  string name = 2;
+  string sort_name = 3;
+  string disambiguation = 4;
+  string country = 5;
+  google.type.Date begin_date = 6;
+  google.type.Date end_date = 7;
+  bool ended = 8;
+  string image_url = 9;
+  SourcedText bio = 10;
+  repeated Link links = 11;
+  string musicbrainz_id = 12;
+}
+
+message ArtistSummary {
+  string id = 1;
+  string name = 2;
+  string disambiguation = 3;
+  string image_url = 4;
+}
+
+message Tag {
+  string id = 1;
+  string name = 2;
+  int32 release_count = 3;
+}
+
+message Profile {
+  string id = 1;
+  string username = 2;
+  string display_name = 3;
+  string bio = 4;
+  string picture_url = 5;
+}
+
+message UserSummary {
+  string id = 1;
+  string username = 2;
+  string display_name = 3;
+  string picture_url = 4;
+}
+
+message Review {
+  string id = 1;
+  UserSummary user = 2;
+  ReleaseSummary release = 3;
+  int32 score = 4;
+  string text_markdown = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message List {
+  string id = 1;
+  UserSummary user = 2;
+  string name = 3;
+  string description = 4;
+  int32 item_count = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ListItem {
+  string id = 1;
+  int32 position = 2;
+  ReleaseSummary release = 3;
+}

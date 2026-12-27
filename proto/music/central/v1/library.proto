@@ -1,0 +1,253 @@
+syntax = "proto3";
+
+package music.central.v1;
+
+import "google/api/annotations.proto";
+import "music/central/v1/types.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1";
+
+service LibraryService {
+  rpc PutReview(PutReviewRequest) returns (PutReviewResponse) {
+    option (google.api.http) = {
+      put: "/v1/releases/{release_id}/review"
+      body: "*"
+    };
+  }
+
+  rpc DeleteReview(DeleteReviewRequest) returns (DeleteReviewResponse) {
+    option (google.api.http) = {delete: "/v1/releases/{release_id}/review"};
+  }
+
+  rpc ListReleaseReviews(ListReleaseReviewsRequest) returns (ListReleaseReviewsResponse) {
+    option (google.api.http) = {get: "/v1/releases/{release_id}/reviews"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {get: "/v1/users/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListUserReviews(ListUserReviewsRequest) returns (ListUserReviewsResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/reviews"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListUserCharts(ListUserChartsRequest) returns (ListUserChartsResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/charts"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListUserLists(ListUserListsRequest) returns (ListUserListsResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/lists"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc CreateList(CreateListRequest) returns (CreateListResponse) {
+    option (google.api.http) = {
+      post: "/v1/lists"
+      body: "*"
+    };
+  }
+
+  rpc GetList(GetListRequest) returns (GetListResponse) {
+    option (google.api.http) = {get: "/v1/lists/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc UpdateList(UpdateListRequest) returns (UpdateListResponse) {
+    option (google.api.http) = {
+      patch: "/v1/lists/{id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteList(DeleteListRequest) returns (DeleteListResponse) {
+    option (google.api.http) = {delete: "/v1/lists/{id}"};
+  }
+
+  rpc ListListItems(ListListItemsRequest) returns (ListListItemsResponse) {
+    option (google.api.http) = {get: "/v1/lists/{list_id}/items"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc AddListItem(AddListItemRequest) returns (AddListItemResponse) {
+    option (google.api.http) = {
+      post: "/v1/lists/{list_id}/items"
+      body: "*"
+    };
+  }
+
+  rpc MoveListItem(MoveListItemRequest) returns (MoveListItemResponse) {
+    option (google.api.http) = {
+      patch: "/v1/lists/{list_id}/items/{item_id}"
+      body: "*"
+    };
+  }
+
+  rpc RemoveListItem(RemoveListItemRequest) returns (RemoveListItemResponse) {
+    option (google.api.http) = {delete: "/v1/lists/{list_id}/items/{item_id}"};
+  }
+}
+
+message ChartEntry {
+  int32 rank = 1;
+  ReleaseSummary release = 2;
+  int32 score = 3;
+}
+
+message PutReviewRequest {
+  string release_id = 1;
+  optional int32 score = 2;
+  string text_markdown = 3;
+}
+
+message PutReviewResponse {
+  Review review = 1;
+}
+
+message DeleteReviewRequest {
+  string release_id = 1;
+}
+
+message DeleteReviewResponse {}
+
+message ListReleaseReviewsRequest {
+  string release_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListReleaseReviewsResponse {
+  repeated Review reviews = 1;
+  string next_page_token = 2;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  Profile profile = 1;
+}
+
+message ListUserReviewsRequest {
+  string user_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListUserReviewsResponse {
+  repeated Review reviews = 1;
+  string next_page_token = 2;
+}
+
+message ListUserChartsRequest {
+  string user_id = 1;
+  int32 year = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListUserChartsResponse {
+  repeated ChartEntry entries = 1;
+  string next_page_token = 2;
+}
+
+message ListUserListsRequest {
+  string user_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListUserListsResponse {
+  repeated List lists = 1;
+  string next_page_token = 2;
+}
+
+message CreateListRequest {
+  string name = 1;
+  string description = 2;
+}
+
+message CreateListResponse {
+  List list = 1;
+}
+
+message GetListRequest {
+  string id = 1;
+}
+
+message GetListResponse {
+  List list = 1;
+}
+
+message UpdateListRequest {
+  string id = 1;
+  optional string name = 2;
+  optional string description = 3;
+}
+
+message UpdateListResponse {
+  List list = 1;
+}
+
+message DeleteListRequest {
+  string id = 1;
+}
+
+message DeleteListResponse {}
+
+message ListListItemsRequest {
+  string list_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListListItemsResponse {
+  repeated ListItem items = 1;
+  string next_page_token = 2;
+}
+
+message AddListItemRequest {
+  string list_id = 1;
+  string release_id = 2;
+  optional int32 position = 3;
+}
+
+message AddListItemResponse {
+  ListItem item = 1;
+}
+
+message MoveListItemRequest {
+  string list_id = 1;
+  string item_id = 2;
+  int32 position = 3;
+}
+
+message MoveListItemResponse {
+  ListItem item = 1;
+}
+
+message RemoveListItemRequest {
+  string list_id = 1;
+  string item_id = 2;
+}
+
+message RemoveListItemResponse {}

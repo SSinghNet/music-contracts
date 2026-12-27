@@ -1,0 +1,501 @@
+syntax = "proto3";
+
+package music.central.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+import "music/central/v1/types.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1";
+
+service AdminService {
+  rpc ListPendingItems(ListPendingItemsRequest) returns (ListPendingItemsResponse) {
+    option (google.api.http) = {get: "/v1/admin/pending"};
+  }
+
+  rpc GetPendingItem(GetPendingItemRequest) returns (GetPendingItemResponse) {
+    option (google.api.http) = {get: "/v1/admin/pending/{id}"};
+  }
+
+  rpc ResolvePendingItem(ResolvePendingItemRequest) returns (ResolvePendingItemResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/pending/{id}/resolve"
+      body: "*"
+    };
+  }
+
+  rpc RetryPendingItem(RetryPendingItemRequest) returns (RetryPendingItemResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/pending/{id}/retry"
+      body: "*"
+    };
+  }
+
+  rpc DismissPendingItem(DismissPendingItemRequest) returns (DismissPendingItemResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/pending/{id}/dismiss"
+      body: "*"
+    };
+  }
+
+  rpc SearchMetadata(SearchMetadataRequest) returns (SearchMetadataResponse) {
+    option (google.api.http) = {get: "/v1/admin/metadata/search"};
+  }
+
+  rpc AddRelease(AddReleaseRequest) returns (AddReleaseResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/releases"
+      body: "*"
+    };
+  }
+
+  rpc GetMetadataDiff(GetMetadataDiffRequest) returns (GetMetadataDiffResponse) {
+    option (google.api.http) = {get: "/v1/admin/releases/{release_id}/metadata-diff"};
+  }
+
+  rpc ApplyMetadataDiff(ApplyMetadataDiffRequest) returns (ApplyMetadataDiffResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/releases/{release_id}/metadata-diff/apply"
+      body: "*"
+    };
+  }
+
+  rpc UpdateRelease(UpdateReleaseRequest) returns (UpdateReleaseResponse) {
+    option (google.api.http) = {
+      patch: "/v1/admin/releases/{id}"
+      body: "*"
+    };
+  }
+
+  rpc RematchRelease(RematchReleaseRequest) returns (RematchReleaseResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/releases/{id}/rematch"
+      body: "*"
+    };
+  }
+
+  rpc AddReleaseTag(AddReleaseTagRequest) returns (AddReleaseTagResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/releases/{release_id}/tags"
+      body: "*"
+    };
+  }
+
+  rpc RemoveReleaseTag(RemoveReleaseTagRequest) returns (RemoveReleaseTagResponse) {
+    option (google.api.http) = {delete: "/v1/admin/releases/{release_id}/tags/{tag_id}"};
+  }
+
+  rpc UpdateTag(UpdateTagRequest) returns (UpdateTagResponse) {
+    option (google.api.http) = {
+      patch: "/v1/admin/tags/{id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteTag(DeleteTagRequest) returns (DeleteTagResponse) {
+    option (google.api.http) = {delete: "/v1/admin/tags/{id}"};
+  }
+
+  rpc MergeTag(MergeTagRequest) returns (MergeTagResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/tags/{id}/merge"
+      body: "*"
+    };
+  }
+
+  rpc ListCovers(ListCoversRequest) returns (ListCoversResponse) {
+    option (google.api.http) = {get: "/v1/admin/releases/{release_id}/covers"};
+  }
+
+  rpc AddCover(AddCoverRequest) returns (AddCoverResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/releases/{release_id}/covers"
+      body: "*"
+    };
+  }
+
+  rpc ShowCover(ShowCoverRequest) returns (ShowCoverResponse) {
+    option (google.api.http) = {
+      put: "/v1/admin/releases/{release_id}/covers/{cover_id}/shown"
+      body: "*"
+    };
+  }
+
+  rpc DeleteCover(DeleteCoverRequest) returns (DeleteCoverResponse) {
+    option (google.api.http) = {delete: "/v1/admin/releases/{release_id}/covers/{cover_id}"};
+  }
+
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {get: "/v1/admin/users"};
+  }
+
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/users"
+      body: "*"
+    };
+  }
+
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option (google.api.http) = {
+      patch: "/v1/admin/users/{id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteUserReview(DeleteUserReviewRequest) returns (DeleteUserReviewResponse) {
+    option (google.api.http) = {delete: "/v1/admin/reviews/{id}"};
+  }
+
+  rpc GetIngestStatus(GetIngestStatusRequest) returns (GetIngestStatusResponse) {
+    option (google.api.http) = {get: "/v1/admin/ingest"};
+  }
+}
+
+enum PendingKind {
+  PENDING_KIND_UNSPECIFIED = 0;
+  PENDING_KIND_UNMATCHED_RELEASE = 1;
+  PENDING_KIND_MISSING_COVER = 2;
+  PENDING_KIND_REVIEW_WITHOUT_SCORE = 3;
+}
+
+enum PendingStatus {
+  PENDING_STATUS_UNSPECIFIED = 0;
+  PENDING_STATUS_RETRYING = 1;
+  PENDING_STATUS_ESCALATED = 2;
+  PENDING_STATUS_RESOLVED = 3;
+  PENDING_STATUS_DISMISSED = 4;
+}
+
+enum CoverSource {
+  COVER_SOURCE_UNSPECIFIED = 0;
+  COVER_SOURCE_COVER_ART_ARCHIVE = 1;
+  COVER_SOURCE_ADMIN = 2;
+}
+
+message PendingItem {
+  string id = 1;
+  PendingKind kind = 2;
+  PendingStatus status = 3;
+  string source = 4;
+  string link = 5;
+  OriginalItem original = 6;
+  string release_id = 7;
+  int32 retry_count = 8;
+  google.protobuf.Timestamp next_retry_at = 9;
+  google.protobuf.Timestamp created_at = 10;
+}
+
+message OriginalItem {
+  string title = 1;
+  repeated string artists = 2;
+  ReleaseType type = 3;
+  google.type.Date reference_date = 4;
+  optional int32 score = 5;
+  string review_markdown = 6;
+  repeated string tags = 7;
+}
+
+message RetryAttempt {
+  google.protobuf.Timestamp attempted_at = 1;
+  string error = 2;
+}
+
+message MetadataCandidate {
+  MusicBrainzReference musicbrainz = 1;
+  string title = 2;
+  repeated ArtistCredit artist_credits = 3;
+  ReleaseType type = 4;
+  google.type.Date release_date = 5;
+  string cover_url = 6;
+  double confidence = 7;
+  string edition_note = 8;
+}
+
+message MetadataArtist {
+  string musicbrainz_id = 1;
+  string name = 2;
+  string disambiguation = 3;
+}
+
+message FieldDifference {
+  string field = 1;
+  google.protobuf.Value stored = 2;
+  google.protobuf.Value current = 3;
+}
+
+message Cover {
+  string id = 1;
+  string url = 2;
+  CoverSource source = 3;
+  bool shown = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message User {
+  Profile profile = 1;
+  bool admin = 2;
+  bool disabled = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message TopicLag {
+  string topic = 1;
+  int64 messages = 2;
+}
+
+message SourceCount {
+  string source = 1;
+  int64 releases = 2;
+}
+
+message ListPendingItemsRequest {
+  repeated PendingKind kinds = 1;
+  repeated PendingStatus statuses = 2;
+  repeated string sources = 3;
+  google.type.Date created_from = 4;
+  google.type.Date created_to = 5;
+  int32 page_size = 6;
+  string page_token = 7;
+}
+
+message ListPendingItemsResponse {
+  repeated PendingItem items = 1;
+  string next_page_token = 2;
+}
+
+message GetPendingItemRequest {
+  string id = 1;
+}
+
+message GetPendingItemResponse {
+  PendingItem item = 1;
+  repeated RetryAttempt attempts = 2;
+  repeated MetadataCandidate candidates = 3;
+}
+
+message ResolvePendingItemRequest {
+  string id = 1;
+  MusicBrainzReference musicbrainz = 2;
+  optional int32 score = 3;
+}
+
+message ResolvePendingItemResponse {
+  Release release = 1;
+}
+
+message RetryPendingItemRequest {
+  string id = 1;
+}
+
+message RetryPendingItemResponse {
+  PendingItem item = 1;
+}
+
+message DismissPendingItemRequest {
+  string id = 1;
+}
+
+message DismissPendingItemResponse {}
+
+message SearchMetadataRequest {
+  string q = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message SearchMetadataResponse {
+  repeated MetadataCandidate releases = 1;
+  repeated MetadataArtist artists = 2;
+  string next_page_token = 3;
+}
+
+message AddReleaseRequest {
+  MusicBrainzReference musicbrainz = 1;
+}
+
+message AddReleaseResponse {
+  Release release = 1;
+}
+
+message GetMetadataDiffRequest {
+  string release_id = 1;
+}
+
+message GetMetadataDiffResponse {
+  repeated FieldDifference differences = 1;
+}
+
+message ApplyMetadataDiffRequest {
+  string release_id = 1;
+  repeated string fields = 2;
+}
+
+message ApplyMetadataDiffResponse {
+  Release release = 1;
+}
+
+message ArtistCreditsEdit {
+  repeated ArtistCredit values = 1;
+}
+
+message SecondaryTypesEdit {
+  repeated string values = 1;
+}
+
+message LinksEdit {
+  repeated Link values = 1;
+}
+
+message UpdateReleaseRequest {
+  string id = 1;
+  optional string title = 2;
+  ArtistCreditsEdit artist_credits = 3;
+  optional ReleaseType type = 4;
+  SecondaryTypesEdit secondary_types = 5;
+  google.type.Date release_date = 6;
+  google.type.Date first_release_date = 7;
+  optional string disambiguation = 8;
+  optional string edition_note = 9;
+  LinksEdit links = 10;
+  SourcedText description = 11;
+}
+
+message UpdateReleaseResponse {
+  Release release = 1;
+}
+
+message RematchReleaseRequest {
+  string id = 1;
+  MusicBrainzReference musicbrainz = 2;
+}
+
+message RematchReleaseResponse {
+  Release release = 1;
+}
+
+message AddReleaseTagRequest {
+  string release_id = 1;
+  string name = 2;
+}
+
+message AddReleaseTagResponse {
+  ReleaseTag tag = 1;
+}
+
+message RemoveReleaseTagRequest {
+  string release_id = 1;
+  string tag_id = 2;
+}
+
+message RemoveReleaseTagResponse {}
+
+message UpdateTagRequest {
+  string id = 1;
+  optional string name = 2;
+}
+
+message UpdateTagResponse {
+  Tag tag = 1;
+}
+
+message DeleteTagRequest {
+  string id = 1;
+}
+
+message DeleteTagResponse {}
+
+message MergeTagRequest {
+  string id = 1;
+  string into_tag_id = 2;
+}
+
+message MergeTagResponse {
+  Tag tag = 1;
+}
+
+message ListCoversRequest {
+  string release_id = 1;
+}
+
+message ListCoversResponse {
+  repeated Cover covers = 1;
+}
+
+message AddCoverRequest {
+  string release_id = 1;
+  oneof image {
+    string upload_id = 2;
+    string url = 3;
+  }
+  bool shown = 4;
+}
+
+message AddCoverResponse {
+  Cover cover = 1;
+}
+
+message ShowCoverRequest {
+  string release_id = 1;
+  string cover_id = 2;
+}
+
+message ShowCoverResponse {
+  Cover cover = 1;
+}
+
+message DeleteCoverRequest {
+  string release_id = 1;
+  string cover_id = 2;
+}
+
+message DeleteCoverResponse {}
+
+message ListUsersRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListUsersResponse {
+  repeated User users = 1;
+  string next_page_token = 2;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string password = 2;
+  string display_name = 3;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  string id = 1;
+  optional string username = 2;
+  optional string display_name = 3;
+  optional string password = 4;
+  optional bool disabled = 5;
+}
+
+message UpdateUserResponse {
+  User user = 1;
+}
+
+message DeleteUserReviewRequest {
+  string id = 1;
+}
+
+message DeleteUserReviewResponse {}
+
+message GetIngestStatusRequest {}
+
+message GetIngestStatusResponse {
+  repeated TopicLag lag = 1;
+  repeated SourceCount sources = 2;
+  int32 retrying_count = 3;
+  int32 escalated_count = 4;
+}

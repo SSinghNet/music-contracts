@@ -12,6 +12,7 @@ Protobuf contracts for the music services. Generated Go code is committed so con
 go tool -modfile=tools/go.mod buf lint
 go tool -modfile=tools/go.mod buf format -w
 go tool -modfile=tools/go.mod buf generate
+go tool -modfile=tools/go.mod buf generate --template buf.gen.openapi.yaml
 go vet ./...
 ```
 

@@ -45,6 +45,7 @@ jobs:
       - name: Check generated code
         run: |
           go tool -modfile=tools/go.mod buf generate
+          go tool -modfile=tools/go.mod buf generate --template buf.gen.openapi.yaml
           test -z "$(git status --porcelain)"
       - name: Vet
         run: go vet ./...
