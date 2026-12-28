@@ -2733,6 +2733,43 @@
         ]
       }
     },
+    "/v1/me/to-listen": {
+      "get": {
+        "operationId": "LibraryService_ListToListen",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListToListenResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      }
+    },
     "/v1/new-music": {
       "get": {
         "operationId": "CatalogService_ListNewMusic",
@@ -3216,6 +3253,64 @@
           "LibraryService"
         ],
         "security": []
+      }
+    },
+    "/v1/releases/{release_id}/to-listen": {
+      "delete": {
+        "operationId": "LibraryService_RemoveToListen",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RemoveToListenResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      },
+      "put": {
+        "operationId": "LibraryService_SaveToListen",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/SaveToListenResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
       }
     },
     "/v1/reviews/{id}": {
@@ -5178,6 +5273,25 @@
         }
       }
     },
+    "ListToListenResponse": {
+      "type": "object",
+      "properties": {
+        "releases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ToListenRelease"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "ListUserChartYearsResponse": {
       "type": "object",
       "properties": {
@@ -5859,6 +5973,10 @@
         },
         "marked": {
           "type": "boolean"
+        },
+        "to_listen_at": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     },
@@ -5984,6 +6102,9 @@
     "RemoveReleaseTagResponse": {
       "type": "object"
     },
+    "RemoveToListenResponse": {
+      "type": "object"
+    },
     "ResetArtistFieldsBody": {
       "type": "object",
       "properties": {
@@ -6105,6 +6226,9 @@
           "format": "date-time"
         }
       }
+    },
+    "SaveToListenResponse": {
+      "type": "object"
     },
     "ScoreCount": {
       "type": "object",
@@ -6529,6 +6653,18 @@
         "average_score": {
           "type": "number",
           "format": "double"
+        }
+      }
+    },
+    "ToListenRelease": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "$ref": "#/definitions/ReleaseSummary"
+        },
+        "saved_at": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     },

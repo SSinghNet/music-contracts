@@ -2469,19 +2469,344 @@ func (x *ListListenedResponse) GetTotalSize() int32 {
 	return 0
 }
 
+type ToListenRelease struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Release       *ReleaseSummary        `protobuf:"bytes,1,opt,name=release,proto3" json:"release,omitempty"`
+	SavedAt       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=saved_at,json=savedAt,proto3" json:"saved_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ToListenRelease) Reset() {
+	*x = ToListenRelease{}
+	mi := &file_music_central_v1_library_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ToListenRelease) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ToListenRelease) ProtoMessage() {}
+
+func (x *ToListenRelease) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ToListenRelease.ProtoReflect.Descriptor instead.
+func (*ToListenRelease) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *ToListenRelease) GetRelease() *ReleaseSummary {
+	if x != nil {
+		return x.Release
+	}
+	return nil
+}
+
+func (x *ToListenRelease) GetSavedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SavedAt
+	}
+	return nil
+}
+
+type SaveToListenRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveToListenRequest) Reset() {
+	*x = SaveToListenRequest{}
+	mi := &file_music_central_v1_library_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveToListenRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveToListenRequest) ProtoMessage() {}
+
+func (x *SaveToListenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveToListenRequest.ProtoReflect.Descriptor instead.
+func (*SaveToListenRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *SaveToListenRequest) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+type SaveToListenResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveToListenResponse) Reset() {
+	*x = SaveToListenResponse{}
+	mi := &file_music_central_v1_library_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveToListenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveToListenResponse) ProtoMessage() {}
+
+func (x *SaveToListenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveToListenResponse.ProtoReflect.Descriptor instead.
+func (*SaveToListenResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{49}
+}
+
+type RemoveToListenRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveToListenRequest) Reset() {
+	*x = RemoveToListenRequest{}
+	mi := &file_music_central_v1_library_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveToListenRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveToListenRequest) ProtoMessage() {}
+
+func (x *RemoveToListenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveToListenRequest.ProtoReflect.Descriptor instead.
+func (*RemoveToListenRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *RemoveToListenRequest) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+type RemoveToListenResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveToListenResponse) Reset() {
+	*x = RemoveToListenResponse{}
+	mi := &file_music_central_v1_library_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveToListenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveToListenResponse) ProtoMessage() {}
+
+func (x *RemoveToListenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveToListenResponse.ProtoReflect.Descriptor instead.
+func (*RemoveToListenResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{51}
+}
+
+type ListToListenRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListToListenRequest) Reset() {
+	*x = ListToListenRequest{}
+	mi := &file_music_central_v1_library_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListToListenRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListToListenRequest) ProtoMessage() {}
+
+func (x *ListToListenRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListToListenRequest.ProtoReflect.Descriptor instead.
+func (*ListToListenRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *ListToListenRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListToListenRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListToListenResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Releases      []*ToListenRelease     `protobuf:"bytes,1,rep,name=releases,proto3" json:"releases,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	TotalSize     int32                  `protobuf:"varint,3,opt,name=total_size,json=totalSize,proto3" json:"total_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListToListenResponse) Reset() {
+	*x = ListToListenResponse{}
+	mi := &file_music_central_v1_library_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListToListenResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListToListenResponse) ProtoMessage() {}
+
+func (x *ListToListenResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_library_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListToListenResponse.ProtoReflect.Descriptor instead.
+func (*ListToListenResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *ListToListenResponse) GetReleases() []*ToListenRelease {
+	if x != nil {
+		return x.Releases
+	}
+	return nil
+}
+
+func (x *ListToListenResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+func (x *ListToListenResponse) GetTotalSize() int32 {
+	if x != nil {
+		return x.TotalSize
+	}
+	return 0
+}
+
 type ReleaseState struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
 	ListenedAt    *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=listened_at,json=listenedAt,proto3" json:"listened_at,omitempty"`
 	Review        *Review                `protobuf:"bytes,3,opt,name=review,proto3" json:"review,omitempty"`
 	Marked        bool                   `protobuf:"varint,4,opt,name=marked,proto3" json:"marked,omitempty"`
+	ToListenAt    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=to_listen_at,json=toListenAt,proto3" json:"to_listen_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReleaseState) Reset() {
 	*x = ReleaseState{}
-	mi := &file_music_central_v1_library_proto_msgTypes[47]
+	mi := &file_music_central_v1_library_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2493,7 +2818,7 @@ func (x *ReleaseState) String() string {
 func (*ReleaseState) ProtoMessage() {}
 
 func (x *ReleaseState) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_library_proto_msgTypes[47]
+	mi := &file_music_central_v1_library_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2506,7 +2831,7 @@ func (x *ReleaseState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseState.ProtoReflect.Descriptor instead.
 func (*ReleaseState) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_library_proto_rawDescGZIP(), []int{47}
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ReleaseState) GetReleaseId() string {
@@ -2537,6 +2862,13 @@ func (x *ReleaseState) GetMarked() bool {
 	return false
 }
 
+func (x *ReleaseState) GetToListenAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ToListenAt
+	}
+	return nil
+}
+
 type ListMyReleaseStatesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ReleaseIds    []string               `protobuf:"bytes,1,rep,name=release_ids,json=releaseIds,proto3" json:"release_ids,omitempty"`
@@ -2546,7 +2878,7 @@ type ListMyReleaseStatesRequest struct {
 
 func (x *ListMyReleaseStatesRequest) Reset() {
 	*x = ListMyReleaseStatesRequest{}
-	mi := &file_music_central_v1_library_proto_msgTypes[48]
+	mi := &file_music_central_v1_library_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2558,7 +2890,7 @@ func (x *ListMyReleaseStatesRequest) String() string {
 func (*ListMyReleaseStatesRequest) ProtoMessage() {}
 
 func (x *ListMyReleaseStatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_library_proto_msgTypes[48]
+	mi := &file_music_central_v1_library_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2571,7 +2903,7 @@ func (x *ListMyReleaseStatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyReleaseStatesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyReleaseStatesRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_library_proto_rawDescGZIP(), []int{48}
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListMyReleaseStatesRequest) GetReleaseIds() []string {
@@ -2590,7 +2922,7 @@ type ListMyReleaseStatesResponse struct {
 
 func (x *ListMyReleaseStatesResponse) Reset() {
 	*x = ListMyReleaseStatesResponse{}
-	mi := &file_music_central_v1_library_proto_msgTypes[49]
+	mi := &file_music_central_v1_library_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2602,7 +2934,7 @@ func (x *ListMyReleaseStatesResponse) String() string {
 func (*ListMyReleaseStatesResponse) ProtoMessage() {}
 
 func (x *ListMyReleaseStatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_library_proto_msgTypes[49]
+	mi := &file_music_central_v1_library_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2615,7 +2947,7 @@ func (x *ListMyReleaseStatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyReleaseStatesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyReleaseStatesResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_library_proto_rawDescGZIP(), []int{49}
+	return file_music_central_v1_library_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListMyReleaseStatesResponse) GetStates() []*ReleaseState {
@@ -2790,14 +3122,36 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\breleases\x18\x01 \x03(\v2!.music.central.v1.ListenedReleaseR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
 	"\n" +
-	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xb4\x01\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\x84\x01\n" +
+	"\x0fToListenRelease\x12:\n" +
+	"\arelease\x18\x01 \x01(\v2 .music.central.v1.ReleaseSummaryR\arelease\x125\n" +
+	"\bsaved_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\asavedAt\"4\n" +
+	"\x13SaveToListenRequest\x12\x1d\n" +
+	"\n" +
+	"release_id\x18\x01 \x01(\tR\treleaseId\"\x16\n" +
+	"\x14SaveToListenResponse\"6\n" +
+	"\x15RemoveToListenRequest\x12\x1d\n" +
+	"\n" +
+	"release_id\x18\x01 \x01(\tR\treleaseId\"\x18\n" +
+	"\x16RemoveToListenResponse\"Q\n" +
+	"\x13ListToListenRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"\x9c\x01\n" +
+	"\x14ListToListenResponse\x12=\n" +
+	"\breleases\x18\x01 \x03(\v2!.music.central.v1.ToListenReleaseR\breleases\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
+	"\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xf2\x01\n" +
 	"\fReleaseState\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\x12;\n" +
 	"\vlistened_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"listenedAt\x120\n" +
 	"\x06review\x18\x03 \x01(\v2\x18.music.central.v1.ReviewR\x06review\x12\x16\n" +
-	"\x06marked\x18\x04 \x01(\bR\x06marked\"=\n" +
+	"\x06marked\x18\x04 \x01(\bR\x06marked\x12<\n" +
+	"\fto_listen_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"toListenAt\"=\n" +
 	"\x1aListMyReleaseStatesRequest\x12\x1f\n" +
 	"\vrelease_ids\x18\x01 \x03(\tR\n" +
 	"releaseIds\"U\n" +
@@ -2806,14 +3160,17 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\tChartKind\x12\x1a\n" +
 	"\x16CHART_KIND_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10CHART_KIND_ALBUM\x10\x01\x12\x14\n" +
-	"\x10CHART_KIND_TRACK\x10\x022\x93\x18\n" +
+	"\x10CHART_KIND_TRACK\x10\x022\xac\x1b\n" +
 	"\x0eLibraryService\x12\x81\x01\n" +
 	"\tPutReview\x12\".music.central.v1.PutReviewRequest\x1a#.music.central.v1.PutReviewResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\x1a /v1/releases/{release_id}/review\x12\x87\x01\n" +
 	"\fDeleteReview\x12%.music.central.v1.DeleteReviewRequest\x1a&.music.central.v1.DeleteReviewResponse\"(\x82\xd3\xe4\x93\x02\"* /v1/releases/{release_id}/review\x12s\n" +
 	"\tGetReview\x12\".music.central.v1.GetReviewRequest\x1a#.music.central.v1.GetReviewResponse\"\x1d\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/reviews/{id}\x12\x89\x01\n" +
 	"\fMarkListened\x12%.music.central.v1.MarkListenedRequest\x1a&.music.central.v1.MarkListenedResponse\"*\x82\xd3\xe4\x93\x02$\x1a\"/v1/releases/{release_id}/listened\x12\x8f\x01\n" +
 	"\x0eUnmarkListened\x12'.music.central.v1.UnmarkListenedRequest\x1a(.music.central.v1.UnmarkListenedResponse\"*\x82\xd3\xe4\x93\x02$*\"/v1/releases/{release_id}/listened\x12v\n" +
-	"\fListListened\x12%.music.central.v1.ListListenedRequest\x1a&.music.central.v1.ListListenedResponse\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/v1/me/listened\x12\x91\x01\n" +
+	"\fListListened\x12%.music.central.v1.ListListenedRequest\x1a&.music.central.v1.ListListenedResponse\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/v1/me/listened\x12\x8a\x01\n" +
+	"\fSaveToListen\x12%.music.central.v1.SaveToListenRequest\x1a&.music.central.v1.SaveToListenResponse\"+\x82\xd3\xe4\x93\x02%\x1a#/v1/releases/{release_id}/to-listen\x12\x90\x01\n" +
+	"\x0eRemoveToListen\x12'.music.central.v1.RemoveToListenRequest\x1a(.music.central.v1.RemoveToListenResponse\"+\x82\xd3\xe4\x93\x02%*#/v1/releases/{release_id}/to-listen\x12w\n" +
+	"\fListToListen\x12%.music.central.v1.ListToListenRequest\x1a&.music.central.v1.ListToListenResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/me/to-listen\x12\x91\x01\n" +
 	"\x13ListMyReleaseStates\x12,.music.central.v1.ListMyReleaseStatesRequest\x1a-.music.central.v1.ListMyReleaseStatesResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/me/release-states\x12\x9f\x01\n" +
 	"\x12ListReleaseReviews\x12+.music.central.v1.ListReleaseReviewsRequest\x1a,.music.central.v1.ListReleaseReviewsResponse\".\x92A\x02b\x00\x82\xd3\xe4\x93\x02#\x12!/v1/releases/{release_id}/reviews\x12k\n" +
 	"\aGetUser\x12 .music.central.v1.GetUserRequest\x1a!.music.central.v1.GetUserResponse\"\x1b\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x10\x12\x0e/v1/users/{id}\x12\x93\x01\n" +
@@ -2848,7 +3205,7 @@ func file_music_central_v1_library_proto_rawDescGZIP() []byte {
 }
 
 var file_music_central_v1_library_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_music_central_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
+var file_music_central_v1_library_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
 var file_music_central_v1_library_proto_goTypes = []any{
 	(ChartKind)(0),                      // 0: music.central.v1.ChartKind
 	(*ChartEntry)(nil),                  // 1: music.central.v1.ChartEntry
@@ -2898,93 +3255,110 @@ var file_music_central_v1_library_proto_goTypes = []any{
 	(*UnmarkListenedResponse)(nil),      // 45: music.central.v1.UnmarkListenedResponse
 	(*ListListenedRequest)(nil),         // 46: music.central.v1.ListListenedRequest
 	(*ListListenedResponse)(nil),        // 47: music.central.v1.ListListenedResponse
-	(*ReleaseState)(nil),                // 48: music.central.v1.ReleaseState
-	(*ListMyReleaseStatesRequest)(nil),  // 49: music.central.v1.ListMyReleaseStatesRequest
-	(*ListMyReleaseStatesResponse)(nil), // 50: music.central.v1.ListMyReleaseStatesResponse
-	(*ReleaseSummary)(nil),              // 51: music.central.v1.ReleaseSummary
-	(*Review)(nil),                      // 52: music.central.v1.Review
-	(*Profile)(nil),                     // 53: music.central.v1.Profile
-	(*List)(nil),                        // 54: music.central.v1.List
-	(*ListItem)(nil),                    // 55: music.central.v1.ListItem
-	(*timestamppb.Timestamp)(nil),       // 56: google.protobuf.Timestamp
+	(*ToListenRelease)(nil),             // 48: music.central.v1.ToListenRelease
+	(*SaveToListenRequest)(nil),         // 49: music.central.v1.SaveToListenRequest
+	(*SaveToListenResponse)(nil),        // 50: music.central.v1.SaveToListenResponse
+	(*RemoveToListenRequest)(nil),       // 51: music.central.v1.RemoveToListenRequest
+	(*RemoveToListenResponse)(nil),      // 52: music.central.v1.RemoveToListenResponse
+	(*ListToListenRequest)(nil),         // 53: music.central.v1.ListToListenRequest
+	(*ListToListenResponse)(nil),        // 54: music.central.v1.ListToListenResponse
+	(*ReleaseState)(nil),                // 55: music.central.v1.ReleaseState
+	(*ListMyReleaseStatesRequest)(nil),  // 56: music.central.v1.ListMyReleaseStatesRequest
+	(*ListMyReleaseStatesResponse)(nil), // 57: music.central.v1.ListMyReleaseStatesResponse
+	(*ReleaseSummary)(nil),              // 58: music.central.v1.ReleaseSummary
+	(*Review)(nil),                      // 59: music.central.v1.Review
+	(*Profile)(nil),                     // 60: music.central.v1.Profile
+	(*List)(nil),                        // 61: music.central.v1.List
+	(*ListItem)(nil),                    // 62: music.central.v1.ListItem
+	(*timestamppb.Timestamp)(nil),       // 63: google.protobuf.Timestamp
 }
 var file_music_central_v1_library_proto_depIdxs = []int32{
-	51, // 0: music.central.v1.ChartEntry.release:type_name -> music.central.v1.ReleaseSummary
-	52, // 1: music.central.v1.PutReviewResponse.review:type_name -> music.central.v1.Review
-	52, // 2: music.central.v1.GetReviewResponse.review:type_name -> music.central.v1.Review
-	52, // 3: music.central.v1.ListReleaseReviewsResponse.reviews:type_name -> music.central.v1.Review
-	53, // 4: music.central.v1.GetUserResponse.profile:type_name -> music.central.v1.Profile
-	53, // 5: music.central.v1.GetUserByUsernameResponse.profile:type_name -> music.central.v1.Profile
-	52, // 6: music.central.v1.ListUserReviewsResponse.reviews:type_name -> music.central.v1.Review
+	58, // 0: music.central.v1.ChartEntry.release:type_name -> music.central.v1.ReleaseSummary
+	59, // 1: music.central.v1.PutReviewResponse.review:type_name -> music.central.v1.Review
+	59, // 2: music.central.v1.GetReviewResponse.review:type_name -> music.central.v1.Review
+	59, // 3: music.central.v1.ListReleaseReviewsResponse.reviews:type_name -> music.central.v1.Review
+	60, // 4: music.central.v1.GetUserResponse.profile:type_name -> music.central.v1.Profile
+	60, // 5: music.central.v1.GetUserByUsernameResponse.profile:type_name -> music.central.v1.Profile
+	59, // 6: music.central.v1.ListUserReviewsResponse.reviews:type_name -> music.central.v1.Review
 	0,  // 7: music.central.v1.ListUserChartsRequest.kind:type_name -> music.central.v1.ChartKind
 	1,  // 8: music.central.v1.ListUserChartsResponse.entries:type_name -> music.central.v1.ChartEntry
 	0,  // 9: music.central.v1.ListUserChartYearsRequest.kind:type_name -> music.central.v1.ChartKind
-	54, // 10: music.central.v1.ListUserListsResponse.lists:type_name -> music.central.v1.List
-	54, // 11: music.central.v1.MyList.list:type_name -> music.central.v1.List
+	61, // 10: music.central.v1.ListUserListsResponse.lists:type_name -> music.central.v1.List
+	61, // 11: music.central.v1.MyList.list:type_name -> music.central.v1.List
 	22, // 12: music.central.v1.ListMyListsResponse.lists:type_name -> music.central.v1.MyList
-	54, // 13: music.central.v1.CreateListResponse.list:type_name -> music.central.v1.List
-	54, // 14: music.central.v1.GetListResponse.list:type_name -> music.central.v1.List
-	54, // 15: music.central.v1.UpdateListResponse.list:type_name -> music.central.v1.List
-	55, // 16: music.central.v1.ListListItemsResponse.items:type_name -> music.central.v1.ListItem
-	55, // 17: music.central.v1.AddListItemResponse.item:type_name -> music.central.v1.ListItem
-	55, // 18: music.central.v1.MoveListItemResponse.item:type_name -> music.central.v1.ListItem
-	51, // 19: music.central.v1.ListenedRelease.release:type_name -> music.central.v1.ReleaseSummary
-	56, // 20: music.central.v1.ListenedRelease.marked_at:type_name -> google.protobuf.Timestamp
+	61, // 13: music.central.v1.CreateListResponse.list:type_name -> music.central.v1.List
+	61, // 14: music.central.v1.GetListResponse.list:type_name -> music.central.v1.List
+	61, // 15: music.central.v1.UpdateListResponse.list:type_name -> music.central.v1.List
+	62, // 16: music.central.v1.ListListItemsResponse.items:type_name -> music.central.v1.ListItem
+	62, // 17: music.central.v1.AddListItemResponse.item:type_name -> music.central.v1.ListItem
+	62, // 18: music.central.v1.MoveListItemResponse.item:type_name -> music.central.v1.ListItem
+	58, // 19: music.central.v1.ListenedRelease.release:type_name -> music.central.v1.ReleaseSummary
+	63, // 20: music.central.v1.ListenedRelease.marked_at:type_name -> google.protobuf.Timestamp
 	41, // 21: music.central.v1.ListListenedResponse.releases:type_name -> music.central.v1.ListenedRelease
-	56, // 22: music.central.v1.ReleaseState.listened_at:type_name -> google.protobuf.Timestamp
-	52, // 23: music.central.v1.ReleaseState.review:type_name -> music.central.v1.Review
-	48, // 24: music.central.v1.ListMyReleaseStatesResponse.states:type_name -> music.central.v1.ReleaseState
-	2,  // 25: music.central.v1.LibraryService.PutReview:input_type -> music.central.v1.PutReviewRequest
-	4,  // 26: music.central.v1.LibraryService.DeleteReview:input_type -> music.central.v1.DeleteReviewRequest
-	6,  // 27: music.central.v1.LibraryService.GetReview:input_type -> music.central.v1.GetReviewRequest
-	42, // 28: music.central.v1.LibraryService.MarkListened:input_type -> music.central.v1.MarkListenedRequest
-	44, // 29: music.central.v1.LibraryService.UnmarkListened:input_type -> music.central.v1.UnmarkListenedRequest
-	46, // 30: music.central.v1.LibraryService.ListListened:input_type -> music.central.v1.ListListenedRequest
-	49, // 31: music.central.v1.LibraryService.ListMyReleaseStates:input_type -> music.central.v1.ListMyReleaseStatesRequest
-	8,  // 32: music.central.v1.LibraryService.ListReleaseReviews:input_type -> music.central.v1.ListReleaseReviewsRequest
-	10, // 33: music.central.v1.LibraryService.GetUser:input_type -> music.central.v1.GetUserRequest
-	12, // 34: music.central.v1.LibraryService.GetUserByUsername:input_type -> music.central.v1.GetUserByUsernameRequest
-	14, // 35: music.central.v1.LibraryService.ListUserReviews:input_type -> music.central.v1.ListUserReviewsRequest
-	16, // 36: music.central.v1.LibraryService.ListUserCharts:input_type -> music.central.v1.ListUserChartsRequest
-	18, // 37: music.central.v1.LibraryService.ListUserChartYears:input_type -> music.central.v1.ListUserChartYearsRequest
-	20, // 38: music.central.v1.LibraryService.ListUserLists:input_type -> music.central.v1.ListUserListsRequest
-	23, // 39: music.central.v1.LibraryService.ListMyLists:input_type -> music.central.v1.ListMyListsRequest
-	25, // 40: music.central.v1.LibraryService.CreateList:input_type -> music.central.v1.CreateListRequest
-	27, // 41: music.central.v1.LibraryService.GetList:input_type -> music.central.v1.GetListRequest
-	29, // 42: music.central.v1.LibraryService.UpdateList:input_type -> music.central.v1.UpdateListRequest
-	31, // 43: music.central.v1.LibraryService.DeleteList:input_type -> music.central.v1.DeleteListRequest
-	33, // 44: music.central.v1.LibraryService.ListListItems:input_type -> music.central.v1.ListListItemsRequest
-	35, // 45: music.central.v1.LibraryService.AddListItem:input_type -> music.central.v1.AddListItemRequest
-	37, // 46: music.central.v1.LibraryService.MoveListItem:input_type -> music.central.v1.MoveListItemRequest
-	39, // 47: music.central.v1.LibraryService.RemoveListItem:input_type -> music.central.v1.RemoveListItemRequest
-	3,  // 48: music.central.v1.LibraryService.PutReview:output_type -> music.central.v1.PutReviewResponse
-	5,  // 49: music.central.v1.LibraryService.DeleteReview:output_type -> music.central.v1.DeleteReviewResponse
-	7,  // 50: music.central.v1.LibraryService.GetReview:output_type -> music.central.v1.GetReviewResponse
-	43, // 51: music.central.v1.LibraryService.MarkListened:output_type -> music.central.v1.MarkListenedResponse
-	45, // 52: music.central.v1.LibraryService.UnmarkListened:output_type -> music.central.v1.UnmarkListenedResponse
-	47, // 53: music.central.v1.LibraryService.ListListened:output_type -> music.central.v1.ListListenedResponse
-	50, // 54: music.central.v1.LibraryService.ListMyReleaseStates:output_type -> music.central.v1.ListMyReleaseStatesResponse
-	9,  // 55: music.central.v1.LibraryService.ListReleaseReviews:output_type -> music.central.v1.ListReleaseReviewsResponse
-	11, // 56: music.central.v1.LibraryService.GetUser:output_type -> music.central.v1.GetUserResponse
-	13, // 57: music.central.v1.LibraryService.GetUserByUsername:output_type -> music.central.v1.GetUserByUsernameResponse
-	15, // 58: music.central.v1.LibraryService.ListUserReviews:output_type -> music.central.v1.ListUserReviewsResponse
-	17, // 59: music.central.v1.LibraryService.ListUserCharts:output_type -> music.central.v1.ListUserChartsResponse
-	19, // 60: music.central.v1.LibraryService.ListUserChartYears:output_type -> music.central.v1.ListUserChartYearsResponse
-	21, // 61: music.central.v1.LibraryService.ListUserLists:output_type -> music.central.v1.ListUserListsResponse
-	24, // 62: music.central.v1.LibraryService.ListMyLists:output_type -> music.central.v1.ListMyListsResponse
-	26, // 63: music.central.v1.LibraryService.CreateList:output_type -> music.central.v1.CreateListResponse
-	28, // 64: music.central.v1.LibraryService.GetList:output_type -> music.central.v1.GetListResponse
-	30, // 65: music.central.v1.LibraryService.UpdateList:output_type -> music.central.v1.UpdateListResponse
-	32, // 66: music.central.v1.LibraryService.DeleteList:output_type -> music.central.v1.DeleteListResponse
-	34, // 67: music.central.v1.LibraryService.ListListItems:output_type -> music.central.v1.ListListItemsResponse
-	36, // 68: music.central.v1.LibraryService.AddListItem:output_type -> music.central.v1.AddListItemResponse
-	38, // 69: music.central.v1.LibraryService.MoveListItem:output_type -> music.central.v1.MoveListItemResponse
-	40, // 70: music.central.v1.LibraryService.RemoveListItem:output_type -> music.central.v1.RemoveListItemResponse
-	48, // [48:71] is the sub-list for method output_type
-	25, // [25:48] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	58, // 22: music.central.v1.ToListenRelease.release:type_name -> music.central.v1.ReleaseSummary
+	63, // 23: music.central.v1.ToListenRelease.saved_at:type_name -> google.protobuf.Timestamp
+	48, // 24: music.central.v1.ListToListenResponse.releases:type_name -> music.central.v1.ToListenRelease
+	63, // 25: music.central.v1.ReleaseState.listened_at:type_name -> google.protobuf.Timestamp
+	59, // 26: music.central.v1.ReleaseState.review:type_name -> music.central.v1.Review
+	63, // 27: music.central.v1.ReleaseState.to_listen_at:type_name -> google.protobuf.Timestamp
+	55, // 28: music.central.v1.ListMyReleaseStatesResponse.states:type_name -> music.central.v1.ReleaseState
+	2,  // 29: music.central.v1.LibraryService.PutReview:input_type -> music.central.v1.PutReviewRequest
+	4,  // 30: music.central.v1.LibraryService.DeleteReview:input_type -> music.central.v1.DeleteReviewRequest
+	6,  // 31: music.central.v1.LibraryService.GetReview:input_type -> music.central.v1.GetReviewRequest
+	42, // 32: music.central.v1.LibraryService.MarkListened:input_type -> music.central.v1.MarkListenedRequest
+	44, // 33: music.central.v1.LibraryService.UnmarkListened:input_type -> music.central.v1.UnmarkListenedRequest
+	46, // 34: music.central.v1.LibraryService.ListListened:input_type -> music.central.v1.ListListenedRequest
+	49, // 35: music.central.v1.LibraryService.SaveToListen:input_type -> music.central.v1.SaveToListenRequest
+	51, // 36: music.central.v1.LibraryService.RemoveToListen:input_type -> music.central.v1.RemoveToListenRequest
+	53, // 37: music.central.v1.LibraryService.ListToListen:input_type -> music.central.v1.ListToListenRequest
+	56, // 38: music.central.v1.LibraryService.ListMyReleaseStates:input_type -> music.central.v1.ListMyReleaseStatesRequest
+	8,  // 39: music.central.v1.LibraryService.ListReleaseReviews:input_type -> music.central.v1.ListReleaseReviewsRequest
+	10, // 40: music.central.v1.LibraryService.GetUser:input_type -> music.central.v1.GetUserRequest
+	12, // 41: music.central.v1.LibraryService.GetUserByUsername:input_type -> music.central.v1.GetUserByUsernameRequest
+	14, // 42: music.central.v1.LibraryService.ListUserReviews:input_type -> music.central.v1.ListUserReviewsRequest
+	16, // 43: music.central.v1.LibraryService.ListUserCharts:input_type -> music.central.v1.ListUserChartsRequest
+	18, // 44: music.central.v1.LibraryService.ListUserChartYears:input_type -> music.central.v1.ListUserChartYearsRequest
+	20, // 45: music.central.v1.LibraryService.ListUserLists:input_type -> music.central.v1.ListUserListsRequest
+	23, // 46: music.central.v1.LibraryService.ListMyLists:input_type -> music.central.v1.ListMyListsRequest
+	25, // 47: music.central.v1.LibraryService.CreateList:input_type -> music.central.v1.CreateListRequest
+	27, // 48: music.central.v1.LibraryService.GetList:input_type -> music.central.v1.GetListRequest
+	29, // 49: music.central.v1.LibraryService.UpdateList:input_type -> music.central.v1.UpdateListRequest
+	31, // 50: music.central.v1.LibraryService.DeleteList:input_type -> music.central.v1.DeleteListRequest
+	33, // 51: music.central.v1.LibraryService.ListListItems:input_type -> music.central.v1.ListListItemsRequest
+	35, // 52: music.central.v1.LibraryService.AddListItem:input_type -> music.central.v1.AddListItemRequest
+	37, // 53: music.central.v1.LibraryService.MoveListItem:input_type -> music.central.v1.MoveListItemRequest
+	39, // 54: music.central.v1.LibraryService.RemoveListItem:input_type -> music.central.v1.RemoveListItemRequest
+	3,  // 55: music.central.v1.LibraryService.PutReview:output_type -> music.central.v1.PutReviewResponse
+	5,  // 56: music.central.v1.LibraryService.DeleteReview:output_type -> music.central.v1.DeleteReviewResponse
+	7,  // 57: music.central.v1.LibraryService.GetReview:output_type -> music.central.v1.GetReviewResponse
+	43, // 58: music.central.v1.LibraryService.MarkListened:output_type -> music.central.v1.MarkListenedResponse
+	45, // 59: music.central.v1.LibraryService.UnmarkListened:output_type -> music.central.v1.UnmarkListenedResponse
+	47, // 60: music.central.v1.LibraryService.ListListened:output_type -> music.central.v1.ListListenedResponse
+	50, // 61: music.central.v1.LibraryService.SaveToListen:output_type -> music.central.v1.SaveToListenResponse
+	52, // 62: music.central.v1.LibraryService.RemoveToListen:output_type -> music.central.v1.RemoveToListenResponse
+	54, // 63: music.central.v1.LibraryService.ListToListen:output_type -> music.central.v1.ListToListenResponse
+	57, // 64: music.central.v1.LibraryService.ListMyReleaseStates:output_type -> music.central.v1.ListMyReleaseStatesResponse
+	9,  // 65: music.central.v1.LibraryService.ListReleaseReviews:output_type -> music.central.v1.ListReleaseReviewsResponse
+	11, // 66: music.central.v1.LibraryService.GetUser:output_type -> music.central.v1.GetUserResponse
+	13, // 67: music.central.v1.LibraryService.GetUserByUsername:output_type -> music.central.v1.GetUserByUsernameResponse
+	15, // 68: music.central.v1.LibraryService.ListUserReviews:output_type -> music.central.v1.ListUserReviewsResponse
+	17, // 69: music.central.v1.LibraryService.ListUserCharts:output_type -> music.central.v1.ListUserChartsResponse
+	19, // 70: music.central.v1.LibraryService.ListUserChartYears:output_type -> music.central.v1.ListUserChartYearsResponse
+	21, // 71: music.central.v1.LibraryService.ListUserLists:output_type -> music.central.v1.ListUserListsResponse
+	24, // 72: music.central.v1.LibraryService.ListMyLists:output_type -> music.central.v1.ListMyListsResponse
+	26, // 73: music.central.v1.LibraryService.CreateList:output_type -> music.central.v1.CreateListResponse
+	28, // 74: music.central.v1.LibraryService.GetList:output_type -> music.central.v1.GetListResponse
+	30, // 75: music.central.v1.LibraryService.UpdateList:output_type -> music.central.v1.UpdateListResponse
+	32, // 76: music.central.v1.LibraryService.DeleteList:output_type -> music.central.v1.DeleteListResponse
+	34, // 77: music.central.v1.LibraryService.ListListItems:output_type -> music.central.v1.ListListItemsResponse
+	36, // 78: music.central.v1.LibraryService.AddListItem:output_type -> music.central.v1.AddListItemResponse
+	38, // 79: music.central.v1.LibraryService.MoveListItem:output_type -> music.central.v1.MoveListItemResponse
+	40, // 80: music.central.v1.LibraryService.RemoveListItem:output_type -> music.central.v1.RemoveListItemResponse
+	55, // [55:81] is the sub-list for method output_type
+	29, // [29:55] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_library_proto_init() }
@@ -3002,7 +3376,7 @@ func file_music_central_v1_library_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_library_proto_rawDesc), len(file_music_central_v1_library_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   50,
+			NumMessages:   57,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
