@@ -98,6 +98,12 @@ enum ReleaseSort {
   RELEASE_SORT_RECENTLY_ADDED = 5;
 }
 
+enum TagSort {
+  TAG_SORT_UNSPECIFIED = 0;
+  TAG_SORT_NAME = 1;
+  TAG_SORT_MOST_RELEASES = 2;
+}
+
 enum SearchType {
   SEARCH_TYPE_UNSPECIFIED = 0;
   SEARCH_TYPE_RELEASE = 1;
@@ -177,6 +183,7 @@ message ListArtistReleasesResponse {
 message ListTagsRequest {
   int32 page_size = 1;
   string page_token = 2;
+  TagSort sort = 3;
 }
 
 message ListTagsResponse {

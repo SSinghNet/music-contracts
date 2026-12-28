@@ -404,6 +404,7 @@ type GetMeResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Profile       *Profile               `protobuf:"bytes,1,opt,name=profile,proto3" json:"profile,omitempty"`
 	Admin         bool                   `protobuf:"varint,2,opt,name=admin,proto3" json:"admin,omitempty"`
+	ListenedCount int32                  `protobuf:"varint,3,opt,name=listened_count,json=listenedCount,proto3" json:"listened_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -450,6 +451,13 @@ func (x *GetMeResponse) GetAdmin() bool {
 		return x.Admin
 	}
 	return false
+}
+
+func (x *GetMeResponse) GetListenedCount() int32 {
+	if x != nil {
+		return x.ListenedCount
+	}
+	return 0
 }
 
 type UpdateMeRequest struct {
@@ -796,6 +804,346 @@ func (*DeletePictureResponse) Descriptor() ([]byte, []int) {
 	return file_music_central_v1_account_proto_rawDescGZIP(), []int{16}
 }
 
+type Session struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	LastUsedAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
+	Current       bool                   `protobuf:"varint,4,opt,name=current,proto3" json:"current,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Session) Reset() {
+	*x = Session{}
+	mi := &file_music_central_v1_account_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Session) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Session) ProtoMessage() {}
+
+func (x *Session) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Session.ProtoReflect.Descriptor instead.
+func (*Session) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *Session) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Session) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Session) GetLastUsedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastUsedAt
+	}
+	return nil
+}
+
+func (x *Session) GetCurrent() bool {
+	if x != nil {
+		return x.Current
+	}
+	return false
+}
+
+type ListSessionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSessionsRequest) Reset() {
+	*x = ListSessionsRequest{}
+	mi := &file_music_central_v1_account_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSessionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSessionsRequest) ProtoMessage() {}
+
+func (x *ListSessionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSessionsRequest.ProtoReflect.Descriptor instead.
+func (*ListSessionsRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListSessionsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListSessionsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListSessionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sessions      []*Session             `protobuf:"bytes,1,rep,name=sessions,proto3" json:"sessions,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	TotalSize     int32                  `protobuf:"varint,3,opt,name=total_size,json=totalSize,proto3" json:"total_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSessionsResponse) Reset() {
+	*x = ListSessionsResponse{}
+	mi := &file_music_central_v1_account_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSessionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSessionsResponse) ProtoMessage() {}
+
+func (x *ListSessionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSessionsResponse.ProtoReflect.Descriptor instead.
+func (*ListSessionsResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ListSessionsResponse) GetSessions() []*Session {
+	if x != nil {
+		return x.Sessions
+	}
+	return nil
+}
+
+func (x *ListSessionsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+func (x *ListSessionsResponse) GetTotalSize() int32 {
+	if x != nil {
+		return x.TotalSize
+	}
+	return 0
+}
+
+type EndSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EndSessionRequest) Reset() {
+	*x = EndSessionRequest{}
+	mi := &file_music_central_v1_account_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EndSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EndSessionRequest) ProtoMessage() {}
+
+func (x *EndSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EndSessionRequest.ProtoReflect.Descriptor instead.
+func (*EndSessionRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *EndSessionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type EndSessionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EndSessionResponse) Reset() {
+	*x = EndSessionResponse{}
+	mi := &file_music_central_v1_account_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EndSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EndSessionResponse) ProtoMessage() {}
+
+func (x *EndSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EndSessionResponse.ProtoReflect.Descriptor instead.
+func (*EndSessionResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{21}
+}
+
+type EndOtherSessionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EndOtherSessionsRequest) Reset() {
+	*x = EndOtherSessionsRequest{}
+	mi := &file_music_central_v1_account_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EndOtherSessionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EndOtherSessionsRequest) ProtoMessage() {}
+
+func (x *EndOtherSessionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EndOtherSessionsRequest.ProtoReflect.Descriptor instead.
+func (*EndOtherSessionsRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{22}
+}
+
+type EndOtherSessionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EndedCount    int32                  `protobuf:"varint,1,opt,name=ended_count,json=endedCount,proto3" json:"ended_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EndOtherSessionsResponse) Reset() {
+	*x = EndOtherSessionsResponse{}
+	mi := &file_music_central_v1_account_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EndOtherSessionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EndOtherSessionsResponse) ProtoMessage() {}
+
+func (x *EndOtherSessionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_account_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EndOtherSessionsResponse.ProtoReflect.Descriptor instead.
+func (*EndOtherSessionsResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *EndOtherSessionsResponse) GetEndedCount() int32 {
+	if x != nil {
+		return x.EndedCount
+	}
+	return 0
+}
+
 type CreateUploadRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ContentType   string                 `protobuf:"bytes,1,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
@@ -806,7 +1154,7 @@ type CreateUploadRequest struct {
 
 func (x *CreateUploadRequest) Reset() {
 	*x = CreateUploadRequest{}
-	mi := &file_music_central_v1_account_proto_msgTypes[17]
+	mi := &file_music_central_v1_account_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -818,7 +1166,7 @@ func (x *CreateUploadRequest) String() string {
 func (*CreateUploadRequest) ProtoMessage() {}
 
 func (x *CreateUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_account_proto_msgTypes[17]
+	mi := &file_music_central_v1_account_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -831,7 +1179,7 @@ func (x *CreateUploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUploadRequest.ProtoReflect.Descriptor instead.
 func (*CreateUploadRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_account_proto_rawDescGZIP(), []int{17}
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CreateUploadRequest) GetContentType() string {
@@ -860,7 +1208,7 @@ type CreateUploadResponse struct {
 
 func (x *CreateUploadResponse) Reset() {
 	*x = CreateUploadResponse{}
-	mi := &file_music_central_v1_account_proto_msgTypes[18]
+	mi := &file_music_central_v1_account_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -872,7 +1220,7 @@ func (x *CreateUploadResponse) String() string {
 func (*CreateUploadResponse) ProtoMessage() {}
 
 func (x *CreateUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_account_proto_msgTypes[18]
+	mi := &file_music_central_v1_account_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -885,7 +1233,7 @@ func (x *CreateUploadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUploadResponse.ProtoReflect.Descriptor instead.
 func (*CreateUploadResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_account_proto_rawDescGZIP(), []int{18}
+	return file_music_central_v1_account_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CreateUploadResponse) GetUploadId() string {
@@ -939,10 +1287,11 @@ const file_music_central_v1_account_proto_rawDesc = "" +
 	"\rLogoutRequest\x12#\n" +
 	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\"\x10\n" +
 	"\x0eLogoutResponse\"\x0e\n" +
-	"\fGetMeRequest\"Z\n" +
+	"\fGetMeRequest\"\x81\x01\n" +
 	"\rGetMeResponse\x123\n" +
 	"\aprofile\x18\x01 \x01(\v2\x19.music.central.v1.ProfileR\aprofile\x12\x14\n" +
-	"\x05admin\x18\x02 \x01(\bR\x05admin\"i\n" +
+	"\x05admin\x18\x02 \x01(\bR\x05admin\x12%\n" +
+	"\x0elistened_count\x18\x03 \x01(\x05R\rlistenedCount\"i\n" +
 	"\x0fUpdateMeRequest\x12&\n" +
 	"\fdisplay_name\x18\x01 \x01(\tH\x00R\vdisplayName\x88\x01\x01\x12\x15\n" +
 	"\x03bio\x18\x02 \x01(\tH\x01R\x03bio\x88\x01\x01B\x0f\n" +
@@ -959,7 +1308,30 @@ const file_music_central_v1_account_proto_rawDesc = "" +
 	"\x12SetPictureResponse\x123\n" +
 	"\aprofile\x18\x01 \x01(\v2\x19.music.central.v1.ProfileR\aprofile\"\x16\n" +
 	"\x14DeletePictureRequest\"\x17\n" +
-	"\x15DeletePictureResponse\"W\n" +
+	"\x15DeletePictureResponse\"\xac\x01\n" +
+	"\aSession\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
+	"\n" +
+	"created_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12<\n" +
+	"\flast_used_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"lastUsedAt\x12\x18\n" +
+	"\acurrent\x18\x04 \x01(\bR\acurrent\"Q\n" +
+	"\x13ListSessionsRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"\x94\x01\n" +
+	"\x14ListSessionsResponse\x125\n" +
+	"\bsessions\x18\x01 \x03(\v2\x19.music.central.v1.SessionR\bsessions\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
+	"\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"#\n" +
+	"\x11EndSessionRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x14\n" +
+	"\x12EndSessionResponse\"\x19\n" +
+	"\x17EndOtherSessionsRequest\";\n" +
+	"\x18EndOtherSessionsResponse\x12\x1f\n" +
+	"\vended_count\x18\x01 \x01(\x05R\n" +
+	"endedCount\"W\n" +
 	"\x13CreateUploadRequest\x12!\n" +
 	"\fcontent_type\x18\x01 \x01(\tR\vcontentType\x12\x1d\n" +
 	"\n" +
@@ -973,7 +1345,7 @@ const file_music_central_v1_account_proto_rawDesc = "" +
 	"expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x1a:\n" +
 	"\fHeadersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\x8f\b\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\x91\v\n" +
 	"\x0eAccountService\x12h\n" +
 	"\x05Login\x12\x1e.music.central.v1.LoginRequest\x1a\x1f.music.central.v1.LoginResponse\"\x1e\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/login\x12\x7f\n" +
 	"\fRefreshToken\x12%.music.central.v1.RefreshTokenRequest\x1a&.music.central.v1.RefreshTokenResponse\" \x92A\x02b\x00\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/v1/auth/refresh\x12l\n" +
@@ -983,7 +1355,11 @@ const file_music_central_v1_account_proto_rawDesc = "" +
 	"\x0eChangePassword\x12'.music.central.v1.ChangePasswordRequest\x1a(.music.central.v1.ChangePasswordResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/me/password\x12r\n" +
 	"\n" +
 	"SetPicture\x12#.music.central.v1.SetPictureRequest\x1a$.music.central.v1.SetPictureResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\x1a\x0e/v1/me/picture\x12x\n" +
-	"\rDeletePicture\x12&.music.central.v1.DeletePictureRequest\x1a'.music.central.v1.DeletePictureResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/v1/me/picture\x12u\n" +
+	"\rDeletePicture\x12&.music.central.v1.DeletePictureRequest\x1a'.music.central.v1.DeletePictureResponse\"\x16\x82\xd3\xe4\x93\x02\x10*\x0e/v1/me/picture\x12v\n" +
+	"\fListSessions\x12%.music.central.v1.ListSessionsRequest\x1a&.music.central.v1.ListSessionsResponse\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/v1/me/sessions\x12u\n" +
+	"\n" +
+	"EndSession\x12#.music.central.v1.EndSessionRequest\x1a$.music.central.v1.EndSessionResponse\"\x1c\x82\xd3\xe4\x93\x02\x16*\x14/v1/me/sessions/{id}\x12\x90\x01\n" +
+	"\x10EndOtherSessions\x12).music.central.v1.EndOtherSessionsRequest\x1a*.music.central.v1.EndOtherSessionsResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/v1/me/sessions/end-others\x12u\n" +
 	"\fCreateUpload\x12%.music.central.v1.CreateUploadRequest\x1a&.music.central.v1.CreateUploadResponse\"\x16\x82\xd3\xe4\x93\x02\x10:\x01*\"\v/v1/uploadsBHZFgithub.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1b\x06proto3"
 
 var (
@@ -998,64 +1374,80 @@ func file_music_central_v1_account_proto_rawDescGZIP() []byte {
 	return file_music_central_v1_account_proto_rawDescData
 }
 
-var file_music_central_v1_account_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_music_central_v1_account_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_music_central_v1_account_proto_goTypes = []any{
-	(*Tokens)(nil),                 // 0: music.central.v1.Tokens
-	(*LoginRequest)(nil),           // 1: music.central.v1.LoginRequest
-	(*LoginResponse)(nil),          // 2: music.central.v1.LoginResponse
-	(*RefreshTokenRequest)(nil),    // 3: music.central.v1.RefreshTokenRequest
-	(*RefreshTokenResponse)(nil),   // 4: music.central.v1.RefreshTokenResponse
-	(*LogoutRequest)(nil),          // 5: music.central.v1.LogoutRequest
-	(*LogoutResponse)(nil),         // 6: music.central.v1.LogoutResponse
-	(*GetMeRequest)(nil),           // 7: music.central.v1.GetMeRequest
-	(*GetMeResponse)(nil),          // 8: music.central.v1.GetMeResponse
-	(*UpdateMeRequest)(nil),        // 9: music.central.v1.UpdateMeRequest
-	(*UpdateMeResponse)(nil),       // 10: music.central.v1.UpdateMeResponse
-	(*ChangePasswordRequest)(nil),  // 11: music.central.v1.ChangePasswordRequest
-	(*ChangePasswordResponse)(nil), // 12: music.central.v1.ChangePasswordResponse
-	(*SetPictureRequest)(nil),      // 13: music.central.v1.SetPictureRequest
-	(*SetPictureResponse)(nil),     // 14: music.central.v1.SetPictureResponse
-	(*DeletePictureRequest)(nil),   // 15: music.central.v1.DeletePictureRequest
-	(*DeletePictureResponse)(nil),  // 16: music.central.v1.DeletePictureResponse
-	(*CreateUploadRequest)(nil),    // 17: music.central.v1.CreateUploadRequest
-	(*CreateUploadResponse)(nil),   // 18: music.central.v1.CreateUploadResponse
-	nil,                            // 19: music.central.v1.CreateUploadResponse.HeadersEntry
-	(*timestamppb.Timestamp)(nil),  // 20: google.protobuf.Timestamp
-	(*Profile)(nil),                // 21: music.central.v1.Profile
+	(*Tokens)(nil),                   // 0: music.central.v1.Tokens
+	(*LoginRequest)(nil),             // 1: music.central.v1.LoginRequest
+	(*LoginResponse)(nil),            // 2: music.central.v1.LoginResponse
+	(*RefreshTokenRequest)(nil),      // 3: music.central.v1.RefreshTokenRequest
+	(*RefreshTokenResponse)(nil),     // 4: music.central.v1.RefreshTokenResponse
+	(*LogoutRequest)(nil),            // 5: music.central.v1.LogoutRequest
+	(*LogoutResponse)(nil),           // 6: music.central.v1.LogoutResponse
+	(*GetMeRequest)(nil),             // 7: music.central.v1.GetMeRequest
+	(*GetMeResponse)(nil),            // 8: music.central.v1.GetMeResponse
+	(*UpdateMeRequest)(nil),          // 9: music.central.v1.UpdateMeRequest
+	(*UpdateMeResponse)(nil),         // 10: music.central.v1.UpdateMeResponse
+	(*ChangePasswordRequest)(nil),    // 11: music.central.v1.ChangePasswordRequest
+	(*ChangePasswordResponse)(nil),   // 12: music.central.v1.ChangePasswordResponse
+	(*SetPictureRequest)(nil),        // 13: music.central.v1.SetPictureRequest
+	(*SetPictureResponse)(nil),       // 14: music.central.v1.SetPictureResponse
+	(*DeletePictureRequest)(nil),     // 15: music.central.v1.DeletePictureRequest
+	(*DeletePictureResponse)(nil),    // 16: music.central.v1.DeletePictureResponse
+	(*Session)(nil),                  // 17: music.central.v1.Session
+	(*ListSessionsRequest)(nil),      // 18: music.central.v1.ListSessionsRequest
+	(*ListSessionsResponse)(nil),     // 19: music.central.v1.ListSessionsResponse
+	(*EndSessionRequest)(nil),        // 20: music.central.v1.EndSessionRequest
+	(*EndSessionResponse)(nil),       // 21: music.central.v1.EndSessionResponse
+	(*EndOtherSessionsRequest)(nil),  // 22: music.central.v1.EndOtherSessionsRequest
+	(*EndOtherSessionsResponse)(nil), // 23: music.central.v1.EndOtherSessionsResponse
+	(*CreateUploadRequest)(nil),      // 24: music.central.v1.CreateUploadRequest
+	(*CreateUploadResponse)(nil),     // 25: music.central.v1.CreateUploadResponse
+	nil,                              // 26: music.central.v1.CreateUploadResponse.HeadersEntry
+	(*timestamppb.Timestamp)(nil),    // 27: google.protobuf.Timestamp
+	(*Profile)(nil),                  // 28: music.central.v1.Profile
 }
 var file_music_central_v1_account_proto_depIdxs = []int32{
-	20, // 0: music.central.v1.Tokens.access_token_expires_at:type_name -> google.protobuf.Timestamp
-	20, // 1: music.central.v1.Tokens.refresh_token_expires_at:type_name -> google.protobuf.Timestamp
+	27, // 0: music.central.v1.Tokens.access_token_expires_at:type_name -> google.protobuf.Timestamp
+	27, // 1: music.central.v1.Tokens.refresh_token_expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: music.central.v1.LoginResponse.tokens:type_name -> music.central.v1.Tokens
 	0,  // 3: music.central.v1.RefreshTokenResponse.tokens:type_name -> music.central.v1.Tokens
-	21, // 4: music.central.v1.GetMeResponse.profile:type_name -> music.central.v1.Profile
-	21, // 5: music.central.v1.UpdateMeResponse.profile:type_name -> music.central.v1.Profile
-	21, // 6: music.central.v1.SetPictureResponse.profile:type_name -> music.central.v1.Profile
-	19, // 7: music.central.v1.CreateUploadResponse.headers:type_name -> music.central.v1.CreateUploadResponse.HeadersEntry
-	20, // 8: music.central.v1.CreateUploadResponse.expires_at:type_name -> google.protobuf.Timestamp
-	1,  // 9: music.central.v1.AccountService.Login:input_type -> music.central.v1.LoginRequest
-	3,  // 10: music.central.v1.AccountService.RefreshToken:input_type -> music.central.v1.RefreshTokenRequest
-	5,  // 11: music.central.v1.AccountService.Logout:input_type -> music.central.v1.LogoutRequest
-	7,  // 12: music.central.v1.AccountService.GetMe:input_type -> music.central.v1.GetMeRequest
-	9,  // 13: music.central.v1.AccountService.UpdateMe:input_type -> music.central.v1.UpdateMeRequest
-	11, // 14: music.central.v1.AccountService.ChangePassword:input_type -> music.central.v1.ChangePasswordRequest
-	13, // 15: music.central.v1.AccountService.SetPicture:input_type -> music.central.v1.SetPictureRequest
-	15, // 16: music.central.v1.AccountService.DeletePicture:input_type -> music.central.v1.DeletePictureRequest
-	17, // 17: music.central.v1.AccountService.CreateUpload:input_type -> music.central.v1.CreateUploadRequest
-	2,  // 18: music.central.v1.AccountService.Login:output_type -> music.central.v1.LoginResponse
-	4,  // 19: music.central.v1.AccountService.RefreshToken:output_type -> music.central.v1.RefreshTokenResponse
-	6,  // 20: music.central.v1.AccountService.Logout:output_type -> music.central.v1.LogoutResponse
-	8,  // 21: music.central.v1.AccountService.GetMe:output_type -> music.central.v1.GetMeResponse
-	10, // 22: music.central.v1.AccountService.UpdateMe:output_type -> music.central.v1.UpdateMeResponse
-	12, // 23: music.central.v1.AccountService.ChangePassword:output_type -> music.central.v1.ChangePasswordResponse
-	14, // 24: music.central.v1.AccountService.SetPicture:output_type -> music.central.v1.SetPictureResponse
-	16, // 25: music.central.v1.AccountService.DeletePicture:output_type -> music.central.v1.DeletePictureResponse
-	18, // 26: music.central.v1.AccountService.CreateUpload:output_type -> music.central.v1.CreateUploadResponse
-	18, // [18:27] is the sub-list for method output_type
-	9,  // [9:18] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	28, // 4: music.central.v1.GetMeResponse.profile:type_name -> music.central.v1.Profile
+	28, // 5: music.central.v1.UpdateMeResponse.profile:type_name -> music.central.v1.Profile
+	28, // 6: music.central.v1.SetPictureResponse.profile:type_name -> music.central.v1.Profile
+	27, // 7: music.central.v1.Session.created_at:type_name -> google.protobuf.Timestamp
+	27, // 8: music.central.v1.Session.last_used_at:type_name -> google.protobuf.Timestamp
+	17, // 9: music.central.v1.ListSessionsResponse.sessions:type_name -> music.central.v1.Session
+	26, // 10: music.central.v1.CreateUploadResponse.headers:type_name -> music.central.v1.CreateUploadResponse.HeadersEntry
+	27, // 11: music.central.v1.CreateUploadResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1,  // 12: music.central.v1.AccountService.Login:input_type -> music.central.v1.LoginRequest
+	3,  // 13: music.central.v1.AccountService.RefreshToken:input_type -> music.central.v1.RefreshTokenRequest
+	5,  // 14: music.central.v1.AccountService.Logout:input_type -> music.central.v1.LogoutRequest
+	7,  // 15: music.central.v1.AccountService.GetMe:input_type -> music.central.v1.GetMeRequest
+	9,  // 16: music.central.v1.AccountService.UpdateMe:input_type -> music.central.v1.UpdateMeRequest
+	11, // 17: music.central.v1.AccountService.ChangePassword:input_type -> music.central.v1.ChangePasswordRequest
+	13, // 18: music.central.v1.AccountService.SetPicture:input_type -> music.central.v1.SetPictureRequest
+	15, // 19: music.central.v1.AccountService.DeletePicture:input_type -> music.central.v1.DeletePictureRequest
+	18, // 20: music.central.v1.AccountService.ListSessions:input_type -> music.central.v1.ListSessionsRequest
+	20, // 21: music.central.v1.AccountService.EndSession:input_type -> music.central.v1.EndSessionRequest
+	22, // 22: music.central.v1.AccountService.EndOtherSessions:input_type -> music.central.v1.EndOtherSessionsRequest
+	24, // 23: music.central.v1.AccountService.CreateUpload:input_type -> music.central.v1.CreateUploadRequest
+	2,  // 24: music.central.v1.AccountService.Login:output_type -> music.central.v1.LoginResponse
+	4,  // 25: music.central.v1.AccountService.RefreshToken:output_type -> music.central.v1.RefreshTokenResponse
+	6,  // 26: music.central.v1.AccountService.Logout:output_type -> music.central.v1.LogoutResponse
+	8,  // 27: music.central.v1.AccountService.GetMe:output_type -> music.central.v1.GetMeResponse
+	10, // 28: music.central.v1.AccountService.UpdateMe:output_type -> music.central.v1.UpdateMeResponse
+	12, // 29: music.central.v1.AccountService.ChangePassword:output_type -> music.central.v1.ChangePasswordResponse
+	14, // 30: music.central.v1.AccountService.SetPicture:output_type -> music.central.v1.SetPictureResponse
+	16, // 31: music.central.v1.AccountService.DeletePicture:output_type -> music.central.v1.DeletePictureResponse
+	19, // 32: music.central.v1.AccountService.ListSessions:output_type -> music.central.v1.ListSessionsResponse
+	21, // 33: music.central.v1.AccountService.EndSession:output_type -> music.central.v1.EndSessionResponse
+	23, // 34: music.central.v1.AccountService.EndOtherSessions:output_type -> music.central.v1.EndOtherSessionsResponse
+	25, // 35: music.central.v1.AccountService.CreateUpload:output_type -> music.central.v1.CreateUploadResponse
+	24, // [24:36] is the sub-list for method output_type
+	12, // [12:24] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_account_proto_init() }
@@ -1071,7 +1463,7 @@ func file_music_central_v1_account_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_account_proto_rawDesc), len(file_music_central_v1_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   20,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

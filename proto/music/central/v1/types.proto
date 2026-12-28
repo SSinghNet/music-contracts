@@ -153,6 +153,8 @@ message Profile {
   string display_name = 3;
   string bio = 4;
   string picture_url = 5;
+  int32 review_count = 6;
+  int32 list_count = 7;
 }
 
 message UserSummary {
@@ -180,6 +182,7 @@ message List {
   int32 item_count = 5;
   google.protobuf.Timestamp created_at = 6;
   google.protobuf.Timestamp updated_at = 7;
+  repeated string cover_urls = 8;
 }
 
 message ListItem {

@@ -27,12 +27,15 @@ const (
 	AdminService_RetryPendingItem_FullMethodName          = "/music.central.v1.AdminService/RetryPendingItem"
 	AdminService_RetryPendingItems_FullMethodName         = "/music.central.v1.AdminService/RetryPendingItems"
 	AdminService_DismissPendingItem_FullMethodName        = "/music.central.v1.AdminService/DismissPendingItem"
+	AdminService_DismissPendingItems_FullMethodName       = "/music.central.v1.AdminService/DismissPendingItems"
+	AdminService_RestorePendingItem_FullMethodName        = "/music.central.v1.AdminService/RestorePendingItem"
 	AdminService_SearchMetadata_FullMethodName            = "/music.central.v1.AdminService/SearchMetadata"
 	AdminService_ListReleaseGroupEditions_FullMethodName  = "/music.central.v1.AdminService/ListReleaseGroupEditions"
 	AdminService_AddRelease_FullMethodName                = "/music.central.v1.AdminService/AddRelease"
 	AdminService_GetMetadataDiff_FullMethodName           = "/music.central.v1.AdminService/GetMetadataDiff"
 	AdminService_ApplyMetadataDiff_FullMethodName         = "/music.central.v1.AdminService/ApplyMetadataDiff"
 	AdminService_UpdateRelease_FullMethodName             = "/music.central.v1.AdminService/UpdateRelease"
+	AdminService_DeleteRelease_FullMethodName             = "/music.central.v1.AdminService/DeleteRelease"
 	AdminService_RematchRelease_FullMethodName            = "/music.central.v1.AdminService/RematchRelease"
 	AdminService_AddReleaseTag_FullMethodName             = "/music.central.v1.AdminService/AddReleaseTag"
 	AdminService_RemoveReleaseTag_FullMethodName          = "/music.central.v1.AdminService/RemoveReleaseTag"
@@ -43,9 +46,15 @@ const (
 	AdminService_AddCover_FullMethodName                  = "/music.central.v1.AdminService/AddCover"
 	AdminService_ShowCover_FullMethodName                 = "/music.central.v1.AdminService/ShowCover"
 	AdminService_DeleteCover_FullMethodName               = "/music.central.v1.AdminService/DeleteCover"
+	AdminService_UpdateArtist_FullMethodName              = "/music.central.v1.AdminService/UpdateArtist"
+	AdminService_SetArtistImage_FullMethodName            = "/music.central.v1.AdminService/SetArtistImage"
+	AdminService_DeleteArtistImage_FullMethodName         = "/music.central.v1.AdminService/DeleteArtistImage"
 	AdminService_ListUsers_FullMethodName                 = "/music.central.v1.AdminService/ListUsers"
+	AdminService_GetUserAccount_FullMethodName            = "/music.central.v1.AdminService/GetUserAccount"
 	AdminService_CreateUser_FullMethodName                = "/music.central.v1.AdminService/CreateUser"
 	AdminService_UpdateUser_FullMethodName                = "/music.central.v1.AdminService/UpdateUser"
+	AdminService_DeleteUserPicture_FullMethodName         = "/music.central.v1.AdminService/DeleteUserPicture"
+	AdminService_LiftLoginBlock_FullMethodName            = "/music.central.v1.AdminService/LiftLoginBlock"
 	AdminService_DeleteUserReview_FullMethodName          = "/music.central.v1.AdminService/DeleteUserReview"
 	AdminService_GetIngestStatus_FullMethodName           = "/music.central.v1.AdminService/GetIngestStatus"
 	AdminService_ListScrapeJobs_FullMethodName            = "/music.central.v1.AdminService/ListScrapeJobs"
@@ -63,12 +72,15 @@ type AdminServiceClient interface {
 	RetryPendingItem(ctx context.Context, in *RetryPendingItemRequest, opts ...grpc.CallOption) (*RetryPendingItemResponse, error)
 	RetryPendingItems(ctx context.Context, in *RetryPendingItemsRequest, opts ...grpc.CallOption) (*RetryPendingItemsResponse, error)
 	DismissPendingItem(ctx context.Context, in *DismissPendingItemRequest, opts ...grpc.CallOption) (*DismissPendingItemResponse, error)
+	DismissPendingItems(ctx context.Context, in *DismissPendingItemsRequest, opts ...grpc.CallOption) (*DismissPendingItemsResponse, error)
+	RestorePendingItem(ctx context.Context, in *RestorePendingItemRequest, opts ...grpc.CallOption) (*RestorePendingItemResponse, error)
 	SearchMetadata(ctx context.Context, in *SearchMetadataRequest, opts ...grpc.CallOption) (*SearchMetadataResponse, error)
 	ListReleaseGroupEditions(ctx context.Context, in *ListReleaseGroupEditionsRequest, opts ...grpc.CallOption) (*ListReleaseGroupEditionsResponse, error)
 	AddRelease(ctx context.Context, in *AddReleaseRequest, opts ...grpc.CallOption) (*AddReleaseResponse, error)
 	GetMetadataDiff(ctx context.Context, in *GetMetadataDiffRequest, opts ...grpc.CallOption) (*GetMetadataDiffResponse, error)
 	ApplyMetadataDiff(ctx context.Context, in *ApplyMetadataDiffRequest, opts ...grpc.CallOption) (*ApplyMetadataDiffResponse, error)
 	UpdateRelease(ctx context.Context, in *UpdateReleaseRequest, opts ...grpc.CallOption) (*UpdateReleaseResponse, error)
+	DeleteRelease(ctx context.Context, in *DeleteReleaseRequest, opts ...grpc.CallOption) (*DeleteReleaseResponse, error)
 	RematchRelease(ctx context.Context, in *RematchReleaseRequest, opts ...grpc.CallOption) (*RematchReleaseResponse, error)
 	AddReleaseTag(ctx context.Context, in *AddReleaseTagRequest, opts ...grpc.CallOption) (*AddReleaseTagResponse, error)
 	RemoveReleaseTag(ctx context.Context, in *RemoveReleaseTagRequest, opts ...grpc.CallOption) (*RemoveReleaseTagResponse, error)
@@ -79,9 +91,15 @@ type AdminServiceClient interface {
 	AddCover(ctx context.Context, in *AddCoverRequest, opts ...grpc.CallOption) (*AddCoverResponse, error)
 	ShowCover(ctx context.Context, in *ShowCoverRequest, opts ...grpc.CallOption) (*ShowCoverResponse, error)
 	DeleteCover(ctx context.Context, in *DeleteCoverRequest, opts ...grpc.CallOption) (*DeleteCoverResponse, error)
+	UpdateArtist(ctx context.Context, in *UpdateArtistRequest, opts ...grpc.CallOption) (*UpdateArtistResponse, error)
+	SetArtistImage(ctx context.Context, in *SetArtistImageRequest, opts ...grpc.CallOption) (*SetArtistImageResponse, error)
+	DeleteArtistImage(ctx context.Context, in *DeleteArtistImageRequest, opts ...grpc.CallOption) (*DeleteArtistImageResponse, error)
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*ListUsersResponse, error)
+	GetUserAccount(ctx context.Context, in *GetUserAccountRequest, opts ...grpc.CallOption) (*GetUserAccountResponse, error)
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*UpdateUserResponse, error)
+	DeleteUserPicture(ctx context.Context, in *DeleteUserPictureRequest, opts ...grpc.CallOption) (*DeleteUserPictureResponse, error)
+	LiftLoginBlock(ctx context.Context, in *LiftLoginBlockRequest, opts ...grpc.CallOption) (*LiftLoginBlockResponse, error)
 	DeleteUserReview(ctx context.Context, in *DeleteUserReviewRequest, opts ...grpc.CallOption) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(ctx context.Context, in *GetIngestStatusRequest, opts ...grpc.CallOption) (*GetIngestStatusResponse, error)
 	ListScrapeJobs(ctx context.Context, in *ListScrapeJobsRequest, opts ...grpc.CallOption) (*ListScrapeJobsResponse, error)
@@ -175,6 +193,26 @@ func (c *adminServiceClient) DismissPendingItem(ctx context.Context, in *Dismiss
 	return out, nil
 }
 
+func (c *adminServiceClient) DismissPendingItems(ctx context.Context, in *DismissPendingItemsRequest, opts ...grpc.CallOption) (*DismissPendingItemsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DismissPendingItemsResponse)
+	err := c.cc.Invoke(ctx, AdminService_DismissPendingItems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) RestorePendingItem(ctx context.Context, in *RestorePendingItemRequest, opts ...grpc.CallOption) (*RestorePendingItemResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RestorePendingItemResponse)
+	err := c.cc.Invoke(ctx, AdminService_RestorePendingItem_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) SearchMetadata(ctx context.Context, in *SearchMetadataRequest, opts ...grpc.CallOption) (*SearchMetadataResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SearchMetadataResponse)
@@ -229,6 +267,16 @@ func (c *adminServiceClient) UpdateRelease(ctx context.Context, in *UpdateReleas
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateReleaseResponse)
 	err := c.cc.Invoke(ctx, AdminService_UpdateRelease_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) DeleteRelease(ctx context.Context, in *DeleteReleaseRequest, opts ...grpc.CallOption) (*DeleteReleaseResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteReleaseResponse)
+	err := c.cc.Invoke(ctx, AdminService_DeleteRelease_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -335,10 +383,50 @@ func (c *adminServiceClient) DeleteCover(ctx context.Context, in *DeleteCoverReq
 	return out, nil
 }
 
+func (c *adminServiceClient) UpdateArtist(ctx context.Context, in *UpdateArtistRequest, opts ...grpc.CallOption) (*UpdateArtistResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateArtistResponse)
+	err := c.cc.Invoke(ctx, AdminService_UpdateArtist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) SetArtistImage(ctx context.Context, in *SetArtistImageRequest, opts ...grpc.CallOption) (*SetArtistImageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetArtistImageResponse)
+	err := c.cc.Invoke(ctx, AdminService_SetArtistImage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) DeleteArtistImage(ctx context.Context, in *DeleteArtistImageRequest, opts ...grpc.CallOption) (*DeleteArtistImageResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteArtistImageResponse)
+	err := c.cc.Invoke(ctx, AdminService_DeleteArtistImage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*ListUsersResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListUsersResponse)
 	err := c.cc.Invoke(ctx, AdminService_ListUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) GetUserAccount(ctx context.Context, in *GetUserAccountRequest, opts ...grpc.CallOption) (*GetUserAccountResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserAccountResponse)
+	err := c.cc.Invoke(ctx, AdminService_GetUserAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -359,6 +447,26 @@ func (c *adminServiceClient) UpdateUser(ctx context.Context, in *UpdateUserReque
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateUserResponse)
 	err := c.cc.Invoke(ctx, AdminService_UpdateUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) DeleteUserPicture(ctx context.Context, in *DeleteUserPictureRequest, opts ...grpc.CallOption) (*DeleteUserPictureResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteUserPictureResponse)
+	err := c.cc.Invoke(ctx, AdminService_DeleteUserPicture_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) LiftLoginBlock(ctx context.Context, in *LiftLoginBlockRequest, opts ...grpc.CallOption) (*LiftLoginBlockResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LiftLoginBlockResponse)
+	err := c.cc.Invoke(ctx, AdminService_LiftLoginBlock_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -407,12 +515,15 @@ type AdminServiceServer interface {
 	RetryPendingItem(context.Context, *RetryPendingItemRequest) (*RetryPendingItemResponse, error)
 	RetryPendingItems(context.Context, *RetryPendingItemsRequest) (*RetryPendingItemsResponse, error)
 	DismissPendingItem(context.Context, *DismissPendingItemRequest) (*DismissPendingItemResponse, error)
+	DismissPendingItems(context.Context, *DismissPendingItemsRequest) (*DismissPendingItemsResponse, error)
+	RestorePendingItem(context.Context, *RestorePendingItemRequest) (*RestorePendingItemResponse, error)
 	SearchMetadata(context.Context, *SearchMetadataRequest) (*SearchMetadataResponse, error)
 	ListReleaseGroupEditions(context.Context, *ListReleaseGroupEditionsRequest) (*ListReleaseGroupEditionsResponse, error)
 	AddRelease(context.Context, *AddReleaseRequest) (*AddReleaseResponse, error)
 	GetMetadataDiff(context.Context, *GetMetadataDiffRequest) (*GetMetadataDiffResponse, error)
 	ApplyMetadataDiff(context.Context, *ApplyMetadataDiffRequest) (*ApplyMetadataDiffResponse, error)
 	UpdateRelease(context.Context, *UpdateReleaseRequest) (*UpdateReleaseResponse, error)
+	DeleteRelease(context.Context, *DeleteReleaseRequest) (*DeleteReleaseResponse, error)
 	RematchRelease(context.Context, *RematchReleaseRequest) (*RematchReleaseResponse, error)
 	AddReleaseTag(context.Context, *AddReleaseTagRequest) (*AddReleaseTagResponse, error)
 	RemoveReleaseTag(context.Context, *RemoveReleaseTagRequest) (*RemoveReleaseTagResponse, error)
@@ -423,9 +534,15 @@ type AdminServiceServer interface {
 	AddCover(context.Context, *AddCoverRequest) (*AddCoverResponse, error)
 	ShowCover(context.Context, *ShowCoverRequest) (*ShowCoverResponse, error)
 	DeleteCover(context.Context, *DeleteCoverRequest) (*DeleteCoverResponse, error)
+	UpdateArtist(context.Context, *UpdateArtistRequest) (*UpdateArtistResponse, error)
+	SetArtistImage(context.Context, *SetArtistImageRequest) (*SetArtistImageResponse, error)
+	DeleteArtistImage(context.Context, *DeleteArtistImageRequest) (*DeleteArtistImageResponse, error)
 	ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error)
+	GetUserAccount(context.Context, *GetUserAccountRequest) (*GetUserAccountResponse, error)
 	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
 	UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserResponse, error)
+	DeleteUserPicture(context.Context, *DeleteUserPictureRequest) (*DeleteUserPictureResponse, error)
+	LiftLoginBlock(context.Context, *LiftLoginBlockRequest) (*LiftLoginBlockResponse, error)
 	DeleteUserReview(context.Context, *DeleteUserReviewRequest) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(context.Context, *GetIngestStatusRequest) (*GetIngestStatusResponse, error)
 	ListScrapeJobs(context.Context, *ListScrapeJobsRequest) (*ListScrapeJobsResponse, error)
@@ -463,6 +580,12 @@ func (UnimplementedAdminServiceServer) RetryPendingItems(context.Context, *Retry
 func (UnimplementedAdminServiceServer) DismissPendingItem(context.Context, *DismissPendingItemRequest) (*DismissPendingItemResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DismissPendingItem not implemented")
 }
+func (UnimplementedAdminServiceServer) DismissPendingItems(context.Context, *DismissPendingItemsRequest) (*DismissPendingItemsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DismissPendingItems not implemented")
+}
+func (UnimplementedAdminServiceServer) RestorePendingItem(context.Context, *RestorePendingItemRequest) (*RestorePendingItemResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestorePendingItem not implemented")
+}
 func (UnimplementedAdminServiceServer) SearchMetadata(context.Context, *SearchMetadataRequest) (*SearchMetadataResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchMetadata not implemented")
 }
@@ -480,6 +603,9 @@ func (UnimplementedAdminServiceServer) ApplyMetadataDiff(context.Context, *Apply
 }
 func (UnimplementedAdminServiceServer) UpdateRelease(context.Context, *UpdateReleaseRequest) (*UpdateReleaseResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateRelease not implemented")
+}
+func (UnimplementedAdminServiceServer) DeleteRelease(context.Context, *DeleteReleaseRequest) (*DeleteReleaseResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteRelease not implemented")
 }
 func (UnimplementedAdminServiceServer) RematchRelease(context.Context, *RematchReleaseRequest) (*RematchReleaseResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RematchRelease not implemented")
@@ -511,14 +637,32 @@ func (UnimplementedAdminServiceServer) ShowCover(context.Context, *ShowCoverRequ
 func (UnimplementedAdminServiceServer) DeleteCover(context.Context, *DeleteCoverRequest) (*DeleteCoverResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteCover not implemented")
 }
+func (UnimplementedAdminServiceServer) UpdateArtist(context.Context, *UpdateArtistRequest) (*UpdateArtistResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateArtist not implemented")
+}
+func (UnimplementedAdminServiceServer) SetArtistImage(context.Context, *SetArtistImageRequest) (*SetArtistImageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetArtistImage not implemented")
+}
+func (UnimplementedAdminServiceServer) DeleteArtistImage(context.Context, *DeleteArtistImageRequest) (*DeleteArtistImageResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteArtistImage not implemented")
+}
 func (UnimplementedAdminServiceServer) ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUsers not implemented")
+}
+func (UnimplementedAdminServiceServer) GetUserAccount(context.Context, *GetUserAccountRequest) (*GetUserAccountResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUserAccount not implemented")
 }
 func (UnimplementedAdminServiceServer) CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateUser not implemented")
 }
 func (UnimplementedAdminServiceServer) UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateUser not implemented")
+}
+func (UnimplementedAdminServiceServer) DeleteUserPicture(context.Context, *DeleteUserPictureRequest) (*DeleteUserPictureResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteUserPicture not implemented")
+}
+func (UnimplementedAdminServiceServer) LiftLoginBlock(context.Context, *LiftLoginBlockRequest) (*LiftLoginBlockResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method LiftLoginBlock not implemented")
 }
 func (UnimplementedAdminServiceServer) DeleteUserReview(context.Context, *DeleteUserReviewRequest) (*DeleteUserReviewResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteUserReview not implemented")
@@ -694,6 +838,42 @@ func _AdminService_DismissPendingItem_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_DismissPendingItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DismissPendingItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).DismissPendingItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_DismissPendingItems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).DismissPendingItems(ctx, req.(*DismissPendingItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_RestorePendingItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestorePendingItemRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).RestorePendingItem(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_RestorePendingItem_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).RestorePendingItem(ctx, req.(*RestorePendingItemRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_SearchMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SearchMetadataRequest)
 	if err := dec(in); err != nil {
@@ -798,6 +978,24 @@ func _AdminService_UpdateRelease_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminServiceServer).UpdateRelease(ctx, req.(*UpdateReleaseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_DeleteRelease_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteReleaseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).DeleteRelease(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_DeleteRelease_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).DeleteRelease(ctx, req.(*DeleteReleaseRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -982,6 +1180,60 @@ func _AdminService_DeleteCover_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_UpdateArtist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateArtistRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).UpdateArtist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_UpdateArtist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).UpdateArtist(ctx, req.(*UpdateArtistRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_SetArtistImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetArtistImageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).SetArtistImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_SetArtistImage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).SetArtistImage(ctx, req.(*SetArtistImageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_DeleteArtistImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteArtistImageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).DeleteArtistImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_DeleteArtistImage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).DeleteArtistImage(ctx, req.(*DeleteArtistImageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_ListUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListUsersRequest)
 	if err := dec(in); err != nil {
@@ -996,6 +1248,24 @@ func _AdminService_ListUsers_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminServiceServer).ListUsers(ctx, req.(*ListUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_GetUserAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).GetUserAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_GetUserAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).GetUserAccount(ctx, req.(*GetUserAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1032,6 +1302,42 @@ func _AdminService_UpdateUser_Handler(srv interface{}, ctx context.Context, dec 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminServiceServer).UpdateUser(ctx, req.(*UpdateUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_DeleteUserPicture_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteUserPictureRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).DeleteUserPicture(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_DeleteUserPicture_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).DeleteUserPicture(ctx, req.(*DeleteUserPictureRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_LiftLoginBlock_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LiftLoginBlockRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).LiftLoginBlock(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_LiftLoginBlock_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).LiftLoginBlock(ctx, req.(*LiftLoginBlockRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1130,6 +1436,14 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AdminService_DismissPendingItem_Handler,
 		},
 		{
+			MethodName: "DismissPendingItems",
+			Handler:    _AdminService_DismissPendingItems_Handler,
+		},
+		{
+			MethodName: "RestorePendingItem",
+			Handler:    _AdminService_RestorePendingItem_Handler,
+		},
+		{
 			MethodName: "SearchMetadata",
 			Handler:    _AdminService_SearchMetadata_Handler,
 		},
@@ -1152,6 +1466,10 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateRelease",
 			Handler:    _AdminService_UpdateRelease_Handler,
+		},
+		{
+			MethodName: "DeleteRelease",
+			Handler:    _AdminService_DeleteRelease_Handler,
 		},
 		{
 			MethodName: "RematchRelease",
@@ -1194,8 +1512,24 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AdminService_DeleteCover_Handler,
 		},
 		{
+			MethodName: "UpdateArtist",
+			Handler:    _AdminService_UpdateArtist_Handler,
+		},
+		{
+			MethodName: "SetArtistImage",
+			Handler:    _AdminService_SetArtistImage_Handler,
+		},
+		{
+			MethodName: "DeleteArtistImage",
+			Handler:    _AdminService_DeleteArtistImage_Handler,
+		},
+		{
 			MethodName: "ListUsers",
 			Handler:    _AdminService_ListUsers_Handler,
+		},
+		{
+			MethodName: "GetUserAccount",
+			Handler:    _AdminService_GetUserAccount_Handler,
 		},
 		{
 			MethodName: "CreateUser",
@@ -1204,6 +1538,14 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateUser",
 			Handler:    _AdminService_UpdateUser_Handler,
+		},
+		{
+			MethodName: "DeleteUserPicture",
+			Handler:    _AdminService_DeleteUserPicture_Handler,
+		},
+		{
+			MethodName: "LiftLoginBlock",
+			Handler:    _AdminService_LiftLoginBlock_Handler,
 		},
 		{
 			MethodName: "DeleteUserReview",
