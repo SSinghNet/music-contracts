@@ -72,6 +72,74 @@
         ]
       }
     },
+    "/v1/admin/artists/{id}/edits": {
+      "get": {
+        "operationId": "AdminService_ListArtistEdits",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListArtistEditsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/artists/{id}/edits/reset": {
+      "post": {
+        "operationId": "AdminService_ResetArtistFields",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ResetArtistFieldsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ResetArtistFieldsBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/artists/{id}/image": {
       "delete": {
         "operationId": "AdminService_DeleteArtistImage",
@@ -4008,6 +4076,17 @@
         }
       }
     },
+    "ArtistField": {
+      "type": "string",
+      "enum": [
+        "ARTIST_FIELD_UNSPECIFIED",
+        "ARTIST_FIELD_NAME",
+        "ARTIST_FIELD_SORT_NAME",
+        "ARTIST_FIELD_BIO",
+        "ARTIST_FIELD_IMAGE"
+      ],
+      "default": "ARTIST_FIELD_UNSPECIFIED"
+    },
     "ArtistStatistics": {
       "type": "object",
       "properties": {
@@ -4667,6 +4746,17 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "ListArtistEditsResponse": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ArtistField"
           }
         }
       }
@@ -5819,6 +5909,25 @@
     },
     "RemoveReleaseTagResponse": {
       "type": "object"
+    },
+    "ResetArtistFieldsBody": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ArtistField"
+          }
+        }
+      }
+    },
+    "ResetArtistFieldsResponse": {
+      "type": "object",
+      "properties": {
+        "artist": {
+          "$ref": "#/definitions/Artist"
+        }
+      }
     },
     "ResolvePendingItemBody": {
       "type": "object",
