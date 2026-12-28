@@ -18,6 +18,16 @@ enum ReleaseType {
   RELEASE_TYPE_TRACK = 6;
 }
 
+enum ArtistType {
+  ARTIST_TYPE_UNSPECIFIED = 0;
+  ARTIST_TYPE_PERSON = 1;
+  ARTIST_TYPE_GROUP = 2;
+  ARTIST_TYPE_ORCHESTRA = 3;
+  ARTIST_TYPE_CHOIR = 4;
+  ARTIST_TYPE_CHARACTER = 5;
+  ARTIST_TYPE_OTHER = 6;
+}
+
 enum TagSource {
   TAG_SOURCE_UNSPECIFIED = 0;
   TAG_SOURCE_MUSICBRAINZ = 1;
@@ -135,6 +145,7 @@ message Artist {
   repeated Link links = 11;
   string musicbrainz_id = 12;
   ImageCredit image_credit = 13;
+  ArtistType type = 14;
 }
 
 message ImageCredit {
@@ -149,6 +160,7 @@ message ArtistSummary {
   string name = 2;
   string disambiguation = 3;
   string image_url = 4;
+  ImageCredit image_credit = 5;
 }
 
 message Tag {

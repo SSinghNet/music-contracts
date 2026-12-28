@@ -85,6 +85,67 @@ func (ReleaseType) EnumDescriptor() ([]byte, []int) {
 	return file_music_central_v1_types_proto_rawDescGZIP(), []int{0}
 }
 
+type ArtistType int32
+
+const (
+	ArtistType_ARTIST_TYPE_UNSPECIFIED ArtistType = 0
+	ArtistType_ARTIST_TYPE_PERSON      ArtistType = 1
+	ArtistType_ARTIST_TYPE_GROUP       ArtistType = 2
+	ArtistType_ARTIST_TYPE_ORCHESTRA   ArtistType = 3
+	ArtistType_ARTIST_TYPE_CHOIR       ArtistType = 4
+	ArtistType_ARTIST_TYPE_CHARACTER   ArtistType = 5
+	ArtistType_ARTIST_TYPE_OTHER       ArtistType = 6
+)
+
+// Enum value maps for ArtistType.
+var (
+	ArtistType_name = map[int32]string{
+		0: "ARTIST_TYPE_UNSPECIFIED",
+		1: "ARTIST_TYPE_PERSON",
+		2: "ARTIST_TYPE_GROUP",
+		3: "ARTIST_TYPE_ORCHESTRA",
+		4: "ARTIST_TYPE_CHOIR",
+		5: "ARTIST_TYPE_CHARACTER",
+		6: "ARTIST_TYPE_OTHER",
+	}
+	ArtistType_value = map[string]int32{
+		"ARTIST_TYPE_UNSPECIFIED": 0,
+		"ARTIST_TYPE_PERSON":      1,
+		"ARTIST_TYPE_GROUP":       2,
+		"ARTIST_TYPE_ORCHESTRA":   3,
+		"ARTIST_TYPE_CHOIR":       4,
+		"ARTIST_TYPE_CHARACTER":   5,
+		"ARTIST_TYPE_OTHER":       6,
+	}
+)
+
+func (x ArtistType) Enum() *ArtistType {
+	p := new(ArtistType)
+	*p = x
+	return p
+}
+
+func (x ArtistType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ArtistType) Descriptor() protoreflect.EnumDescriptor {
+	return file_music_central_v1_types_proto_enumTypes[1].Descriptor()
+}
+
+func (ArtistType) Type() protoreflect.EnumType {
+	return &file_music_central_v1_types_proto_enumTypes[1]
+}
+
+func (x ArtistType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ArtistType.Descriptor instead.
+func (ArtistType) EnumDescriptor() ([]byte, []int) {
+	return file_music_central_v1_types_proto_rawDescGZIP(), []int{1}
+}
+
 type TagSource int32
 
 const (
@@ -118,11 +179,11 @@ func (x TagSource) String() string {
 }
 
 func (TagSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_music_central_v1_types_proto_enumTypes[1].Descriptor()
+	return file_music_central_v1_types_proto_enumTypes[2].Descriptor()
 }
 
 func (TagSource) Type() protoreflect.EnumType {
-	return &file_music_central_v1_types_proto_enumTypes[1]
+	return &file_music_central_v1_types_proto_enumTypes[2]
 }
 
 func (x TagSource) Number() protoreflect.EnumNumber {
@@ -131,7 +192,7 @@ func (x TagSource) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TagSource.Descriptor instead.
 func (TagSource) EnumDescriptor() ([]byte, []int) {
-	return file_music_central_v1_types_proto_rawDescGZIP(), []int{1}
+	return file_music_central_v1_types_proto_rawDescGZIP(), []int{2}
 }
 
 type MusicBrainzReference struct {
@@ -1057,6 +1118,7 @@ type Artist struct {
 	Links          []*Link                `protobuf:"bytes,11,rep,name=links,proto3" json:"links,omitempty"`
 	MusicbrainzId  string                 `protobuf:"bytes,12,opt,name=musicbrainz_id,json=musicbrainzId,proto3" json:"musicbrainz_id,omitempty"`
 	ImageCredit    *ImageCredit           `protobuf:"bytes,13,opt,name=image_credit,json=imageCredit,proto3" json:"image_credit,omitempty"`
+	Type           ArtistType             `protobuf:"varint,14,opt,name=type,proto3,enum=music.central.v1.ArtistType" json:"type,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1182,6 +1244,13 @@ func (x *Artist) GetImageCredit() *ImageCredit {
 	return nil
 }
 
+func (x *Artist) GetType() ArtistType {
+	if x != nil {
+		return x.Type
+	}
+	return ArtistType_ARTIST_TYPE_UNSPECIFIED
+}
+
 type ImageCredit struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Author        string                 `protobuf:"bytes,1,opt,name=author,proto3" json:"author,omitempty"`
@@ -1256,6 +1325,7 @@ type ArtistSummary struct {
 	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Disambiguation string                 `protobuf:"bytes,3,opt,name=disambiguation,proto3" json:"disambiguation,omitempty"`
 	ImageUrl       string                 `protobuf:"bytes,4,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	ImageCredit    *ImageCredit           `protobuf:"bytes,5,opt,name=image_credit,json=imageCredit,proto3" json:"image_credit,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1316,6 +1386,13 @@ func (x *ArtistSummary) GetImageUrl() string {
 		return x.ImageUrl
 	}
 	return ""
+}
+
+func (x *ArtistSummary) GetImageCredit() *ImageCredit {
+	if x != nil {
+		return x.ImageCredit
+	}
+	return nil
 }
 
 type Tag struct {
@@ -1894,7 +1971,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x125\n" +
 	"\bduration\x18\x04 \x01(\v2\x19.google.protobuf.DurationR\bduration\x12E\n" +
 	"\x0eartist_credits\x18\x05 \x03(\v2\x1e.music.central.v1.ArtistCreditR\rartistCredits\x12!\n" +
-	"\frecording_id\x18\x06 \x01(\tR\vrecordingId\"\xe6\x03\n" +
+	"\frecording_id\x18\x06 \x01(\tR\vrecordingId\"\x98\x04\n" +
 	"\x06Artist\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
@@ -1910,19 +1987,21 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	" \x01(\v2\x1d.music.central.v1.SourcedTextR\x03bio\x12,\n" +
 	"\x05links\x18\v \x03(\v2\x16.music.central.v1.LinkR\x05links\x12%\n" +
 	"\x0emusicbrainz_id\x18\f \x01(\tR\rmusicbrainzId\x12@\n" +
-	"\fimage_credit\x18\r \x01(\v2\x1d.music.central.v1.ImageCreditR\vimageCredit\"\x7f\n" +
+	"\fimage_credit\x18\r \x01(\v2\x1d.music.central.v1.ImageCreditR\vimageCredit\x120\n" +
+	"\x04type\x18\x0e \x01(\x0e2\x1c.music.central.v1.ArtistTypeR\x04type\"\x7f\n" +
 	"\vImageCredit\x12\x16\n" +
 	"\x06author\x18\x01 \x01(\tR\x06author\x12\x18\n" +
 	"\alicense\x18\x02 \x01(\tR\alicense\x12\x1f\n" +
 	"\vlicense_url\x18\x03 \x01(\tR\n" +
 	"licenseUrl\x12\x1d\n" +
 	"\n" +
-	"source_url\x18\x04 \x01(\tR\tsourceUrl\"x\n" +
+	"source_url\x18\x04 \x01(\tR\tsourceUrl\"\xba\x01\n" +
 	"\rArtistSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12&\n" +
 	"\x0edisambiguation\x18\x03 \x01(\tR\x0edisambiguation\x12\x1b\n" +
-	"\timage_url\x18\x04 \x01(\tR\bimageUrl\"N\n" +
+	"\timage_url\x18\x04 \x01(\tR\bimageUrl\x12@\n" +
+	"\fimage_credit\x18\x05 \x01(\v2\x1d.music.central.v1.ImageCreditR\vimageCredit\"N\n" +
 	"\x03Tag\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
@@ -1979,7 +2058,16 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x13RELEASE_TYPE_SINGLE\x10\x03\x12\x1a\n" +
 	"\x16RELEASE_TYPE_BROADCAST\x10\x04\x12\x16\n" +
 	"\x12RELEASE_TYPE_OTHER\x10\x05\x12\x16\n" +
-	"\x12RELEASE_TYPE_TRACK\x10\x06*Z\n" +
+	"\x12RELEASE_TYPE_TRACK\x10\x06*\xbc\x01\n" +
+	"\n" +
+	"ArtistType\x12\x1b\n" +
+	"\x17ARTIST_TYPE_UNSPECIFIED\x10\x00\x12\x16\n" +
+	"\x12ARTIST_TYPE_PERSON\x10\x01\x12\x15\n" +
+	"\x11ARTIST_TYPE_GROUP\x10\x02\x12\x19\n" +
+	"\x15ARTIST_TYPE_ORCHESTRA\x10\x03\x12\x15\n" +
+	"\x11ARTIST_TYPE_CHOIR\x10\x04\x12\x19\n" +
+	"\x15ARTIST_TYPE_CHARACTER\x10\x05\x12\x15\n" +
+	"\x11ARTIST_TYPE_OTHER\x10\x06*Z\n" +
 	"\tTagSource\x12\x1a\n" +
 	"\x16TAG_SOURCE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16TAG_SOURCE_MUSICBRAINZ\x10\x01\x12\x15\n" +
@@ -1997,76 +2085,79 @@ func file_music_central_v1_types_proto_rawDescGZIP() []byte {
 	return file_music_central_v1_types_proto_rawDescData
 }
 
-var file_music_central_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_music_central_v1_types_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_music_central_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_music_central_v1_types_proto_goTypes = []any{
 	(ReleaseType)(0),              // 0: music.central.v1.ReleaseType
-	(TagSource)(0),                // 1: music.central.v1.TagSource
-	(*MusicBrainzReference)(nil),  // 2: music.central.v1.MusicBrainzReference
-	(*ArtistCredit)(nil),          // 3: music.central.v1.ArtistCredit
-	(*Link)(nil),                  // 4: music.central.v1.Link
-	(*SourcedText)(nil),           // 5: music.central.v1.SourcedText
-	(*Release)(nil),               // 6: music.central.v1.Release
-	(*ReleaseSummary)(nil),        // 7: music.central.v1.ReleaseSummary
-	(*ReleaseStats)(nil),          // 8: music.central.v1.ReleaseStats
-	(*ReleaseTag)(nil),            // 9: music.central.v1.ReleaseTag
-	(*NewMusicMention)(nil),       // 10: music.central.v1.NewMusicMention
-	(*Medium)(nil),                // 11: music.central.v1.Medium
-	(*Track)(nil),                 // 12: music.central.v1.Track
-	(*Artist)(nil),                // 13: music.central.v1.Artist
-	(*ImageCredit)(nil),           // 14: music.central.v1.ImageCredit
-	(*ArtistSummary)(nil),         // 15: music.central.v1.ArtistSummary
-	(*Tag)(nil),                   // 16: music.central.v1.Tag
-	(*Profile)(nil),               // 17: music.central.v1.Profile
-	(*UserSummary)(nil),           // 18: music.central.v1.UserSummary
-	(*Review)(nil),                // 19: music.central.v1.Review
-	(*List)(nil),                  // 20: music.central.v1.List
-	(*ListItem)(nil),              // 21: music.central.v1.ListItem
-	(*date.Date)(nil),             // 22: google.type.Date
-	(*durationpb.Duration)(nil),   // 23: google.protobuf.Duration
-	(*timestamppb.Timestamp)(nil), // 24: google.protobuf.Timestamp
+	(ArtistType)(0),               // 1: music.central.v1.ArtistType
+	(TagSource)(0),                // 2: music.central.v1.TagSource
+	(*MusicBrainzReference)(nil),  // 3: music.central.v1.MusicBrainzReference
+	(*ArtistCredit)(nil),          // 4: music.central.v1.ArtistCredit
+	(*Link)(nil),                  // 5: music.central.v1.Link
+	(*SourcedText)(nil),           // 6: music.central.v1.SourcedText
+	(*Release)(nil),               // 7: music.central.v1.Release
+	(*ReleaseSummary)(nil),        // 8: music.central.v1.ReleaseSummary
+	(*ReleaseStats)(nil),          // 9: music.central.v1.ReleaseStats
+	(*ReleaseTag)(nil),            // 10: music.central.v1.ReleaseTag
+	(*NewMusicMention)(nil),       // 11: music.central.v1.NewMusicMention
+	(*Medium)(nil),                // 12: music.central.v1.Medium
+	(*Track)(nil),                 // 13: music.central.v1.Track
+	(*Artist)(nil),                // 14: music.central.v1.Artist
+	(*ImageCredit)(nil),           // 15: music.central.v1.ImageCredit
+	(*ArtistSummary)(nil),         // 16: music.central.v1.ArtistSummary
+	(*Tag)(nil),                   // 17: music.central.v1.Tag
+	(*Profile)(nil),               // 18: music.central.v1.Profile
+	(*UserSummary)(nil),           // 19: music.central.v1.UserSummary
+	(*Review)(nil),                // 20: music.central.v1.Review
+	(*List)(nil),                  // 21: music.central.v1.List
+	(*ListItem)(nil),              // 22: music.central.v1.ListItem
+	(*date.Date)(nil),             // 23: google.type.Date
+	(*durationpb.Duration)(nil),   // 24: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil), // 25: google.protobuf.Timestamp
 }
 var file_music_central_v1_types_proto_depIdxs = []int32{
-	3,  // 0: music.central.v1.Release.artist_credits:type_name -> music.central.v1.ArtistCredit
+	4,  // 0: music.central.v1.Release.artist_credits:type_name -> music.central.v1.ArtistCredit
 	0,  // 1: music.central.v1.Release.type:type_name -> music.central.v1.ReleaseType
-	22, // 2: music.central.v1.Release.release_date:type_name -> google.type.Date
-	22, // 3: music.central.v1.Release.first_release_date:type_name -> google.type.Date
-	23, // 4: music.central.v1.Release.duration:type_name -> google.protobuf.Duration
-	9,  // 5: music.central.v1.Release.tags:type_name -> music.central.v1.ReleaseTag
-	4,  // 6: music.central.v1.Release.links:type_name -> music.central.v1.Link
-	5,  // 7: music.central.v1.Release.description:type_name -> music.central.v1.SourcedText
-	8,  // 8: music.central.v1.Release.stats:type_name -> music.central.v1.ReleaseStats
-	11, // 9: music.central.v1.Release.media:type_name -> music.central.v1.Medium
-	7,  // 10: music.central.v1.Release.other_editions:type_name -> music.central.v1.ReleaseSummary
-	2,  // 11: music.central.v1.Release.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
-	10, // 12: music.central.v1.Release.new_music:type_name -> music.central.v1.NewMusicMention
-	3,  // 13: music.central.v1.ReleaseSummary.artist_credits:type_name -> music.central.v1.ArtistCredit
+	23, // 2: music.central.v1.Release.release_date:type_name -> google.type.Date
+	23, // 3: music.central.v1.Release.first_release_date:type_name -> google.type.Date
+	24, // 4: music.central.v1.Release.duration:type_name -> google.protobuf.Duration
+	10, // 5: music.central.v1.Release.tags:type_name -> music.central.v1.ReleaseTag
+	5,  // 6: music.central.v1.Release.links:type_name -> music.central.v1.Link
+	6,  // 7: music.central.v1.Release.description:type_name -> music.central.v1.SourcedText
+	9,  // 8: music.central.v1.Release.stats:type_name -> music.central.v1.ReleaseStats
+	12, // 9: music.central.v1.Release.media:type_name -> music.central.v1.Medium
+	8,  // 10: music.central.v1.Release.other_editions:type_name -> music.central.v1.ReleaseSummary
+	3,  // 11: music.central.v1.Release.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
+	11, // 12: music.central.v1.Release.new_music:type_name -> music.central.v1.NewMusicMention
+	4,  // 13: music.central.v1.ReleaseSummary.artist_credits:type_name -> music.central.v1.ArtistCredit
 	0,  // 14: music.central.v1.ReleaseSummary.type:type_name -> music.central.v1.ReleaseType
-	22, // 15: music.central.v1.ReleaseSummary.release_date:type_name -> google.type.Date
-	9,  // 16: music.central.v1.ReleaseSummary.tags:type_name -> music.central.v1.ReleaseTag
-	1,  // 17: music.central.v1.ReleaseTag.source:type_name -> music.central.v1.TagSource
-	24, // 18: music.central.v1.NewMusicMention.publish_date:type_name -> google.protobuf.Timestamp
-	12, // 19: music.central.v1.Medium.tracks:type_name -> music.central.v1.Track
-	23, // 20: music.central.v1.Track.duration:type_name -> google.protobuf.Duration
-	3,  // 21: music.central.v1.Track.artist_credits:type_name -> music.central.v1.ArtistCredit
-	22, // 22: music.central.v1.Artist.begin_date:type_name -> google.type.Date
-	22, // 23: music.central.v1.Artist.end_date:type_name -> google.type.Date
-	5,  // 24: music.central.v1.Artist.bio:type_name -> music.central.v1.SourcedText
-	4,  // 25: music.central.v1.Artist.links:type_name -> music.central.v1.Link
-	14, // 26: music.central.v1.Artist.image_credit:type_name -> music.central.v1.ImageCredit
-	18, // 27: music.central.v1.Review.user:type_name -> music.central.v1.UserSummary
-	7,  // 28: music.central.v1.Review.release:type_name -> music.central.v1.ReleaseSummary
-	24, // 29: music.central.v1.Review.created_at:type_name -> google.protobuf.Timestamp
-	24, // 30: music.central.v1.Review.updated_at:type_name -> google.protobuf.Timestamp
-	18, // 31: music.central.v1.List.user:type_name -> music.central.v1.UserSummary
-	24, // 32: music.central.v1.List.created_at:type_name -> google.protobuf.Timestamp
-	24, // 33: music.central.v1.List.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 34: music.central.v1.ListItem.release:type_name -> music.central.v1.ReleaseSummary
-	35, // [35:35] is the sub-list for method output_type
-	35, // [35:35] is the sub-list for method input_type
-	35, // [35:35] is the sub-list for extension type_name
-	35, // [35:35] is the sub-list for extension extendee
-	0,  // [0:35] is the sub-list for field type_name
+	23, // 15: music.central.v1.ReleaseSummary.release_date:type_name -> google.type.Date
+	10, // 16: music.central.v1.ReleaseSummary.tags:type_name -> music.central.v1.ReleaseTag
+	2,  // 17: music.central.v1.ReleaseTag.source:type_name -> music.central.v1.TagSource
+	25, // 18: music.central.v1.NewMusicMention.publish_date:type_name -> google.protobuf.Timestamp
+	13, // 19: music.central.v1.Medium.tracks:type_name -> music.central.v1.Track
+	24, // 20: music.central.v1.Track.duration:type_name -> google.protobuf.Duration
+	4,  // 21: music.central.v1.Track.artist_credits:type_name -> music.central.v1.ArtistCredit
+	23, // 22: music.central.v1.Artist.begin_date:type_name -> google.type.Date
+	23, // 23: music.central.v1.Artist.end_date:type_name -> google.type.Date
+	6,  // 24: music.central.v1.Artist.bio:type_name -> music.central.v1.SourcedText
+	5,  // 25: music.central.v1.Artist.links:type_name -> music.central.v1.Link
+	15, // 26: music.central.v1.Artist.image_credit:type_name -> music.central.v1.ImageCredit
+	1,  // 27: music.central.v1.Artist.type:type_name -> music.central.v1.ArtistType
+	15, // 28: music.central.v1.ArtistSummary.image_credit:type_name -> music.central.v1.ImageCredit
+	19, // 29: music.central.v1.Review.user:type_name -> music.central.v1.UserSummary
+	8,  // 30: music.central.v1.Review.release:type_name -> music.central.v1.ReleaseSummary
+	25, // 31: music.central.v1.Review.created_at:type_name -> google.protobuf.Timestamp
+	25, // 32: music.central.v1.Review.updated_at:type_name -> google.protobuf.Timestamp
+	19, // 33: music.central.v1.List.user:type_name -> music.central.v1.UserSummary
+	25, // 34: music.central.v1.List.created_at:type_name -> google.protobuf.Timestamp
+	25, // 35: music.central.v1.List.updated_at:type_name -> google.protobuf.Timestamp
+	8,  // 36: music.central.v1.ListItem.release:type_name -> music.central.v1.ReleaseSummary
+	37, // [37:37] is the sub-list for method output_type
+	37, // [37:37] is the sub-list for method input_type
+	37, // [37:37] is the sub-list for extension type_name
+	37, // [37:37] is the sub-list for extension extendee
+	0,  // [0:37] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_types_proto_init() }
@@ -2081,7 +2172,7 @@ func file_music_central_v1_types_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_types_proto_rawDesc), len(file_music_central_v1_types_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -200,6 +200,7 @@ message ListReleaseReviewsRequest {
   string release_id = 1;
   int32 page_size = 2;
   string page_token = 3;
+  int32 page = 4;
 }
 
 message ListReleaseReviewsResponse {
@@ -228,6 +229,7 @@ message ListUserReviewsRequest {
   string user_id = 1;
   int32 page_size = 2;
   string page_token = 3;
+  int32 page = 4;
 }
 
 message ListUserReviewsResponse {
@@ -242,6 +244,7 @@ message ListUserChartsRequest {
   int32 page_size = 3;
   string page_token = 4;
   ChartKind kind = 5;
+  int32 page = 6;
 }
 
 message ListUserChartsResponse {
@@ -263,6 +266,7 @@ message ListUserListsRequest {
   string user_id = 1;
   int32 page_size = 2;
   string page_token = 3;
+  int32 page = 4;
 }
 
 message ListUserListsResponse {
@@ -280,6 +284,7 @@ message ListMyListsRequest {
   string release_id = 1;
   int32 page_size = 2;
   string page_token = 3;
+  int32 page = 4;
 }
 
 message ListMyListsResponse {
@@ -325,6 +330,7 @@ message ListListItemsRequest {
   string list_id = 1;
   int32 page_size = 2;
   string page_token = 3;
+  int32 page = 4;
 }
 
 message ListListItemsResponse {
@@ -382,6 +388,7 @@ message UnmarkListenedResponse {}
 message ListListenedRequest {
   int32 page_size = 1;
   string page_token = 2;
+  int32 page = 3;
 }
 
 message ListListenedResponse {
@@ -410,6 +417,7 @@ message RemoveToListenResponse {}
 message ListToListenRequest {
   int32 page_size = 1;
   string page_token = 2;
+  int32 page = 3;
 }
 
 message ListToListenResponse {

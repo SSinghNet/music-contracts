@@ -282,6 +282,7 @@ type ListReleasesRequest struct {
 	Sort          ReleaseSort            `protobuf:"varint,7,opt,name=sort,proto3,enum=music.central.v1.ReleaseSort" json:"sort,omitempty"`
 	PageSize      int32                  `protobuf:"varint,8,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,9,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,10,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -377,6 +378,13 @@ func (x *ListReleasesRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListReleasesRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListReleasesResponse struct {
@@ -531,6 +539,7 @@ type ListArtistsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -577,6 +586,13 @@ func (x *ListArtistsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListArtistsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListArtistsResponse struct {
@@ -734,6 +750,7 @@ type ListArtistReleasesRequest struct {
 	Sort          ReleaseSort            `protobuf:"varint,3,opt,name=sort,proto3,enum=music.central.v1.ReleaseSort" json:"sort,omitempty"`
 	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,5,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,6,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -803,6 +820,13 @@ func (x *ListArtistReleasesRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListArtistReleasesRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
 type ListArtistReleasesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Releases      []*ReleaseSummary      `protobuf:"bytes,1,rep,name=releases,proto3" json:"releases,omitempty"`
@@ -868,6 +892,7 @@ type ListTagsRequest struct {
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	Sort          TagSort                `protobuf:"varint,3,opt,name=sort,proto3,enum=music.central.v1.TagSort" json:"sort,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -921,6 +946,13 @@ func (x *ListTagsRequest) GetSort() TagSort {
 		return x.Sort
 	}
 	return TagSort_TAG_SORT_UNSPECIFIED
+}
+
+func (x *ListTagsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListTagsResponse struct {
@@ -1078,6 +1110,7 @@ type ListTagReleasesRequest struct {
 	Sort          ReleaseSort            `protobuf:"varint,3,opt,name=sort,proto3,enum=music.central.v1.ReleaseSort" json:"sort,omitempty"`
 	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,5,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,6,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1147,6 +1180,13 @@ func (x *ListTagReleasesRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListTagReleasesRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
 type ListTagReleasesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Releases      []*ReleaseSummary      `protobuf:"bytes,1,rep,name=releases,proto3" json:"releases,omitempty"`
@@ -1213,6 +1253,7 @@ type SearchRequest struct {
 	Types         []SearchType           `protobuf:"varint,2,rep,packed,name=types,proto3,enum=music.central.v1.SearchType" json:"types,omitempty"`
 	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,5,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1273,6 +1314,13 @@ func (x *SearchRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *SearchRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type SearchResponse struct {
@@ -1480,6 +1528,7 @@ type ListNewMusicRequest struct {
 	PublishedTo   *date.Date             `protobuf:"bytes,5,opt,name=published_to,json=publishedTo,proto3" json:"published_to,omitempty"`
 	PageSize      int32                  `protobuf:"varint,6,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,7,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,8,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1563,6 +1612,13 @@ func (x *ListNewMusicRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListNewMusicRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
 type ListNewMusicResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Items         []*NewMusicItem        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
@@ -1634,7 +1690,7 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x06source\x18\x03 \x01(\tR\x06source\x12\x12\n" +
 	"\x04link\x18\x04 \x01(\tR\x04link\x12=\n" +
 	"\fpublish_date\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vpublishDate\x12#\n" +
-	"\rspecial_label\x18\x06 \x01(\tR\fspecialLabel\"\x80\x03\n" +
+	"\rspecial_label\x18\x06 \x01(\tR\fspecialLabel\"\x94\x03\n" +
 	"\x13ListReleasesRequest\x12\x1b\n" +
 	"\tartist_id\x18\x01 \x01(\tR\bartistId\x12\x15\n" +
 	"\x06tag_id\x18\x02 \x01(\tR\x05tagId\x123\n" +
@@ -1646,7 +1702,9 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x04sort\x18\a \x01(\x0e2\x1d.music.central.v1.ReleaseSortR\x04sort\x12\x1b\n" +
 	"\tpage_size\x18\b \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\t \x01(\tR\tpageToken\"\x9b\x01\n" +
+	"page_token\x18\t \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\n" +
+	" \x01(\x05R\x04page\"\x9b\x01\n" +
 	"\x14ListReleasesResponse\x12<\n" +
 	"\breleases\x18\x01 \x03(\v2 .music.central.v1.ReleaseSummaryR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -1655,11 +1713,12 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x11GetReleaseRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"I\n" +
 	"\x12GetReleaseResponse\x123\n" +
-	"\arelease\x18\x01 \x01(\v2\x19.music.central.v1.ReleaseR\arelease\"P\n" +
+	"\arelease\x18\x01 \x01(\v2\x19.music.central.v1.ReleaseR\arelease\"d\n" +
 	"\x12ListArtistsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\x97\x01\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"\x97\x01\n" +
 	"\x13ListArtistsResponse\x129\n" +
 	"\aartists\x18\x01 \x03(\v2\x1f.music.central.v1.ArtistSummaryR\aartists\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -1668,24 +1727,26 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x10GetArtistRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"E\n" +
 	"\x11GetArtistResponse\x120\n" +
-	"\x06artist\x18\x01 \x01(\v2\x18.music.central.v1.ArtistR\x06artist\"\xcf\x01\n" +
+	"\x06artist\x18\x01 \x01(\v2\x18.music.central.v1.ArtistR\x06artist\"\xe3\x01\n" +
 	"\x19ListArtistReleasesRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x123\n" +
 	"\x05types\x18\x02 \x03(\x0e2\x1d.music.central.v1.ReleaseTypeR\x05types\x121\n" +
 	"\x04sort\x18\x03 \x01(\x0e2\x1d.music.central.v1.ReleaseSortR\x04sort\x12\x1b\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x05 \x01(\tR\tpageToken\"\xa1\x01\n" +
+	"page_token\x18\x05 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x06 \x01(\x05R\x04page\"\xa1\x01\n" +
 	"\x1aListArtistReleasesResponse\x12<\n" +
 	"\breleases\x18\x01 \x03(\v2 .music.central.v1.ReleaseSummaryR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
 	"\n" +
-	"total_size\x18\x03 \x01(\x05R\ttotalSize\"|\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\x90\x01\n" +
 	"\x0fListTagsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\x12-\n" +
-	"\x04sort\x18\x03 \x01(\x0e2\x19.music.central.v1.TagSortR\x04sort\"\x84\x01\n" +
+	"\x04sort\x18\x03 \x01(\x0e2\x19.music.central.v1.TagSortR\x04sort\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x84\x01\n" +
 	"\x10ListTagsResponse\x12)\n" +
 	"\x04tags\x18\x01 \x03(\v2\x15.music.central.v1.TagR\x04tags\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -1694,25 +1755,27 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\rGetTagRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"9\n" +
 	"\x0eGetTagResponse\x12'\n" +
-	"\x03tag\x18\x01 \x01(\v2\x15.music.central.v1.TagR\x03tag\"\xcc\x01\n" +
+	"\x03tag\x18\x01 \x01(\v2\x15.music.central.v1.TagR\x03tag\"\xe0\x01\n" +
 	"\x16ListTagReleasesRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x123\n" +
 	"\x05types\x18\x02 \x03(\x0e2\x1d.music.central.v1.ReleaseTypeR\x05types\x121\n" +
 	"\x04sort\x18\x03 \x01(\x0e2\x1d.music.central.v1.ReleaseSortR\x04sort\x12\x1b\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x05 \x01(\tR\tpageToken\"\x9e\x01\n" +
+	"page_token\x18\x05 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x06 \x01(\x05R\x04page\"\x9e\x01\n" +
 	"\x17ListTagReleasesResponse\x12<\n" +
 	"\breleases\x18\x01 \x03(\v2 .music.central.v1.ReleaseSummaryR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
 	"\n" +
-	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\x8d\x01\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xa1\x01\n" +
 	"\rSearchRequest\x12\f\n" +
 	"\x01q\x18\x01 \x01(\tR\x01q\x122\n" +
 	"\x05types\x18\x02 \x03(\x0e2\x1c.music.central.v1.SearchTypeR\x05types\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x04 \x01(\tR\tpageToken\"\x96\x03\n" +
+	"page_token\x18\x04 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x05 \x01(\x05R\x04page\"\x96\x03\n" +
 	"\x0eSearchResponse\x12<\n" +
 	"\breleases\x18\x01 \x03(\v2 .music.central.v1.ReleaseSummaryR\breleases\x129\n" +
 	"\aartists\x18\x02 \x03(\v2\x1f.music.central.v1.ArtistSummaryR\aartists\x12)\n" +
@@ -1728,7 +1791,7 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x19GetNewMusicFiltersRequest\"]\n" +
 	"\x1aGetNewMusicFiltersResponse\x12\x18\n" +
 	"\asources\x18\x01 \x03(\tR\asources\x12%\n" +
-	"\x0especial_labels\x18\x02 \x03(\tR\rspecialLabels\"\xb7\x02\n" +
+	"\x0especial_labels\x18\x02 \x03(\tR\rspecialLabels\"\xcb\x02\n" +
 	"\x13ListNewMusicRequest\x12\x18\n" +
 	"\asources\x18\x01 \x03(\tR\asources\x12%\n" +
 	"\x0especial_labels\x18\x02 \x03(\tR\rspecialLabels\x123\n" +
@@ -1737,7 +1800,8 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\fpublished_to\x18\x05 \x01(\v2\x11.google.type.DateR\vpublishedTo\x12\x1b\n" +
 	"\tpage_size\x18\x06 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\a \x01(\tR\tpageToken\"\x93\x01\n" +
+	"page_token\x18\a \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\b \x01(\x05R\x04page\"\x93\x01\n" +
 	"\x14ListNewMusicResponse\x124\n" +
 	"\x05items\x18\x01 \x03(\v2\x1e.music.central.v1.NewMusicItemR\x05items\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
