@@ -93,11 +93,12 @@ func (x *Tokens) GetRefreshTokenExpiresAt() *timestamppb.Timestamp {
 }
 
 type LoginRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Username             string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	Password             string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	RefreshTokenInCookie bool                   `protobuf:"varint,3,opt,name=refresh_token_in_cookie,json=refreshTokenInCookie,proto3" json:"refresh_token_in_cookie,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *LoginRequest) Reset() {
@@ -142,6 +143,13 @@ func (x *LoginRequest) GetPassword() string {
 		return x.Password
 	}
 	return ""
+}
+
+func (x *LoginRequest) GetRefreshTokenInCookie() bool {
+	if x != nil {
+		return x.RefreshTokenInCookie
+	}
+	return false
 }
 
 type LoginResponse struct {
@@ -917,10 +925,11 @@ const file_music_central_v1_account_proto_rawDesc = "" +
 	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\x12Q\n" +
 	"\x17access_token_expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x14accessTokenExpiresAt\x12#\n" +
 	"\rrefresh_token\x18\x03 \x01(\tR\frefreshToken\x12S\n" +
-	"\x18refresh_token_expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x15refreshTokenExpiresAt\"F\n" +
+	"\x18refresh_token_expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x15refreshTokenExpiresAt\"}\n" +
 	"\fLoginRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
-	"\bpassword\x18\x02 \x01(\tR\bpassword\"A\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\x125\n" +
+	"\x17refresh_token_in_cookie\x18\x03 \x01(\bR\x14refreshTokenInCookie\"A\n" +
 	"\rLoginResponse\x120\n" +
 	"\x06tokens\x18\x01 \x01(\v2\x18.music.central.v1.TokensR\x06tokens\":\n" +
 	"\x13RefreshTokenRequest\x12#\n" +

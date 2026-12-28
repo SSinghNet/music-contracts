@@ -72,6 +72,13 @@ service LibraryService {
     };
   }
 
+  rpc ListUserChartYears(ListUserChartYearsRequest) returns (ListUserChartYearsResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/chart-years"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc ListUserLists(ListUserListsRequest) returns (ListUserListsResponse) {
     option (google.api.http) = {get: "/v1/users/{user_id}/lists"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
@@ -210,6 +217,15 @@ message ListUserChartsResponse {
   repeated ChartEntry entries = 1;
   string next_page_token = 2;
   int32 total_size = 3;
+}
+
+message ListUserChartYearsRequest {
+  string user_id = 1;
+  ChartKind kind = 2;
+}
+
+message ListUserChartYearsResponse {
+  repeated int32 years = 1;
 }
 
 message ListUserListsRequest {
