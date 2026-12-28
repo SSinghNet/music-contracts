@@ -69,6 +69,21 @@ service AccountService {
     option (google.api.http) = {delete: "/v1/me/picture"};
   }
 
+  rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse) {
+    option (google.api.http) = {get: "/v1/me/sessions"};
+  }
+
+  rpc EndSession(EndSessionRequest) returns (EndSessionResponse) {
+    option (google.api.http) = {delete: "/v1/me/sessions/{id}"};
+  }
+
+  rpc EndOtherSessions(EndOtherSessionsRequest) returns (EndOtherSessionsResponse) {
+    option (google.api.http) = {
+      post: "/v1/me/sessions/end-others"
+      body: "*"
+    };
+  }
+
   rpc CreateUpload(CreateUploadRequest) returns (CreateUploadResponse) {
     option (google.api.http) = {
       post: "/v1/uploads"
@@ -113,6 +128,7 @@ message GetMeRequest {}
 message GetMeResponse {
   Profile profile = 1;
   bool admin = 2;
+  int32 listened_count = 3;
 }
 
 message UpdateMeRequest {
@@ -142,6 +158,36 @@ message SetPictureResponse {
 message DeletePictureRequest {}
 
 message DeletePictureResponse {}
+
+message Session {
+  string id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp last_used_at = 3;
+  bool current = 4;
+}
+
+message ListSessionsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListSessionsResponse {
+  repeated Session sessions = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message EndSessionRequest {
+  string id = 1;
+}
+
+message EndSessionResponse {}
+
+message EndOtherSessionsRequest {}
+
+message EndOtherSessionsResponse {
+  int32 ended_count = 1;
+}
 
 message CreateUploadRequest {
   string content_type = 1;

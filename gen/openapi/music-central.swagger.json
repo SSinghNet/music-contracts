@@ -31,6 +31,110 @@
     "application/json"
   ],
   "paths": {
+    "/v1/admin/artists/{id}": {
+      "patch": {
+        "operationId": "AdminService_UpdateArtist",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UpdateArtistResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateArtistBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/artists/{id}/image": {
+      "delete": {
+        "operationId": "AdminService_DeleteArtistImage",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/DeleteArtistImageResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      },
+      "put": {
+        "operationId": "AdminService_SetArtistImage",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/SetArtistImageResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SetArtistImageBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/ingest": {
       "get": {
         "operationId": "AdminService_GetIngestStatus",
@@ -247,6 +351,44 @@
             "in": "query",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/pending/dismiss": {
+      "post": {
+        "operationId": "AdminService_DismissPendingItems",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/DismissPendingItemsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DismissPendingItemsRequest"
+            }
           }
         ],
         "tags": [
@@ -450,6 +592,44 @@
         ]
       }
     },
+    "/v1/admin/pending/{id}/restore": {
+      "post": {
+        "operationId": "AdminService_RestorePendingItem",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RestorePendingItemResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RestorePendingItemBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/pending/{id}/retry": {
       "post": {
         "operationId": "AdminService_RetryPendingItem",
@@ -521,6 +701,34 @@
       }
     },
     "/v1/admin/releases/{id}": {
+      "delete": {
+        "operationId": "AdminService_DeleteRelease",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/DeleteReleaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      },
       "patch": {
         "operationId": "AdminService_UpdateRelease",
         "responses": {
@@ -1085,6 +1293,12 @@
             "in": "query",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -1123,6 +1337,34 @@
       }
     },
     "/v1/admin/users/{id}": {
+      "get": {
+        "operationId": "AdminService_GetUserAccount",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetUserAccountResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      },
       "patch": {
         "operationId": "AdminService_UpdateUser",
         "responses": {
@@ -1153,6 +1395,66 @@
             "schema": {
               "$ref": "#/definitions/UpdateUserBody"
             }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/users/{id}/login-block": {
+      "delete": {
+        "operationId": "AdminService_LiftLoginBlock",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/LiftLoginBlockResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/users/{id}/picture": {
+      "delete": {
+        "operationId": "AdminService_DeleteUserPicture",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/DeleteUserPictureResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
           }
         ],
         "tags": [
@@ -1941,6 +2243,105 @@
         ]
       }
     },
+    "/v1/me/sessions": {
+      "get": {
+        "operationId": "AccountService_ListSessions",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListSessionsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AccountService"
+        ]
+      }
+    },
+    "/v1/me/sessions/end-others": {
+      "post": {
+        "operationId": "AccountService_EndOtherSessions",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/EndOtherSessionsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/EndOtherSessionsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AccountService"
+        ]
+      }
+    },
+    "/v1/me/sessions/{id}": {
+      "delete": {
+        "operationId": "AccountService_EndSession",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/EndSessionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AccountService"
+        ]
+      }
+    },
     "/v1/me/spotify": {
       "get": {
         "operationId": "SpotifyService_GetSpotifyLink",
@@ -2677,6 +3078,18 @@
             "in": "query",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "TAG_SORT_UNSPECIFIED",
+              "TAG_SORT_NAME",
+              "TAG_SORT_MOST_RELEASES"
+            ],
+            "default": "TAG_SORT_UNSPECIFIED"
           }
         ],
         "tags": [
@@ -3484,6 +3897,9 @@
       "description": "* A full date, with non-zero year, month, and day values.\n* A month and day, with a zero year (for example, an anniversary).\n* A year on its own, with a zero month and a zero day.\n* A year and month, with a zero day (for example, a credit card expiration\n  date).\n\nRelated types:\n\n* [google.type.TimeOfDay][google.type.TimeOfDay]\n* [google.type.DateTime][google.type.DateTime]\n* [google.protobuf.Timestamp][google.protobuf.Timestamp]",
       "title": "Represents a whole or partial calendar date, such as a birthday. The time of\nday and time zone are either specified elsewhere or are insignificant. The\ndate is relative to the Gregorian Calendar. This can represent one of the\nfollowing:"
     },
+    "DeleteArtistImageResponse": {
+      "type": "object"
+    },
     "DeleteCoverResponse": {
       "type": "object"
     },
@@ -3491,6 +3907,9 @@
       "type": "object"
     },
     "DeletePictureResponse": {
+      "type": "object"
+    },
+    "DeleteReleaseResponse": {
       "type": "object"
     },
     "DeleteReviewResponse": {
@@ -3502,6 +3921,9 @@
     "DeleteTagResponse": {
       "type": "object"
     },
+    "DeleteUserPictureResponse": {
+      "type": "object"
+    },
     "DeleteUserReviewResponse": {
       "type": "object"
     },
@@ -3509,6 +3931,41 @@
       "type": "object"
     },
     "DismissPendingItemResponse": {
+      "type": "object"
+    },
+    "DismissPendingItemsRequest": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "DismissPendingItemsResponse": {
+      "type": "object",
+      "properties": {
+        "dismissed_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "EndOtherSessionsRequest": {
+      "type": "object"
+    },
+    "EndOtherSessionsResponse": {
+      "type": "object",
+      "properties": {
+        "ended_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "EndSessionResponse": {
       "type": "object"
     },
     "FieldDifference": {
@@ -3575,6 +4032,10 @@
         },
         "admin": {
           "type": "boolean"
+        },
+        "listened_count": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -3674,6 +4135,14 @@
         }
       }
     },
+    "GetUserAccountResponse": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "$ref": "#/definitions/User"
+        }
+      }
+    },
     "GetUserByUsernameResponse": {
       "type": "object",
       "properties": {
@@ -3706,6 +4175,9 @@
           "type": "string"
         }
       }
+    },
+    "LiftLoginBlockResponse": {
+      "type": "object"
     },
     "Link": {
       "type": "object",
@@ -3756,6 +4228,12 @@
         "updated_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "cover_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -4012,6 +4490,25 @@
         }
       }
     },
+    "ListSessionsResponse": {
+      "type": "object",
+      "properties": {
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/Session"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "ListSpotifyPlaysResponse": {
       "type": "object",
       "properties": {
@@ -4165,6 +4662,9 @@
         },
         "reviewed": {
           "type": "boolean"
+        },
+        "marked": {
+          "type": "boolean"
         }
       }
     },
@@ -4204,6 +4704,18 @@
     "MarkListenedResponse": {
       "type": "object"
     },
+    "MediaEdit": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/MediumEdit"
+          }
+        }
+      }
+    },
     "Medium": {
       "type": "object",
       "properties": {
@@ -4222,6 +4734,22 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/Track"
+          }
+        }
+      }
+    },
+    "MediumEdit": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/TrackEdit"
           }
         }
       }
@@ -4506,6 +5034,14 @@
         },
         "picture_url": {
           "type": "string"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "list_count": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -4789,6 +5325,17 @@
         }
       }
     },
+    "RestorePendingItemBody": {
+      "type": "object"
+    },
+    "RestorePendingItemResponse": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "$ref": "#/definitions/PendingItem"
+        }
+      }
+    },
     "RetryAttempt": {
       "type": "object",
       "properties": {
@@ -5027,6 +5574,47 @@
         }
       }
     },
+    "Session": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_used_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "current": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SetArtistImageBody": {
+      "type": "object",
+      "properties": {
+        "upload_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "credit": {
+          "$ref": "#/definitions/ImageCredit"
+        }
+      }
+    },
+    "SetArtistImageResponse": {
+      "type": "object",
+      "properties": {
+        "artist": {
+          "$ref": "#/definitions/Artist"
+        }
+      }
+    },
     "SetPictureRequest": {
       "type": "object",
       "properties": {
@@ -5195,6 +5783,15 @@
         }
       }
     },
+    "TagSort": {
+      "type": "string",
+      "enum": [
+        "TAG_SORT_UNSPECIFIED",
+        "TAG_SORT_NAME",
+        "TAG_SORT_MOST_RELEASES"
+      ],
+      "default": "TAG_SORT_UNSPECIFIED"
+    },
     "TagSource": {
       "type": "string",
       "enum": [
@@ -5263,8 +5860,45 @@
         }
       }
     },
+    "TrackEdit": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "title": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        }
+      }
+    },
     "UnmarkListenedResponse": {
       "type": "object"
+    },
+    "UpdateArtistBody": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "sort_name": {
+          "type": "string"
+        },
+        "bio": {
+          "$ref": "#/definitions/SourcedText"
+        }
+      }
+    },
+    "UpdateArtistResponse": {
+      "type": "object",
+      "properties": {
+        "artist": {
+          "$ref": "#/definitions/Artist"
+        }
+      }
     },
     "UpdateListBody": {
       "type": "object",
@@ -5336,6 +5970,12 @@
         },
         "description": {
           "$ref": "#/definitions/SourcedText"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "media": {
+          "$ref": "#/definitions/MediaEdit"
         }
       }
     },
@@ -5377,6 +6017,9 @@
         },
         "disabled": {
           "type": "boolean"
+        },
+        "bio": {
+          "type": "string"
         }
       }
     },
@@ -5401,6 +6044,10 @@
           "type": "boolean"
         },
         "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "login_blocked_until": {
           "type": "string",
           "format": "date-time"
         }

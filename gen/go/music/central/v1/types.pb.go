@@ -1293,6 +1293,8 @@ type Profile struct {
 	DisplayName   string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	Bio           string                 `protobuf:"bytes,4,opt,name=bio,proto3" json:"bio,omitempty"`
 	PictureUrl    string                 `protobuf:"bytes,5,opt,name=picture_url,json=pictureUrl,proto3" json:"picture_url,omitempty"`
+	ReviewCount   int32                  `protobuf:"varint,6,opt,name=review_count,json=reviewCount,proto3" json:"review_count,omitempty"`
+	ListCount     int32                  `protobuf:"varint,7,opt,name=list_count,json=listCount,proto3" json:"list_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1360,6 +1362,20 @@ func (x *Profile) GetPictureUrl() string {
 		return x.PictureUrl
 	}
 	return ""
+}
+
+func (x *Profile) GetReviewCount() int32 {
+	if x != nil {
+		return x.ReviewCount
+	}
+	return 0
+}
+
+func (x *Profile) GetListCount() int32 {
+	if x != nil {
+		return x.ListCount
+	}
+	return 0
 }
 
 type UserSummary struct {
@@ -1531,6 +1547,7 @@ type List struct {
 	ItemCount     int32                  `protobuf:"varint,5,opt,name=item_count,json=itemCount,proto3" json:"item_count,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	CoverUrls     []string               `protobuf:"bytes,8,rep,name=cover_urls,json=coverUrls,proto3" json:"cover_urls,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1610,6 +1627,13 @@ func (x *List) GetCreatedAt() *timestamppb.Timestamp {
 func (x *List) GetUpdatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *List) GetCoverUrls() []string {
+	if x != nil {
+		return x.CoverUrls
 	}
 	return nil
 }
@@ -1785,14 +1809,17 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x03Tag\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
-	"\rrelease_count\x18\x03 \x01(\x05R\freleaseCount\"\x8b\x01\n" +
+	"\rrelease_count\x18\x03 \x01(\x05R\freleaseCount\"\xcd\x01\n" +
 	"\aProfile\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +
 	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12\x10\n" +
 	"\x03bio\x18\x04 \x01(\tR\x03bio\x12\x1f\n" +
 	"\vpicture_url\x18\x05 \x01(\tR\n" +
-	"pictureUrl\"}\n" +
+	"pictureUrl\x12!\n" +
+	"\freview_count\x18\x06 \x01(\x05R\vreviewCount\x12\x1d\n" +
+	"\n" +
+	"list_count\x18\a \x01(\x05R\tlistCount\"}\n" +
 	"\vUserSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +
@@ -1808,7 +1835,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x94\x02\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xb3\x02\n" +
 	"\x04List\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x121\n" +
 	"\x04user\x18\x02 \x01(\v2\x1d.music.central.v1.UserSummaryR\x04user\x12\x12\n" +
@@ -1819,7 +1846,9 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"r\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1d\n" +
+	"\n" +
+	"cover_urls\x18\b \x03(\tR\tcoverUrls\"r\n" +
 	"\bListItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bposition\x18\x02 \x01(\x05R\bposition\x12:\n" +

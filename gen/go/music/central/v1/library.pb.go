@@ -2046,6 +2046,7 @@ type ListenedRelease struct {
 	Release       *ReleaseSummary        `protobuf:"bytes,1,opt,name=release,proto3" json:"release,omitempty"`
 	MarkedAt      *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=marked_at,json=markedAt,proto3" json:"marked_at,omitempty"`
 	Reviewed      bool                   `protobuf:"varint,3,opt,name=reviewed,proto3" json:"reviewed,omitempty"`
+	Marked        bool                   `protobuf:"varint,4,opt,name=marked,proto3" json:"marked,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2097,6 +2098,13 @@ func (x *ListenedRelease) GetMarkedAt() *timestamppb.Timestamp {
 func (x *ListenedRelease) GetReviewed() bool {
 	if x != nil {
 		return x.Reviewed
+	}
+	return false
+}
+
+func (x *ListenedRelease) GetMarked() bool {
+	if x != nil {
+		return x.Marked
 	}
 	return false
 }
@@ -2660,11 +2668,12 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x15RemoveListItemRequest\x12\x17\n" +
 	"\alist_id\x18\x01 \x01(\tR\x06listId\x12\x17\n" +
 	"\aitem_id\x18\x02 \x01(\tR\x06itemId\"\x18\n" +
-	"\x16RemoveListItemResponse\"\xa2\x01\n" +
+	"\x16RemoveListItemResponse\"\xba\x01\n" +
 	"\x0fListenedRelease\x12:\n" +
 	"\arelease\x18\x01 \x01(\v2 .music.central.v1.ReleaseSummaryR\arelease\x127\n" +
 	"\tmarked_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\bmarkedAt\x12\x1a\n" +
-	"\breviewed\x18\x03 \x01(\bR\breviewed\"4\n" +
+	"\breviewed\x18\x03 \x01(\bR\breviewed\x12\x16\n" +
+	"\x06marked\x18\x04 \x01(\bR\x06marked\"4\n" +
 	"\x13MarkListenedRequest\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\"\x16\n" +

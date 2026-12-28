@@ -3,6 +3,7 @@ syntax = "proto3";
 package music.central.v1;
 
 import "google/api/annotations.proto";
+import "google/protobuf/duration.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 import "google/type/date.proto";
@@ -55,6 +56,20 @@ service AdminService {
     };
   }
 
+  rpc DismissPendingItems(DismissPendingItemsRequest) returns (DismissPendingItemsResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/pending/dismiss"
+      body: "*"
+    };
+  }
+
+  rpc RestorePendingItem(RestorePendingItemRequest) returns (RestorePendingItemResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/pending/{id}/restore"
+      body: "*"
+    };
+  }
+
   rpc SearchMetadata(SearchMetadataRequest) returns (SearchMetadataResponse) {
     option (google.api.http) = {get: "/v1/admin/metadata/search"};
   }
@@ -86,6 +101,10 @@ service AdminService {
       patch: "/v1/admin/releases/{id}"
       body: "*"
     };
+  }
+
+  rpc DeleteRelease(DeleteReleaseRequest) returns (DeleteReleaseResponse) {
+    option (google.api.http) = {delete: "/v1/admin/releases/{id}"};
   }
 
   rpc RematchRelease(RematchReleaseRequest) returns (RematchReleaseResponse) {
@@ -146,8 +165,30 @@ service AdminService {
     option (google.api.http) = {delete: "/v1/admin/releases/{release_id}/covers/{cover_id}"};
   }
 
+  rpc UpdateArtist(UpdateArtistRequest) returns (UpdateArtistResponse) {
+    option (google.api.http) = {
+      patch: "/v1/admin/artists/{id}"
+      body: "*"
+    };
+  }
+
+  rpc SetArtistImage(SetArtistImageRequest) returns (SetArtistImageResponse) {
+    option (google.api.http) = {
+      put: "/v1/admin/artists/{id}/image"
+      body: "*"
+    };
+  }
+
+  rpc DeleteArtistImage(DeleteArtistImageRequest) returns (DeleteArtistImageResponse) {
+    option (google.api.http) = {delete: "/v1/admin/artists/{id}/image"};
+  }
+
   rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
     option (google.api.http) = {get: "/v1/admin/users"};
+  }
+
+  rpc GetUserAccount(GetUserAccountRequest) returns (GetUserAccountResponse) {
+    option (google.api.http) = {get: "/v1/admin/users/{id}"};
   }
 
   rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {
@@ -162,6 +203,14 @@ service AdminService {
       patch: "/v1/admin/users/{id}"
       body: "*"
     };
+  }
+
+  rpc DeleteUserPicture(DeleteUserPictureRequest) returns (DeleteUserPictureResponse) {
+    option (google.api.http) = {delete: "/v1/admin/users/{id}/picture"};
+  }
+
+  rpc LiftLoginBlock(LiftLoginBlockRequest) returns (LiftLoginBlockResponse) {
+    option (google.api.http) = {delete: "/v1/admin/users/{id}/login-block"};
   }
 
   rpc DeleteUserReview(DeleteUserReviewRequest) returns (DeleteUserReviewResponse) {
@@ -281,6 +330,7 @@ message User {
   bool admin = 2;
   bool disabled = 3;
   google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp login_blocked_until = 5;
 }
 
 message TopicLag {
@@ -320,6 +370,7 @@ message ListPendingItemsRequest {
   google.type.Date created_to = 5;
   int32 page_size = 6;
   string page_token = 7;
+  string q = 8;
 }
 
 message ListPendingItemsResponse {
@@ -386,6 +437,22 @@ message DismissPendingItemRequest {
 
 message DismissPendingItemResponse {}
 
+message DismissPendingItemsRequest {
+  repeated string ids = 1;
+}
+
+message DismissPendingItemsResponse {
+  int32 dismissed_count = 1;
+}
+
+message RestorePendingItemRequest {
+  string id = 1;
+}
+
+message RestorePendingItemResponse {
+  PendingItem item = 1;
+}
+
 message SearchMetadataRequest {
   string q = 1;
   int32 page_size = 2;
@@ -443,6 +510,21 @@ message LinksEdit {
   repeated Link values = 1;
 }
 
+message TrackEdit {
+  int32 position = 1;
+  optional string title = 2;
+  google.protobuf.Duration duration = 3;
+}
+
+message MediumEdit {
+  int32 position = 1;
+  repeated TrackEdit tracks = 2;
+}
+
+message MediaEdit {
+  repeated MediumEdit values = 1;
+}
+
 message UpdateReleaseRequest {
   string id = 1;
   optional string title = 2;
@@ -455,11 +537,19 @@ message UpdateReleaseRequest {
   optional string edition_note = 9;
   LinksEdit links = 10;
   SourcedText description = 11;
+  google.protobuf.Duration duration = 12;
+  MediaEdit media = 13;
 }
 
 message UpdateReleaseResponse {
   Release release = 1;
 }
+
+message DeleteReleaseRequest {
+  string id = 1;
+}
+
+message DeleteReleaseResponse {}
 
 message RematchReleaseRequest {
   string id = 1;
@@ -547,15 +637,54 @@ message DeleteCoverRequest {
 
 message DeleteCoverResponse {}
 
+message UpdateArtistRequest {
+  string id = 1;
+  optional string name = 2;
+  optional string sort_name = 3;
+  SourcedText bio = 4;
+}
+
+message UpdateArtistResponse {
+  Artist artist = 1;
+}
+
+message SetArtistImageRequest {
+  string id = 1;
+  oneof image {
+    string upload_id = 2;
+    string url = 3;
+  }
+  ImageCredit credit = 4;
+}
+
+message SetArtistImageResponse {
+  Artist artist = 1;
+}
+
+message DeleteArtistImageRequest {
+  string id = 1;
+}
+
+message DeleteArtistImageResponse {}
+
 message ListUsersRequest {
   int32 page_size = 1;
   string page_token = 2;
+  string q = 3;
 }
 
 message ListUsersResponse {
   repeated User users = 1;
   string next_page_token = 2;
   int32 total_size = 3;
+}
+
+message GetUserAccountRequest {
+  string id = 1;
+}
+
+message GetUserAccountResponse {
+  User user = 1;
 }
 
 message CreateUserRequest {
@@ -574,11 +703,24 @@ message UpdateUserRequest {
   optional string display_name = 3;
   optional string password = 4;
   optional bool disabled = 5;
+  optional string bio = 6;
 }
 
 message UpdateUserResponse {
   User user = 1;
 }
+
+message DeleteUserPictureRequest {
+  string id = 1;
+}
+
+message DeleteUserPictureResponse {}
+
+message LiftLoginBlockRequest {
+  string id = 1;
+}
+
+message LiftLoginBlockResponse {}
 
 message DeleteUserReviewRequest {
   string id = 1;
