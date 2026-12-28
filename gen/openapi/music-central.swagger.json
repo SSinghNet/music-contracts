@@ -3218,6 +3218,37 @@
         "security": []
       }
     },
+    "/v1/reviews/{id}": {
+      "get": {
+        "operationId": "LibraryService_GetReview",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetReviewResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ],
+        "security": []
+      }
+    },
     "/v1/search": {
       "get": {
         "operationId": "CatalogService_Search",
@@ -4549,6 +4580,14 @@
       "properties": {
         "release": {
           "$ref": "#/definitions/Release"
+        }
+      }
+    },
+    "GetReviewResponse": {
+      "type": "object",
+      "properties": {
+        "review": {
+          "$ref": "#/definitions/Review"
         }
       }
     },

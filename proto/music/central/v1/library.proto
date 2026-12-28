@@ -21,6 +21,13 @@ service LibraryService {
     option (google.api.http) = {delete: "/v1/releases/{release_id}/review"};
   }
 
+  rpc GetReview(GetReviewRequest) returns (GetReviewResponse) {
+    option (google.api.http) = {get: "/v1/reviews/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc MarkListened(MarkListenedRequest) returns (MarkListenedResponse) {
     option (google.api.http) = {put: "/v1/releases/{release_id}/listened"};
   }
@@ -168,6 +175,14 @@ message DeleteReviewRequest {
 }
 
 message DeleteReviewResponse {}
+
+message GetReviewRequest {
+  string id = 1;
+}
+
+message GetReviewResponse {
+  Review review = 1;
+}
 
 message ListReleaseReviewsRequest {
   string release_id = 1;
