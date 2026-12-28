@@ -1287,16 +1287,18 @@ func (x *Tag) GetReleaseCount() int32 {
 }
 
 type Profile struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
-	DisplayName   string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	Bio           string                 `protobuf:"bytes,4,opt,name=bio,proto3" json:"bio,omitempty"`
-	PictureUrl    string                 `protobuf:"bytes,5,opt,name=picture_url,json=pictureUrl,proto3" json:"picture_url,omitempty"`
-	ReviewCount   int32                  `protobuf:"varint,6,opt,name=review_count,json=reviewCount,proto3" json:"review_count,omitempty"`
-	ListCount     int32                  `protobuf:"varint,7,opt,name=list_count,json=listCount,proto3" json:"list_count,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Username       string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
+	DisplayName    string                 `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Bio            string                 `protobuf:"bytes,4,opt,name=bio,proto3" json:"bio,omitempty"`
+	PictureUrl     string                 `protobuf:"bytes,5,opt,name=picture_url,json=pictureUrl,proto3" json:"picture_url,omitempty"`
+	ReviewCount    int32                  `protobuf:"varint,6,opt,name=review_count,json=reviewCount,proto3" json:"review_count,omitempty"`
+	ListCount      int32                  `protobuf:"varint,7,opt,name=list_count,json=listCount,proto3" json:"list_count,omitempty"`
+	FollowerCount  int32                  `protobuf:"varint,8,opt,name=follower_count,json=followerCount,proto3" json:"follower_count,omitempty"`
+	FollowingCount int32                  `protobuf:"varint,9,opt,name=following_count,json=followingCount,proto3" json:"following_count,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *Profile) Reset() {
@@ -1374,6 +1376,20 @@ func (x *Profile) GetReviewCount() int32 {
 func (x *Profile) GetListCount() int32 {
 	if x != nil {
 		return x.ListCount
+	}
+	return 0
+}
+
+func (x *Profile) GetFollowerCount() int32 {
+	if x != nil {
+		return x.FollowerCount
+	}
+	return 0
+}
+
+func (x *Profile) GetFollowingCount() int32 {
+	if x != nil {
+		return x.FollowingCount
 	}
 	return 0
 }
@@ -1809,7 +1825,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x03Tag\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
-	"\rrelease_count\x18\x03 \x01(\x05R\freleaseCount\"\xcd\x01\n" +
+	"\rrelease_count\x18\x03 \x01(\x05R\freleaseCount\"\x9d\x02\n" +
 	"\aProfile\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +
@@ -1819,7 +1835,9 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"pictureUrl\x12!\n" +
 	"\freview_count\x18\x06 \x01(\x05R\vreviewCount\x12\x1d\n" +
 	"\n" +
-	"list_count\x18\a \x01(\x05R\tlistCount\"}\n" +
+	"list_count\x18\a \x01(\x05R\tlistCount\x12%\n" +
+	"\x0efollower_count\x18\b \x01(\x05R\rfollowerCount\x12'\n" +
+	"\x0ffollowing_count\x18\t \x01(\x05R\x0efollowingCount\"}\n" +
 	"\vUserSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +

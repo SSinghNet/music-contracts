@@ -155,6 +155,8 @@ message Profile {
   string picture_url = 5;
   int32 review_count = 6;
   int32 list_count = 7;
+  int32 follower_count = 8;
+  int32 following_count = 9;
 }
 
 message UserSummary {

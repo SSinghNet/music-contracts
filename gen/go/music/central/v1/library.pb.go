@@ -2386,6 +2386,7 @@ type ReleaseState struct {
 	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
 	ListenedAt    *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=listened_at,json=listenedAt,proto3" json:"listened_at,omitempty"`
 	Review        *Review                `protobuf:"bytes,3,opt,name=review,proto3" json:"review,omitempty"`
+	Marked        bool                   `protobuf:"varint,4,opt,name=marked,proto3" json:"marked,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2439,6 +2440,13 @@ func (x *ReleaseState) GetReview() *Review {
 		return x.Review
 	}
 	return nil
+}
+
+func (x *ReleaseState) GetMarked() bool {
+	if x != nil {
+		return x.Marked
+	}
+	return false
 }
 
 type ListMyReleaseStatesRequest struct {
@@ -2690,13 +2698,14 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\breleases\x18\x01 \x03(\v2!.music.central.v1.ListenedReleaseR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
 	"\n" +
-	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\x9c\x01\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xb4\x01\n" +
 	"\fReleaseState\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\x12;\n" +
 	"\vlistened_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"listenedAt\x120\n" +
-	"\x06review\x18\x03 \x01(\v2\x18.music.central.v1.ReviewR\x06review\"=\n" +
+	"\x06review\x18\x03 \x01(\v2\x18.music.central.v1.ReviewR\x06review\x12\x16\n" +
+	"\x06marked\x18\x04 \x01(\bR\x06marked\"=\n" +
 	"\x1aListMyReleaseStatesRequest\x12\x1f\n" +
 	"\vrelease_ids\x18\x01 \x03(\tR\n" +
 	"releaseIds\"U\n" +

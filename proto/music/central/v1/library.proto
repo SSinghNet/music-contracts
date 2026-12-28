@@ -367,6 +367,7 @@ message ReleaseState {
   string release_id = 1;
   google.protobuf.Timestamp listened_at = 2;
   Review review = 3;
+  bool marked = 4;
 }
 
 message ListMyReleaseStatesRequest {

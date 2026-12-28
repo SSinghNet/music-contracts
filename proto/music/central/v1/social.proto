@@ -1,0 +1,177 @@
+syntax = "proto3";
+
+package music.central.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "music/central/v1/types.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "github.com/SSinghNet/music-contracts/gen/go/music/central/v1;centralv1";
+
+service SocialService {
+  rpc FollowUser(FollowUserRequest) returns (FollowUserResponse) {
+    option (google.api.http) = {put: "/v1/me/following/{user_id}"};
+  }
+
+  rpc UnfollowUser(UnfollowUserRequest) returns (UnfollowUserResponse) {
+    option (google.api.http) = {delete: "/v1/me/following/{user_id}"};
+  }
+
+  rpc GetFollowState(GetFollowStateRequest) returns (GetFollowStateResponse) {
+    option (google.api.http) = {get: "/v1/me/following/{user_id}"};
+  }
+
+  rpc ListFollowing(ListFollowingRequest) returns (ListFollowingResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/following"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListFollowers(ListFollowersRequest) returns (ListFollowersResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/followers"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListFeed(ListFeedRequest) returns (ListFeedResponse) {
+    option (google.api.http) = {get: "/v1/me/feed"};
+  }
+
+  rpc GetUserStatistics(GetUserStatisticsRequest) returns (GetUserStatisticsResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/statistics"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ExportMyData(ExportMyDataRequest) returns (ExportMyDataResponse) {
+    option (google.api.http) = {get: "/v1/me/export"};
+  }
+}
+
+enum ExportKind {
+  EXPORT_KIND_UNSPECIFIED = 0;
+  EXPORT_KIND_REVIEWS = 1;
+  EXPORT_KIND_LISTENED = 2;
+  EXPORT_KIND_LISTS = 3;
+}
+
+message FollowUserRequest {
+  string user_id = 1;
+}
+
+message FollowUserResponse {}
+
+message UnfollowUserRequest {
+  string user_id = 1;
+}
+
+message UnfollowUserResponse {}
+
+message GetFollowStateRequest {
+  string user_id = 1;
+}
+
+message GetFollowStateResponse {
+  bool following = 1;
+  bool followed_by = 2;
+}
+
+message ListFollowingRequest {
+  string user_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListFollowingResponse {
+  repeated UserSummary users = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message ListFollowersRequest {
+  string user_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListFollowersResponse {
+  repeated UserSummary users = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message Activity {
+  string id = 1;
+  google.protobuf.Timestamp happened_at = 2;
+  oneof subject {
+    Review review = 3;
+    List list = 4;
+  }
+}
+
+message ListFeedRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListFeedResponse {
+  repeated Activity activities = 1;
+  string next_page_token = 2;
+}
+
+message GetUserStatisticsRequest {
+  string user_id = 1;
+  int32 year = 2;
+}
+
+message ScoreCount {
+  int32 lowest_score = 1;
+  int32 highest_score = 2;
+  int32 review_count = 3;
+}
+
+message PeriodCount {
+  int32 period = 1;
+  int32 review_count = 2;
+  double average_score = 3;
+}
+
+message TagStatistics {
+  Tag tag = 1;
+  int32 review_count = 2;
+  double average_score = 3;
+}
+
+message ArtistStatistics {
+  ArtistSummary artist = 1;
+  int32 review_count = 2;
+  double average_score = 3;
+}
+
+message GetUserStatisticsResponse {
+  int32 review_count = 1;
+  optional double average_score = 2;
+  int32 artist_count = 3;
+  repeated ScoreCount scores = 4;
+  repeated PeriodCount review_months = 5;
+  repeated PeriodCount release_decades = 6;
+  repeated TagStatistics tags = 7;
+  repeated ArtistStatistics artists = 8;
+  repeated Review highest_reviews = 9;
+  repeated Review lowest_reviews = 10;
+  repeated int32 years = 11;
+}
+
+message ExportMyDataRequest {
+  ExportKind kind = 1;
+}
+
+message ExportMyDataResponse {
+  string file_name = 1;
+  string content_type = 2;
+  string content = 3;
+}
