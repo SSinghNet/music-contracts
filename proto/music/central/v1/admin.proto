@@ -204,6 +204,7 @@ message PendingItem {
   int32 retry_count = 8;
   google.protobuf.Timestamp next_retry_at = 9;
   google.protobuf.Timestamp created_at = 10;
+  ReleaseSummary release = 11;
 }
 
 message OriginalItem {
@@ -312,6 +313,7 @@ message GetPendingItemResponse {
   PendingItem item = 1;
   repeated RetryAttempt attempts = 2;
   repeated MetadataCandidate candidates = 3;
+  bool candidates_unavailable = 4;
 }
 
 message ResolvePendingItemRequest {
@@ -545,6 +547,7 @@ message GetIngestStatusResponse {
   repeated SourceCount sources = 2;
   int32 retrying_count = 3;
   int32 escalated_count = 4;
+  bool lag_unavailable = 5;
 }
 
 message ListScrapeJobsRequest {

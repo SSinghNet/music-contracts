@@ -86,6 +86,10 @@ service LibraryService {
     };
   }
 
+  rpc ListMyLists(ListMyListsRequest) returns (ListMyListsResponse) {
+    option (google.api.http) = {get: "/v1/me/lists"};
+  }
+
   rpc CreateList(CreateListRequest) returns (CreateListResponse) {
     option (google.api.http) = {
       post: "/v1/lists"
@@ -236,6 +240,23 @@ message ListUserListsRequest {
 
 message ListUserListsResponse {
   repeated List lists = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message MyList {
+  List list = 1;
+  string item_id = 2;
+}
+
+message ListMyListsRequest {
+  string release_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListMyListsResponse {
+  repeated MyList lists = 1;
   string next_page_token = 2;
   int32 total_size = 3;
 }

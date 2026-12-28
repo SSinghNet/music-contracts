@@ -1692,6 +1692,49 @@
         ]
       }
     },
+    "/v1/me/lists": {
+      "get": {
+        "operationId": "LibraryService_ListMyLists",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListMyListsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      }
+    },
     "/v1/me/password": {
       "post": {
         "operationId": "AccountService_ChangePassword",
@@ -3422,6 +3465,9 @@
         "escalated_count": {
           "type": "integer",
           "format": "int32"
+        },
+        "lag_unavailable": {
+          "type": "boolean"
         }
       }
     },
@@ -3492,6 +3538,9 @@
             "type": "object",
             "$ref": "#/definitions/MetadataCandidate"
           }
+        },
+        "candidates_unavailable": {
+          "type": "boolean"
         }
       }
     },
@@ -3703,6 +3752,25 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/ListenedRelease"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ListMyListsResponse": {
+      "type": "object",
+      "properties": {
+        "lists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/MyList"
           }
         },
         "next_page_token": {
@@ -4127,6 +4195,17 @@
         }
       }
     },
+    "MyList": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "$ref": "#/definitions/List"
+        },
+        "item_id": {
+          "type": "string"
+        }
+      }
+    },
     "NewMusicItem": {
       "type": "object",
       "properties": {
@@ -4227,6 +4306,9 @@
         "created_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "release": {
+          "$ref": "#/definitions/ReleaseSummary"
         }
       }
     },
