@@ -53,6 +53,13 @@ service CatalogService {
     };
   }
 
+  rpc GetTag(GetTagRequest) returns (GetTagResponse) {
+    option (google.api.http) = {get: "/v1/tags/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc ListTagReleases(ListTagReleasesRequest) returns (ListTagReleasesResponse) {
     option (google.api.http) = {get: "/v1/tags/{id}/releases"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
@@ -176,6 +183,14 @@ message ListTagsResponse {
   repeated Tag tags = 1;
   string next_page_token = 2;
   int32 total_size = 3;
+}
+
+message GetTagRequest {
+  string id = 1;
+}
+
+message GetTagResponse {
+  Tag tag = 1;
 }
 
 message ListTagReleasesRequest {
