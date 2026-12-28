@@ -53,6 +53,36 @@
         ]
       }
     },
+    "/v1/admin/metadata/release-groups/{id}/editions": {
+      "get": {
+        "operationId": "AdminService_ListReleaseGroupEditions",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListReleaseGroupEditionsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/metadata/search": {
       "get": {
         "operationId": "AdminService_SearchMetadata",
@@ -224,6 +254,28 @@
         ]
       }
     },
+    "/v1/admin/pending/filters": {
+      "get": {
+        "operationId": "AdminService_GetPendingFilters",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetPendingFiltersResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/pending/retry": {
       "post": {
         "operationId": "AdminService_RetryPendingItems",
@@ -264,6 +316,42 @@
             "description": "A successful response.",
             "schema": {
               "$ref": "#/definitions/GetPendingItemResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "without_candidates",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/pending/{id}/candidates": {
+      "get": {
+        "operationId": "AdminService_ListPendingItemCandidates",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListPendingItemCandidatesResponse"
             }
           },
           "default": {
@@ -1692,6 +1780,49 @@
         ]
       }
     },
+    "/v1/me/lists": {
+      "get": {
+        "operationId": "LibraryService_ListMyLists",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListMyListsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "release_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ]
+      }
+    },
     "/v1/me/password": {
       "post": {
         "operationId": "AccountService_ChangePassword",
@@ -2757,6 +2888,49 @@
         "security": []
       }
     },
+    "/v1/users/{user_id}/chart-years": {
+      "get": {
+        "operationId": "LibraryService_ListUserChartYears",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListUserChartYearsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "CHART_KIND_UNSPECIFIED",
+              "CHART_KIND_ALBUM",
+              "CHART_KIND_TRACK"
+            ],
+            "default": "CHART_KIND_UNSPECIFIED"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ],
+        "security": []
+      }
+    },
     "/v1/users/{user_id}/charts": {
       "get": {
         "operationId": "LibraryService_ListUserCharts",
@@ -3379,6 +3553,9 @@
         "escalated_count": {
           "type": "integer",
           "format": "int32"
+        },
+        "lag_unavailable": {
+          "type": "boolean"
         }
       }
     },
@@ -3430,6 +3607,17 @@
         }
       }
     },
+    "GetPendingFiltersResponse": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "GetPendingItemResponse": {
       "type": "object",
       "properties": {
@@ -3449,6 +3637,9 @@
             "type": "object",
             "$ref": "#/definitions/MetadataCandidate"
           }
+        },
+        "candidates_unavailable": {
+          "type": "boolean"
         }
       }
     },
@@ -3671,6 +3862,25 @@
         }
       }
     },
+    "ListMyListsResponse": {
+      "type": "object",
+      "properties": {
+        "lists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/MyList"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "ListMyReleaseStatesResponse": {
       "type": "object",
       "properties": {
@@ -3702,6 +3912,18 @@
         }
       }
     },
+    "ListPendingItemCandidatesResponse": {
+      "type": "object",
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/MetadataCandidate"
+          }
+        }
+      }
+    },
     "ListPendingItemsResponse": {
       "type": "object",
       "properties": {
@@ -3718,6 +3940,18 @@
         "total_size": {
           "type": "integer",
           "format": "int32"
+        }
+      }
+    },
+    "ListReleaseGroupEditionsResponse": {
+      "type": "object",
+      "properties": {
+        "editions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/MetadataEdition"
+          }
         }
       }
     },
@@ -3831,6 +4065,18 @@
         }
       }
     },
+    "ListUserChartYearsResponse": {
+      "type": "object",
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    },
     "ListUserChartsResponse": {
       "type": "object",
       "properties": {
@@ -3916,6 +4162,9 @@
         "marked_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "reviewed": {
+          "type": "boolean"
         }
       }
     },
@@ -3927,6 +4176,9 @@
         },
         "password": {
           "type": "string"
+        },
+        "refresh_token_in_cookie": {
+          "type": "boolean"
         }
       }
     },
@@ -4038,6 +4290,36 @@
         }
       }
     },
+    "MetadataEdition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "disambiguation": {
+          "type": "string"
+        },
+        "date": {
+          "$ref": "#/definitions/Date"
+        },
+        "country": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "track_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "MoveListItemBody": {
       "type": "object",
       "properties": {
@@ -4065,6 +4347,17 @@
           "type": "string"
         },
         "recording_id": {
+          "type": "string"
+        }
+      }
+    },
+    "MyList": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "$ref": "#/definitions/List"
+        },
+        "item_id": {
           "type": "string"
         }
       }
@@ -4169,6 +4462,9 @@
         "created_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "release": {
+          "$ref": "#/definitions/ReleaseSummary"
         }
       }
     },

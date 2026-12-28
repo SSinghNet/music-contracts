@@ -72,11 +72,22 @@ service LibraryService {
     };
   }
 
+  rpc ListUserChartYears(ListUserChartYearsRequest) returns (ListUserChartYearsResponse) {
+    option (google.api.http) = {get: "/v1/users/{user_id}/chart-years"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc ListUserLists(ListUserListsRequest) returns (ListUserListsResponse) {
     option (google.api.http) = {get: "/v1/users/{user_id}/lists"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       security: {}
     };
+  }
+
+  rpc ListMyLists(ListMyListsRequest) returns (ListMyListsResponse) {
+    option (google.api.http) = {get: "/v1/me/lists"};
   }
 
   rpc CreateList(CreateListRequest) returns (CreateListResponse) {
@@ -212,6 +223,15 @@ message ListUserChartsResponse {
   int32 total_size = 3;
 }
 
+message ListUserChartYearsRequest {
+  string user_id = 1;
+  ChartKind kind = 2;
+}
+
+message ListUserChartYearsResponse {
+  repeated int32 years = 1;
+}
+
 message ListUserListsRequest {
   string user_id = 1;
   int32 page_size = 2;
@@ -220,6 +240,23 @@ message ListUserListsRequest {
 
 message ListUserListsResponse {
   repeated List lists = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message MyList {
+  List list = 1;
+  string item_id = 2;
+}
+
+message ListMyListsRequest {
+  string release_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListMyListsResponse {
+  repeated MyList lists = 1;
   string next_page_token = 2;
   int32 total_size = 3;
 }
@@ -299,6 +336,7 @@ message RemoveListItemResponse {}
 message ListenedRelease {
   ReleaseSummary release = 1;
   google.protobuf.Timestamp marked_at = 2;
+  bool reviewed = 3;
 }
 
 message MarkListenedRequest {

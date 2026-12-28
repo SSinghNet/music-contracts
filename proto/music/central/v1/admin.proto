@@ -19,6 +19,14 @@ service AdminService {
     option (google.api.http) = {get: "/v1/admin/pending/{id}"};
   }
 
+  rpc GetPendingFilters(GetPendingFiltersRequest) returns (GetPendingFiltersResponse) {
+    option (google.api.http) = {get: "/v1/admin/pending/filters"};
+  }
+
+  rpc ListPendingItemCandidates(ListPendingItemCandidatesRequest) returns (ListPendingItemCandidatesResponse) {
+    option (google.api.http) = {get: "/v1/admin/pending/{id}/candidates"};
+  }
+
   rpc ResolvePendingItem(ResolvePendingItemRequest) returns (ResolvePendingItemResponse) {
     option (google.api.http) = {
       post: "/v1/admin/pending/{id}/resolve"
@@ -49,6 +57,10 @@ service AdminService {
 
   rpc SearchMetadata(SearchMetadataRequest) returns (SearchMetadataResponse) {
     option (google.api.http) = {get: "/v1/admin/metadata/search"};
+  }
+
+  rpc ListReleaseGroupEditions(ListReleaseGroupEditionsRequest) returns (ListReleaseGroupEditionsResponse) {
+    option (google.api.http) = {get: "/v1/admin/metadata/release-groups/{id}/editions"};
   }
 
   rpc AddRelease(AddReleaseRequest) returns (AddReleaseResponse) {
@@ -204,6 +216,7 @@ message PendingItem {
   int32 retry_count = 8;
   google.protobuf.Timestamp next_retry_at = 9;
   google.protobuf.Timestamp created_at = 10;
+  ReleaseSummary release = 11;
 }
 
 message OriginalItem {
@@ -230,6 +243,17 @@ message MetadataCandidate {
   string cover_url = 6;
   double confidence = 7;
   string edition_note = 8;
+}
+
+message MetadataEdition {
+  string id = 1;
+  string title = 2;
+  string disambiguation = 3;
+  google.type.Date date = 4;
+  string country = 5;
+  string status = 6;
+  string format = 7;
+  int32 track_count = 8;
 }
 
 message MetadataArtist {
@@ -306,12 +330,28 @@ message ListPendingItemsResponse {
 
 message GetPendingItemRequest {
   string id = 1;
+  bool without_candidates = 2;
 }
 
 message GetPendingItemResponse {
   PendingItem item = 1;
   repeated RetryAttempt attempts = 2;
   repeated MetadataCandidate candidates = 3;
+  bool candidates_unavailable = 4;
+}
+
+message GetPendingFiltersRequest {}
+
+message GetPendingFiltersResponse {
+  repeated string sources = 1;
+}
+
+message ListPendingItemCandidatesRequest {
+  string id = 1;
+}
+
+message ListPendingItemCandidatesResponse {
+  repeated MetadataCandidate candidates = 1;
 }
 
 message ResolvePendingItemRequest {
@@ -356,6 +396,14 @@ message SearchMetadataResponse {
   repeated MetadataCandidate releases = 1;
   repeated MetadataArtist artists = 2;
   string next_page_token = 3;
+}
+
+message ListReleaseGroupEditionsRequest {
+  string id = 1;
+}
+
+message ListReleaseGroupEditionsResponse {
+  repeated MetadataEdition editions = 1;
 }
 
 message AddReleaseRequest {
@@ -545,6 +593,7 @@ message GetIngestStatusResponse {
   repeated SourceCount sources = 2;
   int32 retrying_count = 3;
   int32 escalated_count = 4;
+  bool lag_unavailable = 5;
 }
 
 message ListScrapeJobsRequest {

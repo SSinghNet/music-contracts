@@ -30,7 +30,9 @@ const (
 	LibraryService_GetUserByUsername_FullMethodName   = "/music.central.v1.LibraryService/GetUserByUsername"
 	LibraryService_ListUserReviews_FullMethodName     = "/music.central.v1.LibraryService/ListUserReviews"
 	LibraryService_ListUserCharts_FullMethodName      = "/music.central.v1.LibraryService/ListUserCharts"
+	LibraryService_ListUserChartYears_FullMethodName  = "/music.central.v1.LibraryService/ListUserChartYears"
 	LibraryService_ListUserLists_FullMethodName       = "/music.central.v1.LibraryService/ListUserLists"
+	LibraryService_ListMyLists_FullMethodName         = "/music.central.v1.LibraryService/ListMyLists"
 	LibraryService_CreateList_FullMethodName          = "/music.central.v1.LibraryService/CreateList"
 	LibraryService_GetList_FullMethodName             = "/music.central.v1.LibraryService/GetList"
 	LibraryService_UpdateList_FullMethodName          = "/music.central.v1.LibraryService/UpdateList"
@@ -56,7 +58,9 @@ type LibraryServiceClient interface {
 	GetUserByUsername(ctx context.Context, in *GetUserByUsernameRequest, opts ...grpc.CallOption) (*GetUserByUsernameResponse, error)
 	ListUserReviews(ctx context.Context, in *ListUserReviewsRequest, opts ...grpc.CallOption) (*ListUserReviewsResponse, error)
 	ListUserCharts(ctx context.Context, in *ListUserChartsRequest, opts ...grpc.CallOption) (*ListUserChartsResponse, error)
+	ListUserChartYears(ctx context.Context, in *ListUserChartYearsRequest, opts ...grpc.CallOption) (*ListUserChartYearsResponse, error)
 	ListUserLists(ctx context.Context, in *ListUserListsRequest, opts ...grpc.CallOption) (*ListUserListsResponse, error)
+	ListMyLists(ctx context.Context, in *ListMyListsRequest, opts ...grpc.CallOption) (*ListMyListsResponse, error)
 	CreateList(ctx context.Context, in *CreateListRequest, opts ...grpc.CallOption) (*CreateListResponse, error)
 	GetList(ctx context.Context, in *GetListRequest, opts ...grpc.CallOption) (*GetListResponse, error)
 	UpdateList(ctx context.Context, in *UpdateListRequest, opts ...grpc.CallOption) (*UpdateListResponse, error)
@@ -185,10 +189,30 @@ func (c *libraryServiceClient) ListUserCharts(ctx context.Context, in *ListUserC
 	return out, nil
 }
 
+func (c *libraryServiceClient) ListUserChartYears(ctx context.Context, in *ListUserChartYearsRequest, opts ...grpc.CallOption) (*ListUserChartYearsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListUserChartYearsResponse)
+	err := c.cc.Invoke(ctx, LibraryService_ListUserChartYears_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *libraryServiceClient) ListUserLists(ctx context.Context, in *ListUserListsRequest, opts ...grpc.CallOption) (*ListUserListsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListUserListsResponse)
 	err := c.cc.Invoke(ctx, LibraryService_ListUserLists_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) ListMyLists(ctx context.Context, in *ListMyListsRequest, opts ...grpc.CallOption) (*ListMyListsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMyListsResponse)
+	err := c.cc.Invoke(ctx, LibraryService_ListMyLists_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -290,7 +314,9 @@ type LibraryServiceServer interface {
 	GetUserByUsername(context.Context, *GetUserByUsernameRequest) (*GetUserByUsernameResponse, error)
 	ListUserReviews(context.Context, *ListUserReviewsRequest) (*ListUserReviewsResponse, error)
 	ListUserCharts(context.Context, *ListUserChartsRequest) (*ListUserChartsResponse, error)
+	ListUserChartYears(context.Context, *ListUserChartYearsRequest) (*ListUserChartYearsResponse, error)
 	ListUserLists(context.Context, *ListUserListsRequest) (*ListUserListsResponse, error)
+	ListMyLists(context.Context, *ListMyListsRequest) (*ListMyListsResponse, error)
 	CreateList(context.Context, *CreateListRequest) (*CreateListResponse, error)
 	GetList(context.Context, *GetListRequest) (*GetListResponse, error)
 	UpdateList(context.Context, *UpdateListRequest) (*UpdateListResponse, error)
@@ -342,8 +368,14 @@ func (UnimplementedLibraryServiceServer) ListUserReviews(context.Context, *ListU
 func (UnimplementedLibraryServiceServer) ListUserCharts(context.Context, *ListUserChartsRequest) (*ListUserChartsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUserCharts not implemented")
 }
+func (UnimplementedLibraryServiceServer) ListUserChartYears(context.Context, *ListUserChartYearsRequest) (*ListUserChartYearsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListUserChartYears not implemented")
+}
 func (UnimplementedLibraryServiceServer) ListUserLists(context.Context, *ListUserListsRequest) (*ListUserListsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUserLists not implemented")
+}
+func (UnimplementedLibraryServiceServer) ListMyLists(context.Context, *ListMyListsRequest) (*ListMyListsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyLists not implemented")
 }
 func (UnimplementedLibraryServiceServer) CreateList(context.Context, *CreateListRequest) (*CreateListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateList not implemented")
@@ -588,6 +620,24 @@ func _LibraryService_ListUserCharts_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _LibraryService_ListUserChartYears_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListUserChartYearsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).ListUserChartYears(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_ListUserChartYears_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).ListUserChartYears(ctx, req.(*ListUserChartYearsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _LibraryService_ListUserLists_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListUserListsRequest)
 	if err := dec(in); err != nil {
@@ -602,6 +652,24 @@ func _LibraryService_ListUserLists_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LibraryServiceServer).ListUserLists(ctx, req.(*ListUserListsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_ListMyLists_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyListsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).ListMyLists(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_ListMyLists_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).ListMyLists(ctx, req.(*ListMyListsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -802,8 +870,16 @@ var LibraryService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _LibraryService_ListUserCharts_Handler,
 		},
 		{
+			MethodName: "ListUserChartYears",
+			Handler:    _LibraryService_ListUserChartYears_Handler,
+		},
+		{
 			MethodName: "ListUserLists",
 			Handler:    _LibraryService_ListUserLists_Handler,
+		},
+		{
+			MethodName: "ListMyLists",
+			Handler:    _LibraryService_ListMyLists_Handler,
 		},
 		{
 			MethodName: "CreateList",
