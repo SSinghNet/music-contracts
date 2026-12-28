@@ -49,6 +49,8 @@ const (
 	AdminService_UpdateArtist_FullMethodName              = "/music.central.v1.AdminService/UpdateArtist"
 	AdminService_SetArtistImage_FullMethodName            = "/music.central.v1.AdminService/SetArtistImage"
 	AdminService_DeleteArtistImage_FullMethodName         = "/music.central.v1.AdminService/DeleteArtistImage"
+	AdminService_ListArtistEdits_FullMethodName           = "/music.central.v1.AdminService/ListArtistEdits"
+	AdminService_ResetArtistFields_FullMethodName         = "/music.central.v1.AdminService/ResetArtistFields"
 	AdminService_ListUsers_FullMethodName                 = "/music.central.v1.AdminService/ListUsers"
 	AdminService_GetUserAccount_FullMethodName            = "/music.central.v1.AdminService/GetUserAccount"
 	AdminService_CreateUser_FullMethodName                = "/music.central.v1.AdminService/CreateUser"
@@ -94,6 +96,8 @@ type AdminServiceClient interface {
 	UpdateArtist(ctx context.Context, in *UpdateArtistRequest, opts ...grpc.CallOption) (*UpdateArtistResponse, error)
 	SetArtistImage(ctx context.Context, in *SetArtistImageRequest, opts ...grpc.CallOption) (*SetArtistImageResponse, error)
 	DeleteArtistImage(ctx context.Context, in *DeleteArtistImageRequest, opts ...grpc.CallOption) (*DeleteArtistImageResponse, error)
+	ListArtistEdits(ctx context.Context, in *ListArtistEditsRequest, opts ...grpc.CallOption) (*ListArtistEditsResponse, error)
+	ResetArtistFields(ctx context.Context, in *ResetArtistFieldsRequest, opts ...grpc.CallOption) (*ResetArtistFieldsResponse, error)
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*ListUsersResponse, error)
 	GetUserAccount(ctx context.Context, in *GetUserAccountRequest, opts ...grpc.CallOption) (*GetUserAccountResponse, error)
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
@@ -413,6 +417,26 @@ func (c *adminServiceClient) DeleteArtistImage(ctx context.Context, in *DeleteAr
 	return out, nil
 }
 
+func (c *adminServiceClient) ListArtistEdits(ctx context.Context, in *ListArtistEditsRequest, opts ...grpc.CallOption) (*ListArtistEditsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListArtistEditsResponse)
+	err := c.cc.Invoke(ctx, AdminService_ListArtistEdits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) ResetArtistFields(ctx context.Context, in *ResetArtistFieldsRequest, opts ...grpc.CallOption) (*ResetArtistFieldsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResetArtistFieldsResponse)
+	err := c.cc.Invoke(ctx, AdminService_ResetArtistFields_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*ListUsersResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListUsersResponse)
@@ -537,6 +561,8 @@ type AdminServiceServer interface {
 	UpdateArtist(context.Context, *UpdateArtistRequest) (*UpdateArtistResponse, error)
 	SetArtistImage(context.Context, *SetArtistImageRequest) (*SetArtistImageResponse, error)
 	DeleteArtistImage(context.Context, *DeleteArtistImageRequest) (*DeleteArtistImageResponse, error)
+	ListArtistEdits(context.Context, *ListArtistEditsRequest) (*ListArtistEditsResponse, error)
+	ResetArtistFields(context.Context, *ResetArtistFieldsRequest) (*ResetArtistFieldsResponse, error)
 	ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error)
 	GetUserAccount(context.Context, *GetUserAccountRequest) (*GetUserAccountResponse, error)
 	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
@@ -645,6 +671,12 @@ func (UnimplementedAdminServiceServer) SetArtistImage(context.Context, *SetArtis
 }
 func (UnimplementedAdminServiceServer) DeleteArtistImage(context.Context, *DeleteArtistImageRequest) (*DeleteArtistImageResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteArtistImage not implemented")
+}
+func (UnimplementedAdminServiceServer) ListArtistEdits(context.Context, *ListArtistEditsRequest) (*ListArtistEditsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListArtistEdits not implemented")
+}
+func (UnimplementedAdminServiceServer) ResetArtistFields(context.Context, *ResetArtistFieldsRequest) (*ResetArtistFieldsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetArtistFields not implemented")
 }
 func (UnimplementedAdminServiceServer) ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUsers not implemented")
@@ -1234,6 +1266,42 @@ func _AdminService_DeleteArtistImage_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_ListArtistEdits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListArtistEditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ListArtistEdits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ListArtistEdits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ListArtistEdits(ctx, req.(*ListArtistEditsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_ResetArtistFields_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResetArtistFieldsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ResetArtistFields(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ResetArtistFields_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ResetArtistFields(ctx, req.(*ResetArtistFieldsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_ListUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListUsersRequest)
 	if err := dec(in); err != nil {
@@ -1522,6 +1590,14 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteArtistImage",
 			Handler:    _AdminService_DeleteArtistImage_Handler,
+		},
+		{
+			MethodName: "ListArtistEdits",
+			Handler:    _AdminService_ListArtistEdits_Handler,
+		},
+		{
+			MethodName: "ResetArtistFields",
+			Handler:    _AdminService_ResetArtistFields_Handler,
 		},
 		{
 			MethodName: "ListUsers",

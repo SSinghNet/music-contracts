@@ -183,6 +183,17 @@ service AdminService {
     option (google.api.http) = {delete: "/v1/admin/artists/{id}/image"};
   }
 
+  rpc ListArtistEdits(ListArtistEditsRequest) returns (ListArtistEditsResponse) {
+    option (google.api.http) = {get: "/v1/admin/artists/{id}/edits"};
+  }
+
+  rpc ResetArtistFields(ResetArtistFieldsRequest) returns (ResetArtistFieldsResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/artists/{id}/edits/reset"
+      body: "*"
+    };
+  }
+
   rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
     option (google.api.http) = {get: "/v1/admin/users"};
   }
@@ -636,6 +647,31 @@ message DeleteCoverRequest {
 }
 
 message DeleteCoverResponse {}
+
+enum ArtistField {
+  ARTIST_FIELD_UNSPECIFIED = 0;
+  ARTIST_FIELD_NAME = 1;
+  ARTIST_FIELD_SORT_NAME = 2;
+  ARTIST_FIELD_BIO = 3;
+  ARTIST_FIELD_IMAGE = 4;
+}
+
+message ListArtistEditsRequest {
+  string id = 1;
+}
+
+message ListArtistEditsResponse {
+  repeated ArtistField fields = 1;
+}
+
+message ResetArtistFieldsRequest {
+  string id = 1;
+  repeated ArtistField fields = 2;
+}
+
+message ResetArtistFieldsResponse {
+  Artist artist = 1;
+}
 
 message UpdateArtistRequest {
   string id = 1;

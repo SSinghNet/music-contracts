@@ -234,6 +234,61 @@ func (ScrapeJobStatus) EnumDescriptor() ([]byte, []int) {
 	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{3}
 }
 
+type ArtistField int32
+
+const (
+	ArtistField_ARTIST_FIELD_UNSPECIFIED ArtistField = 0
+	ArtistField_ARTIST_FIELD_NAME        ArtistField = 1
+	ArtistField_ARTIST_FIELD_SORT_NAME   ArtistField = 2
+	ArtistField_ARTIST_FIELD_BIO         ArtistField = 3
+	ArtistField_ARTIST_FIELD_IMAGE       ArtistField = 4
+)
+
+// Enum value maps for ArtistField.
+var (
+	ArtistField_name = map[int32]string{
+		0: "ARTIST_FIELD_UNSPECIFIED",
+		1: "ARTIST_FIELD_NAME",
+		2: "ARTIST_FIELD_SORT_NAME",
+		3: "ARTIST_FIELD_BIO",
+		4: "ARTIST_FIELD_IMAGE",
+	}
+	ArtistField_value = map[string]int32{
+		"ARTIST_FIELD_UNSPECIFIED": 0,
+		"ARTIST_FIELD_NAME":        1,
+		"ARTIST_FIELD_SORT_NAME":   2,
+		"ARTIST_FIELD_BIO":         3,
+		"ARTIST_FIELD_IMAGE":       4,
+	}
+)
+
+func (x ArtistField) Enum() *ArtistField {
+	p := new(ArtistField)
+	*p = x
+	return p
+}
+
+func (x ArtistField) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ArtistField) Descriptor() protoreflect.EnumDescriptor {
+	return file_music_central_v1_admin_proto_enumTypes[4].Descriptor()
+}
+
+func (ArtistField) Type() protoreflect.EnumType {
+	return &file_music_central_v1_admin_proto_enumTypes[4]
+}
+
+func (x ArtistField) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ArtistField.Descriptor instead.
+func (ArtistField) EnumDescriptor() ([]byte, []int) {
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{4}
+}
+
 type PendingItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -4236,6 +4291,190 @@ func (*DeleteCoverResponse) Descriptor() ([]byte, []int) {
 	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{72}
 }
 
+type ListArtistEditsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListArtistEditsRequest) Reset() {
+	*x = ListArtistEditsRequest{}
+	mi := &file_music_central_v1_admin_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListArtistEditsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListArtistEditsRequest) ProtoMessage() {}
+
+func (x *ListArtistEditsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_admin_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListArtistEditsRequest.ProtoReflect.Descriptor instead.
+func (*ListArtistEditsRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *ListArtistEditsRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type ListArtistEditsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Fields        []ArtistField          `protobuf:"varint,1,rep,packed,name=fields,proto3,enum=music.central.v1.ArtistField" json:"fields,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListArtistEditsResponse) Reset() {
+	*x = ListArtistEditsResponse{}
+	mi := &file_music_central_v1_admin_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListArtistEditsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListArtistEditsResponse) ProtoMessage() {}
+
+func (x *ListArtistEditsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_admin_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListArtistEditsResponse.ProtoReflect.Descriptor instead.
+func (*ListArtistEditsResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *ListArtistEditsResponse) GetFields() []ArtistField {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+type ResetArtistFieldsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Fields        []ArtistField          `protobuf:"varint,2,rep,packed,name=fields,proto3,enum=music.central.v1.ArtistField" json:"fields,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetArtistFieldsRequest) Reset() {
+	*x = ResetArtistFieldsRequest{}
+	mi := &file_music_central_v1_admin_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetArtistFieldsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetArtistFieldsRequest) ProtoMessage() {}
+
+func (x *ResetArtistFieldsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_admin_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetArtistFieldsRequest.ProtoReflect.Descriptor instead.
+func (*ResetArtistFieldsRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *ResetArtistFieldsRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResetArtistFieldsRequest) GetFields() []ArtistField {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+type ResetArtistFieldsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Artist        *Artist                `protobuf:"bytes,1,opt,name=artist,proto3" json:"artist,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResetArtistFieldsResponse) Reset() {
+	*x = ResetArtistFieldsResponse{}
+	mi := &file_music_central_v1_admin_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResetArtistFieldsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResetArtistFieldsResponse) ProtoMessage() {}
+
+func (x *ResetArtistFieldsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_admin_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResetArtistFieldsResponse.ProtoReflect.Descriptor instead.
+func (*ResetArtistFieldsResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *ResetArtistFieldsResponse) GetArtist() *Artist {
+	if x != nil {
+		return x.Artist
+	}
+	return nil
+}
+
 type UpdateArtistRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -4248,7 +4487,7 @@ type UpdateArtistRequest struct {
 
 func (x *UpdateArtistRequest) Reset() {
 	*x = UpdateArtistRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[73]
+	mi := &file_music_central_v1_admin_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4260,7 +4499,7 @@ func (x *UpdateArtistRequest) String() string {
 func (*UpdateArtistRequest) ProtoMessage() {}
 
 func (x *UpdateArtistRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[73]
+	mi := &file_music_central_v1_admin_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4273,7 +4512,7 @@ func (x *UpdateArtistRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateArtistRequest.ProtoReflect.Descriptor instead.
 func (*UpdateArtistRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{73}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *UpdateArtistRequest) GetId() string {
@@ -4313,7 +4552,7 @@ type UpdateArtistResponse struct {
 
 func (x *UpdateArtistResponse) Reset() {
 	*x = UpdateArtistResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[74]
+	mi := &file_music_central_v1_admin_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4325,7 +4564,7 @@ func (x *UpdateArtistResponse) String() string {
 func (*UpdateArtistResponse) ProtoMessage() {}
 
 func (x *UpdateArtistResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[74]
+	mi := &file_music_central_v1_admin_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4338,7 +4577,7 @@ func (x *UpdateArtistResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateArtistResponse.ProtoReflect.Descriptor instead.
 func (*UpdateArtistResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{74}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *UpdateArtistResponse) GetArtist() *Artist {
@@ -4363,7 +4602,7 @@ type SetArtistImageRequest struct {
 
 func (x *SetArtistImageRequest) Reset() {
 	*x = SetArtistImageRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[75]
+	mi := &file_music_central_v1_admin_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4375,7 +4614,7 @@ func (x *SetArtistImageRequest) String() string {
 func (*SetArtistImageRequest) ProtoMessage() {}
 
 func (x *SetArtistImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[75]
+	mi := &file_music_central_v1_admin_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4388,7 +4627,7 @@ func (x *SetArtistImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetArtistImageRequest.ProtoReflect.Descriptor instead.
 func (*SetArtistImageRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{75}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *SetArtistImageRequest) GetId() string {
@@ -4455,7 +4694,7 @@ type SetArtistImageResponse struct {
 
 func (x *SetArtistImageResponse) Reset() {
 	*x = SetArtistImageResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[76]
+	mi := &file_music_central_v1_admin_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4467,7 +4706,7 @@ func (x *SetArtistImageResponse) String() string {
 func (*SetArtistImageResponse) ProtoMessage() {}
 
 func (x *SetArtistImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[76]
+	mi := &file_music_central_v1_admin_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4480,7 +4719,7 @@ func (x *SetArtistImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetArtistImageResponse.ProtoReflect.Descriptor instead.
 func (*SetArtistImageResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{76}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *SetArtistImageResponse) GetArtist() *Artist {
@@ -4499,7 +4738,7 @@ type DeleteArtistImageRequest struct {
 
 func (x *DeleteArtistImageRequest) Reset() {
 	*x = DeleteArtistImageRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[77]
+	mi := &file_music_central_v1_admin_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4511,7 +4750,7 @@ func (x *DeleteArtistImageRequest) String() string {
 func (*DeleteArtistImageRequest) ProtoMessage() {}
 
 func (x *DeleteArtistImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[77]
+	mi := &file_music_central_v1_admin_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4524,7 +4763,7 @@ func (x *DeleteArtistImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteArtistImageRequest.ProtoReflect.Descriptor instead.
 func (*DeleteArtistImageRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{77}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *DeleteArtistImageRequest) GetId() string {
@@ -4542,7 +4781,7 @@ type DeleteArtistImageResponse struct {
 
 func (x *DeleteArtistImageResponse) Reset() {
 	*x = DeleteArtistImageResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[78]
+	mi := &file_music_central_v1_admin_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4554,7 +4793,7 @@ func (x *DeleteArtistImageResponse) String() string {
 func (*DeleteArtistImageResponse) ProtoMessage() {}
 
 func (x *DeleteArtistImageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[78]
+	mi := &file_music_central_v1_admin_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4567,7 +4806,7 @@ func (x *DeleteArtistImageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteArtistImageResponse.ProtoReflect.Descriptor instead.
 func (*DeleteArtistImageResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{78}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{82}
 }
 
 type ListUsersRequest struct {
@@ -4581,7 +4820,7 @@ type ListUsersRequest struct {
 
 func (x *ListUsersRequest) Reset() {
 	*x = ListUsersRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[79]
+	mi := &file_music_central_v1_admin_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4593,7 +4832,7 @@ func (x *ListUsersRequest) String() string {
 func (*ListUsersRequest) ProtoMessage() {}
 
 func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[79]
+	mi := &file_music_central_v1_admin_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4606,7 +4845,7 @@ func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUsersRequest.ProtoReflect.Descriptor instead.
 func (*ListUsersRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{79}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ListUsersRequest) GetPageSize() int32 {
@@ -4641,7 +4880,7 @@ type ListUsersResponse struct {
 
 func (x *ListUsersResponse) Reset() {
 	*x = ListUsersResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[80]
+	mi := &file_music_central_v1_admin_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4653,7 +4892,7 @@ func (x *ListUsersResponse) String() string {
 func (*ListUsersResponse) ProtoMessage() {}
 
 func (x *ListUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[80]
+	mi := &file_music_central_v1_admin_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4666,7 +4905,7 @@ func (x *ListUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUsersResponse.ProtoReflect.Descriptor instead.
 func (*ListUsersResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{80}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListUsersResponse) GetUsers() []*User {
@@ -4699,7 +4938,7 @@ type GetUserAccountRequest struct {
 
 func (x *GetUserAccountRequest) Reset() {
 	*x = GetUserAccountRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[81]
+	mi := &file_music_central_v1_admin_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4711,7 +4950,7 @@ func (x *GetUserAccountRequest) String() string {
 func (*GetUserAccountRequest) ProtoMessage() {}
 
 func (x *GetUserAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[81]
+	mi := &file_music_central_v1_admin_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4724,7 +4963,7 @@ func (x *GetUserAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserAccountRequest.ProtoReflect.Descriptor instead.
 func (*GetUserAccountRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{81}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *GetUserAccountRequest) GetId() string {
@@ -4743,7 +4982,7 @@ type GetUserAccountResponse struct {
 
 func (x *GetUserAccountResponse) Reset() {
 	*x = GetUserAccountResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[82]
+	mi := &file_music_central_v1_admin_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4755,7 +4994,7 @@ func (x *GetUserAccountResponse) String() string {
 func (*GetUserAccountResponse) ProtoMessage() {}
 
 func (x *GetUserAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[82]
+	mi := &file_music_central_v1_admin_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4768,7 +5007,7 @@ func (x *GetUserAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserAccountResponse.ProtoReflect.Descriptor instead.
 func (*GetUserAccountResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{82}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *GetUserAccountResponse) GetUser() *User {
@@ -4789,7 +5028,7 @@ type CreateUserRequest struct {
 
 func (x *CreateUserRequest) Reset() {
 	*x = CreateUserRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[83]
+	mi := &file_music_central_v1_admin_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4801,7 +5040,7 @@ func (x *CreateUserRequest) String() string {
 func (*CreateUserRequest) ProtoMessage() {}
 
 func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[83]
+	mi := &file_music_central_v1_admin_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4814,7 +5053,7 @@ func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{83}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CreateUserRequest) GetUsername() string {
@@ -4847,7 +5086,7 @@ type CreateUserResponse struct {
 
 func (x *CreateUserResponse) Reset() {
 	*x = CreateUserResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[84]
+	mi := &file_music_central_v1_admin_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4859,7 +5098,7 @@ func (x *CreateUserResponse) String() string {
 func (*CreateUserResponse) ProtoMessage() {}
 
 func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[84]
+	mi := &file_music_central_v1_admin_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4872,7 +5111,7 @@ func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserResponse.ProtoReflect.Descriptor instead.
 func (*CreateUserResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{84}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *CreateUserResponse) GetUser() *User {
@@ -4896,7 +5135,7 @@ type UpdateUserRequest struct {
 
 func (x *UpdateUserRequest) Reset() {
 	*x = UpdateUserRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[85]
+	mi := &file_music_central_v1_admin_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4908,7 +5147,7 @@ func (x *UpdateUserRequest) String() string {
 func (*UpdateUserRequest) ProtoMessage() {}
 
 func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[85]
+	mi := &file_music_central_v1_admin_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4921,7 +5160,7 @@ func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserRequest.ProtoReflect.Descriptor instead.
 func (*UpdateUserRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{85}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *UpdateUserRequest) GetId() string {
@@ -4975,7 +5214,7 @@ type UpdateUserResponse struct {
 
 func (x *UpdateUserResponse) Reset() {
 	*x = UpdateUserResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[86]
+	mi := &file_music_central_v1_admin_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4987,7 +5226,7 @@ func (x *UpdateUserResponse) String() string {
 func (*UpdateUserResponse) ProtoMessage() {}
 
 func (x *UpdateUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[86]
+	mi := &file_music_central_v1_admin_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5000,7 +5239,7 @@ func (x *UpdateUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserResponse.ProtoReflect.Descriptor instead.
 func (*UpdateUserResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{86}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *UpdateUserResponse) GetUser() *User {
@@ -5019,7 +5258,7 @@ type DeleteUserPictureRequest struct {
 
 func (x *DeleteUserPictureRequest) Reset() {
 	*x = DeleteUserPictureRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[87]
+	mi := &file_music_central_v1_admin_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5031,7 +5270,7 @@ func (x *DeleteUserPictureRequest) String() string {
 func (*DeleteUserPictureRequest) ProtoMessage() {}
 
 func (x *DeleteUserPictureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[87]
+	mi := &file_music_central_v1_admin_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5044,7 +5283,7 @@ func (x *DeleteUserPictureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserPictureRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserPictureRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{87}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *DeleteUserPictureRequest) GetId() string {
@@ -5062,7 +5301,7 @@ type DeleteUserPictureResponse struct {
 
 func (x *DeleteUserPictureResponse) Reset() {
 	*x = DeleteUserPictureResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[88]
+	mi := &file_music_central_v1_admin_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5074,7 +5313,7 @@ func (x *DeleteUserPictureResponse) String() string {
 func (*DeleteUserPictureResponse) ProtoMessage() {}
 
 func (x *DeleteUserPictureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[88]
+	mi := &file_music_central_v1_admin_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5087,7 +5326,7 @@ func (x *DeleteUserPictureResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserPictureResponse.ProtoReflect.Descriptor instead.
 func (*DeleteUserPictureResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{88}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{92}
 }
 
 type LiftLoginBlockRequest struct {
@@ -5099,7 +5338,7 @@ type LiftLoginBlockRequest struct {
 
 func (x *LiftLoginBlockRequest) Reset() {
 	*x = LiftLoginBlockRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[89]
+	mi := &file_music_central_v1_admin_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5111,7 +5350,7 @@ func (x *LiftLoginBlockRequest) String() string {
 func (*LiftLoginBlockRequest) ProtoMessage() {}
 
 func (x *LiftLoginBlockRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[89]
+	mi := &file_music_central_v1_admin_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5124,7 +5363,7 @@ func (x *LiftLoginBlockRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiftLoginBlockRequest.ProtoReflect.Descriptor instead.
 func (*LiftLoginBlockRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{89}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *LiftLoginBlockRequest) GetId() string {
@@ -5142,7 +5381,7 @@ type LiftLoginBlockResponse struct {
 
 func (x *LiftLoginBlockResponse) Reset() {
 	*x = LiftLoginBlockResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[90]
+	mi := &file_music_central_v1_admin_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5154,7 +5393,7 @@ func (x *LiftLoginBlockResponse) String() string {
 func (*LiftLoginBlockResponse) ProtoMessage() {}
 
 func (x *LiftLoginBlockResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[90]
+	mi := &file_music_central_v1_admin_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5167,7 +5406,7 @@ func (x *LiftLoginBlockResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LiftLoginBlockResponse.ProtoReflect.Descriptor instead.
 func (*LiftLoginBlockResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{90}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{94}
 }
 
 type DeleteUserReviewRequest struct {
@@ -5179,7 +5418,7 @@ type DeleteUserReviewRequest struct {
 
 func (x *DeleteUserReviewRequest) Reset() {
 	*x = DeleteUserReviewRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[91]
+	mi := &file_music_central_v1_admin_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5191,7 +5430,7 @@ func (x *DeleteUserReviewRequest) String() string {
 func (*DeleteUserReviewRequest) ProtoMessage() {}
 
 func (x *DeleteUserReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[91]
+	mi := &file_music_central_v1_admin_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5204,7 +5443,7 @@ func (x *DeleteUserReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserReviewRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserReviewRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{91}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *DeleteUserReviewRequest) GetId() string {
@@ -5222,7 +5461,7 @@ type DeleteUserReviewResponse struct {
 
 func (x *DeleteUserReviewResponse) Reset() {
 	*x = DeleteUserReviewResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[92]
+	mi := &file_music_central_v1_admin_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5234,7 +5473,7 @@ func (x *DeleteUserReviewResponse) String() string {
 func (*DeleteUserReviewResponse) ProtoMessage() {}
 
 func (x *DeleteUserReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[92]
+	mi := &file_music_central_v1_admin_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5247,7 +5486,7 @@ func (x *DeleteUserReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserReviewResponse.ProtoReflect.Descriptor instead.
 func (*DeleteUserReviewResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{92}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{96}
 }
 
 type GetIngestStatusRequest struct {
@@ -5258,7 +5497,7 @@ type GetIngestStatusRequest struct {
 
 func (x *GetIngestStatusRequest) Reset() {
 	*x = GetIngestStatusRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[93]
+	mi := &file_music_central_v1_admin_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5270,7 +5509,7 @@ func (x *GetIngestStatusRequest) String() string {
 func (*GetIngestStatusRequest) ProtoMessage() {}
 
 func (x *GetIngestStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[93]
+	mi := &file_music_central_v1_admin_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5283,7 +5522,7 @@ func (x *GetIngestStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIngestStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetIngestStatusRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{93}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{97}
 }
 
 type GetIngestStatusResponse struct {
@@ -5299,7 +5538,7 @@ type GetIngestStatusResponse struct {
 
 func (x *GetIngestStatusResponse) Reset() {
 	*x = GetIngestStatusResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[94]
+	mi := &file_music_central_v1_admin_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5311,7 +5550,7 @@ func (x *GetIngestStatusResponse) String() string {
 func (*GetIngestStatusResponse) ProtoMessage() {}
 
 func (x *GetIngestStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[94]
+	mi := &file_music_central_v1_admin_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5324,7 +5563,7 @@ func (x *GetIngestStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetIngestStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetIngestStatusResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{94}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *GetIngestStatusResponse) GetLag() []*TopicLag {
@@ -5372,7 +5611,7 @@ type ListScrapeJobsRequest struct {
 
 func (x *ListScrapeJobsRequest) Reset() {
 	*x = ListScrapeJobsRequest{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[95]
+	mi := &file_music_central_v1_admin_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5384,7 +5623,7 @@ func (x *ListScrapeJobsRequest) String() string {
 func (*ListScrapeJobsRequest) ProtoMessage() {}
 
 func (x *ListScrapeJobsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[95]
+	mi := &file_music_central_v1_admin_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5397,7 +5636,7 @@ func (x *ListScrapeJobsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListScrapeJobsRequest.ProtoReflect.Descriptor instead.
 func (*ListScrapeJobsRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{95}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *ListScrapeJobsRequest) GetPageSize() int32 {
@@ -5425,7 +5664,7 @@ type ListScrapeJobsResponse struct {
 
 func (x *ListScrapeJobsResponse) Reset() {
 	*x = ListScrapeJobsResponse{}
-	mi := &file_music_central_v1_admin_proto_msgTypes[96]
+	mi := &file_music_central_v1_admin_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5437,7 +5676,7 @@ func (x *ListScrapeJobsResponse) String() string {
 func (*ListScrapeJobsResponse) ProtoMessage() {}
 
 func (x *ListScrapeJobsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_admin_proto_msgTypes[96]
+	mi := &file_music_central_v1_admin_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5450,7 +5689,7 @@ func (x *ListScrapeJobsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListScrapeJobsResponse.ProtoReflect.Descriptor instead.
 func (*ListScrapeJobsResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{96}
+	return file_music_central_v1_admin_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ListScrapeJobsResponse) GetJobs() []*ScrapeJob {
@@ -5757,7 +5996,16 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\x12\x19\n" +
 	"\bcover_id\x18\x02 \x01(\tR\acoverId\"\x15\n" +
-	"\x13DeleteCoverResponse\"\xa8\x01\n" +
+	"\x13DeleteCoverResponse\"(\n" +
+	"\x16ListArtistEditsRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"P\n" +
+	"\x17ListArtistEditsResponse\x125\n" +
+	"\x06fields\x18\x01 \x03(\x0e2\x1d.music.central.v1.ArtistFieldR\x06fields\"a\n" +
+	"\x18ResetArtistFieldsRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
+	"\x06fields\x18\x02 \x03(\x0e2\x1d.music.central.v1.ArtistFieldR\x06fields\"M\n" +
+	"\x19ResetArtistFieldsResponse\x120\n" +
+	"\x06artist\x18\x01 \x01(\v2\x18.music.central.v1.ArtistR\x06artist\"\xa8\x01\n" +
 	"\x13UpdateArtistRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12 \n" +
@@ -5857,7 +6105,13 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\x1dSCRAPE_JOB_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19SCRAPE_JOB_STATUS_STARTED\x10\x01\x12\x1f\n" +
 	"\x1bSCRAPE_JOB_STATUS_COMPLETED\x10\x02\x12\x1c\n" +
-	"\x18SCRAPE_JOB_STATUS_FAILED\x10\x032\xc2+\n" +
+	"\x18SCRAPE_JOB_STATUS_FAILED\x10\x03*\x8c\x01\n" +
+	"\vArtistField\x12\x1c\n" +
+	"\x18ARTIST_FIELD_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11ARTIST_FIELD_NAME\x10\x01\x12\x1a\n" +
+	"\x16ARTIST_FIELD_SORT_NAME\x10\x02\x12\x14\n" +
+	"\x10ARTIST_FIELD_BIO\x10\x03\x12\x16\n" +
+	"\x12ARTIST_FIELD_IMAGE\x10\x042\xef-\n" +
 	"\fAdminService\x12\x84\x01\n" +
 	"\x10ListPendingItems\x12).music.central.v1.ListPendingItemsRequest\x1a*.music.central.v1.ListPendingItemsResponse\"\x19\x82\xd3\xe4\x93\x02\x13\x12\x11/v1/admin/pending\x12\x83\x01\n" +
 	"\x0eGetPendingItem\x12'.music.central.v1.GetPendingItemRequest\x1a(.music.central.v1.GetPendingItemResponse\"\x1e\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/admin/pending/{id}\x12\x8f\x01\n" +
@@ -5890,7 +6144,9 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\vDeleteCover\x12$.music.central.v1.DeleteCoverRequest\x1a%.music.central.v1.DeleteCoverResponse\"9\x82\xd3\xe4\x93\x023*1/v1/admin/releases/{release_id}/covers/{cover_id}\x12\x80\x01\n" +
 	"\fUpdateArtist\x12%.music.central.v1.UpdateArtistRequest\x1a&.music.central.v1.UpdateArtistResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*2\x16/v1/admin/artists/{id}\x12\x8c\x01\n" +
 	"\x0eSetArtistImage\x12'.music.central.v1.SetArtistImageRequest\x1a(.music.central.v1.SetArtistImageResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\x1a\x1c/v1/admin/artists/{id}/image\x12\x92\x01\n" +
-	"\x11DeleteArtistImage\x12*.music.central.v1.DeleteArtistImageRequest\x1a+.music.central.v1.DeleteArtistImageResponse\"$\x82\xd3\xe4\x93\x02\x1e*\x1c/v1/admin/artists/{id}/image\x12m\n" +
+	"\x11DeleteArtistImage\x12*.music.central.v1.DeleteArtistImageRequest\x1a+.music.central.v1.DeleteArtistImageResponse\"$\x82\xd3\xe4\x93\x02\x1e*\x1c/v1/admin/artists/{id}/image\x12\x8c\x01\n" +
+	"\x0fListArtistEdits\x12(.music.central.v1.ListArtistEditsRequest\x1a).music.central.v1.ListArtistEditsResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/v1/admin/artists/{id}/edits\x12\x9b\x01\n" +
+	"\x11ResetArtistFields\x12*.music.central.v1.ResetArtistFieldsRequest\x1a+.music.central.v1.ResetArtistFieldsResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/v1/admin/artists/{id}/edits/reset\x12m\n" +
 	"\tListUsers\x12\".music.central.v1.ListUsersRequest\x1a#.music.central.v1.ListUsersResponse\"\x17\x82\xd3\xe4\x93\x02\x11\x12\x0f/v1/admin/users\x12\x81\x01\n" +
 	"\x0eGetUserAccount\x12'.music.central.v1.GetUserAccountRequest\x1a(.music.central.v1.GetUserAccountResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/v1/admin/users/{id}\x12s\n" +
 	"\n" +
@@ -5915,290 +6171,302 @@ func file_music_central_v1_admin_proto_rawDescGZIP() []byte {
 	return file_music_central_v1_admin_proto_rawDescData
 }
 
-var file_music_central_v1_admin_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_music_central_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 97)
+var file_music_central_v1_admin_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_music_central_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 101)
 var file_music_central_v1_admin_proto_goTypes = []any{
 	(PendingKind)(0),                          // 0: music.central.v1.PendingKind
 	(PendingStatus)(0),                        // 1: music.central.v1.PendingStatus
 	(CoverSource)(0),                          // 2: music.central.v1.CoverSource
 	(ScrapeJobStatus)(0),                      // 3: music.central.v1.ScrapeJobStatus
-	(*PendingItem)(nil),                       // 4: music.central.v1.PendingItem
-	(*OriginalItem)(nil),                      // 5: music.central.v1.OriginalItem
-	(*RetryAttempt)(nil),                      // 6: music.central.v1.RetryAttempt
-	(*MetadataCandidate)(nil),                 // 7: music.central.v1.MetadataCandidate
-	(*MetadataEdition)(nil),                   // 8: music.central.v1.MetadataEdition
-	(*MetadataArtist)(nil),                    // 9: music.central.v1.MetadataArtist
-	(*FieldDifference)(nil),                   // 10: music.central.v1.FieldDifference
-	(*Cover)(nil),                             // 11: music.central.v1.Cover
-	(*User)(nil),                              // 12: music.central.v1.User
-	(*TopicLag)(nil),                          // 13: music.central.v1.TopicLag
-	(*SourceCount)(nil),                       // 14: music.central.v1.SourceCount
-	(*ScrapeSource)(nil),                      // 15: music.central.v1.ScrapeSource
-	(*ScrapeJob)(nil),                         // 16: music.central.v1.ScrapeJob
-	(*ListPendingItemsRequest)(nil),           // 17: music.central.v1.ListPendingItemsRequest
-	(*ListPendingItemsResponse)(nil),          // 18: music.central.v1.ListPendingItemsResponse
-	(*GetPendingItemRequest)(nil),             // 19: music.central.v1.GetPendingItemRequest
-	(*GetPendingItemResponse)(nil),            // 20: music.central.v1.GetPendingItemResponse
-	(*GetPendingFiltersRequest)(nil),          // 21: music.central.v1.GetPendingFiltersRequest
-	(*GetPendingFiltersResponse)(nil),         // 22: music.central.v1.GetPendingFiltersResponse
-	(*ListPendingItemCandidatesRequest)(nil),  // 23: music.central.v1.ListPendingItemCandidatesRequest
-	(*ListPendingItemCandidatesResponse)(nil), // 24: music.central.v1.ListPendingItemCandidatesResponse
-	(*ResolvePendingItemRequest)(nil),         // 25: music.central.v1.ResolvePendingItemRequest
-	(*ResolvePendingItemResponse)(nil),        // 26: music.central.v1.ResolvePendingItemResponse
-	(*RetryPendingItemRequest)(nil),           // 27: music.central.v1.RetryPendingItemRequest
-	(*RetryPendingItemResponse)(nil),          // 28: music.central.v1.RetryPendingItemResponse
-	(*RetryPendingItemsRequest)(nil),          // 29: music.central.v1.RetryPendingItemsRequest
-	(*RetryPendingItemsResponse)(nil),         // 30: music.central.v1.RetryPendingItemsResponse
-	(*DismissPendingItemRequest)(nil),         // 31: music.central.v1.DismissPendingItemRequest
-	(*DismissPendingItemResponse)(nil),        // 32: music.central.v1.DismissPendingItemResponse
-	(*DismissPendingItemsRequest)(nil),        // 33: music.central.v1.DismissPendingItemsRequest
-	(*DismissPendingItemsResponse)(nil),       // 34: music.central.v1.DismissPendingItemsResponse
-	(*RestorePendingItemRequest)(nil),         // 35: music.central.v1.RestorePendingItemRequest
-	(*RestorePendingItemResponse)(nil),        // 36: music.central.v1.RestorePendingItemResponse
-	(*SearchMetadataRequest)(nil),             // 37: music.central.v1.SearchMetadataRequest
-	(*SearchMetadataResponse)(nil),            // 38: music.central.v1.SearchMetadataResponse
-	(*ListReleaseGroupEditionsRequest)(nil),   // 39: music.central.v1.ListReleaseGroupEditionsRequest
-	(*ListReleaseGroupEditionsResponse)(nil),  // 40: music.central.v1.ListReleaseGroupEditionsResponse
-	(*AddReleaseRequest)(nil),                 // 41: music.central.v1.AddReleaseRequest
-	(*AddReleaseResponse)(nil),                // 42: music.central.v1.AddReleaseResponse
-	(*GetMetadataDiffRequest)(nil),            // 43: music.central.v1.GetMetadataDiffRequest
-	(*GetMetadataDiffResponse)(nil),           // 44: music.central.v1.GetMetadataDiffResponse
-	(*ApplyMetadataDiffRequest)(nil),          // 45: music.central.v1.ApplyMetadataDiffRequest
-	(*ApplyMetadataDiffResponse)(nil),         // 46: music.central.v1.ApplyMetadataDiffResponse
-	(*ArtistCreditsEdit)(nil),                 // 47: music.central.v1.ArtistCreditsEdit
-	(*SecondaryTypesEdit)(nil),                // 48: music.central.v1.SecondaryTypesEdit
-	(*LinksEdit)(nil),                         // 49: music.central.v1.LinksEdit
-	(*TrackEdit)(nil),                         // 50: music.central.v1.TrackEdit
-	(*MediumEdit)(nil),                        // 51: music.central.v1.MediumEdit
-	(*MediaEdit)(nil),                         // 52: music.central.v1.MediaEdit
-	(*UpdateReleaseRequest)(nil),              // 53: music.central.v1.UpdateReleaseRequest
-	(*UpdateReleaseResponse)(nil),             // 54: music.central.v1.UpdateReleaseResponse
-	(*DeleteReleaseRequest)(nil),              // 55: music.central.v1.DeleteReleaseRequest
-	(*DeleteReleaseResponse)(nil),             // 56: music.central.v1.DeleteReleaseResponse
-	(*RematchReleaseRequest)(nil),             // 57: music.central.v1.RematchReleaseRequest
-	(*RematchReleaseResponse)(nil),            // 58: music.central.v1.RematchReleaseResponse
-	(*AddReleaseTagRequest)(nil),              // 59: music.central.v1.AddReleaseTagRequest
-	(*AddReleaseTagResponse)(nil),             // 60: music.central.v1.AddReleaseTagResponse
-	(*RemoveReleaseTagRequest)(nil),           // 61: music.central.v1.RemoveReleaseTagRequest
-	(*RemoveReleaseTagResponse)(nil),          // 62: music.central.v1.RemoveReleaseTagResponse
-	(*UpdateTagRequest)(nil),                  // 63: music.central.v1.UpdateTagRequest
-	(*UpdateTagResponse)(nil),                 // 64: music.central.v1.UpdateTagResponse
-	(*DeleteTagRequest)(nil),                  // 65: music.central.v1.DeleteTagRequest
-	(*DeleteTagResponse)(nil),                 // 66: music.central.v1.DeleteTagResponse
-	(*MergeTagRequest)(nil),                   // 67: music.central.v1.MergeTagRequest
-	(*MergeTagResponse)(nil),                  // 68: music.central.v1.MergeTagResponse
-	(*ListCoversRequest)(nil),                 // 69: music.central.v1.ListCoversRequest
-	(*ListCoversResponse)(nil),                // 70: music.central.v1.ListCoversResponse
-	(*AddCoverRequest)(nil),                   // 71: music.central.v1.AddCoverRequest
-	(*AddCoverResponse)(nil),                  // 72: music.central.v1.AddCoverResponse
-	(*ShowCoverRequest)(nil),                  // 73: music.central.v1.ShowCoverRequest
-	(*ShowCoverResponse)(nil),                 // 74: music.central.v1.ShowCoverResponse
-	(*DeleteCoverRequest)(nil),                // 75: music.central.v1.DeleteCoverRequest
-	(*DeleteCoverResponse)(nil),               // 76: music.central.v1.DeleteCoverResponse
-	(*UpdateArtistRequest)(nil),               // 77: music.central.v1.UpdateArtistRequest
-	(*UpdateArtistResponse)(nil),              // 78: music.central.v1.UpdateArtistResponse
-	(*SetArtistImageRequest)(nil),             // 79: music.central.v1.SetArtistImageRequest
-	(*SetArtistImageResponse)(nil),            // 80: music.central.v1.SetArtistImageResponse
-	(*DeleteArtistImageRequest)(nil),          // 81: music.central.v1.DeleteArtistImageRequest
-	(*DeleteArtistImageResponse)(nil),         // 82: music.central.v1.DeleteArtistImageResponse
-	(*ListUsersRequest)(nil),                  // 83: music.central.v1.ListUsersRequest
-	(*ListUsersResponse)(nil),                 // 84: music.central.v1.ListUsersResponse
-	(*GetUserAccountRequest)(nil),             // 85: music.central.v1.GetUserAccountRequest
-	(*GetUserAccountResponse)(nil),            // 86: music.central.v1.GetUserAccountResponse
-	(*CreateUserRequest)(nil),                 // 87: music.central.v1.CreateUserRequest
-	(*CreateUserResponse)(nil),                // 88: music.central.v1.CreateUserResponse
-	(*UpdateUserRequest)(nil),                 // 89: music.central.v1.UpdateUserRequest
-	(*UpdateUserResponse)(nil),                // 90: music.central.v1.UpdateUserResponse
-	(*DeleteUserPictureRequest)(nil),          // 91: music.central.v1.DeleteUserPictureRequest
-	(*DeleteUserPictureResponse)(nil),         // 92: music.central.v1.DeleteUserPictureResponse
-	(*LiftLoginBlockRequest)(nil),             // 93: music.central.v1.LiftLoginBlockRequest
-	(*LiftLoginBlockResponse)(nil),            // 94: music.central.v1.LiftLoginBlockResponse
-	(*DeleteUserReviewRequest)(nil),           // 95: music.central.v1.DeleteUserReviewRequest
-	(*DeleteUserReviewResponse)(nil),          // 96: music.central.v1.DeleteUserReviewResponse
-	(*GetIngestStatusRequest)(nil),            // 97: music.central.v1.GetIngestStatusRequest
-	(*GetIngestStatusResponse)(nil),           // 98: music.central.v1.GetIngestStatusResponse
-	(*ListScrapeJobsRequest)(nil),             // 99: music.central.v1.ListScrapeJobsRequest
-	(*ListScrapeJobsResponse)(nil),            // 100: music.central.v1.ListScrapeJobsResponse
-	(*timestamppb.Timestamp)(nil),             // 101: google.protobuf.Timestamp
-	(*ReleaseSummary)(nil),                    // 102: music.central.v1.ReleaseSummary
-	(ReleaseType)(0),                          // 103: music.central.v1.ReleaseType
-	(*date.Date)(nil),                         // 104: google.type.Date
-	(*MusicBrainzReference)(nil),              // 105: music.central.v1.MusicBrainzReference
-	(*ArtistCredit)(nil),                      // 106: music.central.v1.ArtistCredit
-	(*structpb.Value)(nil),                    // 107: google.protobuf.Value
-	(*Profile)(nil),                           // 108: music.central.v1.Profile
-	(*Release)(nil),                           // 109: music.central.v1.Release
-	(*Link)(nil),                              // 110: music.central.v1.Link
-	(*durationpb.Duration)(nil),               // 111: google.protobuf.Duration
-	(*SourcedText)(nil),                       // 112: music.central.v1.SourcedText
-	(*ReleaseTag)(nil),                        // 113: music.central.v1.ReleaseTag
-	(*Tag)(nil),                               // 114: music.central.v1.Tag
-	(*Artist)(nil),                            // 115: music.central.v1.Artist
-	(*ImageCredit)(nil),                       // 116: music.central.v1.ImageCredit
+	(ArtistField)(0),                          // 4: music.central.v1.ArtistField
+	(*PendingItem)(nil),                       // 5: music.central.v1.PendingItem
+	(*OriginalItem)(nil),                      // 6: music.central.v1.OriginalItem
+	(*RetryAttempt)(nil),                      // 7: music.central.v1.RetryAttempt
+	(*MetadataCandidate)(nil),                 // 8: music.central.v1.MetadataCandidate
+	(*MetadataEdition)(nil),                   // 9: music.central.v1.MetadataEdition
+	(*MetadataArtist)(nil),                    // 10: music.central.v1.MetadataArtist
+	(*FieldDifference)(nil),                   // 11: music.central.v1.FieldDifference
+	(*Cover)(nil),                             // 12: music.central.v1.Cover
+	(*User)(nil),                              // 13: music.central.v1.User
+	(*TopicLag)(nil),                          // 14: music.central.v1.TopicLag
+	(*SourceCount)(nil),                       // 15: music.central.v1.SourceCount
+	(*ScrapeSource)(nil),                      // 16: music.central.v1.ScrapeSource
+	(*ScrapeJob)(nil),                         // 17: music.central.v1.ScrapeJob
+	(*ListPendingItemsRequest)(nil),           // 18: music.central.v1.ListPendingItemsRequest
+	(*ListPendingItemsResponse)(nil),          // 19: music.central.v1.ListPendingItemsResponse
+	(*GetPendingItemRequest)(nil),             // 20: music.central.v1.GetPendingItemRequest
+	(*GetPendingItemResponse)(nil),            // 21: music.central.v1.GetPendingItemResponse
+	(*GetPendingFiltersRequest)(nil),          // 22: music.central.v1.GetPendingFiltersRequest
+	(*GetPendingFiltersResponse)(nil),         // 23: music.central.v1.GetPendingFiltersResponse
+	(*ListPendingItemCandidatesRequest)(nil),  // 24: music.central.v1.ListPendingItemCandidatesRequest
+	(*ListPendingItemCandidatesResponse)(nil), // 25: music.central.v1.ListPendingItemCandidatesResponse
+	(*ResolvePendingItemRequest)(nil),         // 26: music.central.v1.ResolvePendingItemRequest
+	(*ResolvePendingItemResponse)(nil),        // 27: music.central.v1.ResolvePendingItemResponse
+	(*RetryPendingItemRequest)(nil),           // 28: music.central.v1.RetryPendingItemRequest
+	(*RetryPendingItemResponse)(nil),          // 29: music.central.v1.RetryPendingItemResponse
+	(*RetryPendingItemsRequest)(nil),          // 30: music.central.v1.RetryPendingItemsRequest
+	(*RetryPendingItemsResponse)(nil),         // 31: music.central.v1.RetryPendingItemsResponse
+	(*DismissPendingItemRequest)(nil),         // 32: music.central.v1.DismissPendingItemRequest
+	(*DismissPendingItemResponse)(nil),        // 33: music.central.v1.DismissPendingItemResponse
+	(*DismissPendingItemsRequest)(nil),        // 34: music.central.v1.DismissPendingItemsRequest
+	(*DismissPendingItemsResponse)(nil),       // 35: music.central.v1.DismissPendingItemsResponse
+	(*RestorePendingItemRequest)(nil),         // 36: music.central.v1.RestorePendingItemRequest
+	(*RestorePendingItemResponse)(nil),        // 37: music.central.v1.RestorePendingItemResponse
+	(*SearchMetadataRequest)(nil),             // 38: music.central.v1.SearchMetadataRequest
+	(*SearchMetadataResponse)(nil),            // 39: music.central.v1.SearchMetadataResponse
+	(*ListReleaseGroupEditionsRequest)(nil),   // 40: music.central.v1.ListReleaseGroupEditionsRequest
+	(*ListReleaseGroupEditionsResponse)(nil),  // 41: music.central.v1.ListReleaseGroupEditionsResponse
+	(*AddReleaseRequest)(nil),                 // 42: music.central.v1.AddReleaseRequest
+	(*AddReleaseResponse)(nil),                // 43: music.central.v1.AddReleaseResponse
+	(*GetMetadataDiffRequest)(nil),            // 44: music.central.v1.GetMetadataDiffRequest
+	(*GetMetadataDiffResponse)(nil),           // 45: music.central.v1.GetMetadataDiffResponse
+	(*ApplyMetadataDiffRequest)(nil),          // 46: music.central.v1.ApplyMetadataDiffRequest
+	(*ApplyMetadataDiffResponse)(nil),         // 47: music.central.v1.ApplyMetadataDiffResponse
+	(*ArtistCreditsEdit)(nil),                 // 48: music.central.v1.ArtistCreditsEdit
+	(*SecondaryTypesEdit)(nil),                // 49: music.central.v1.SecondaryTypesEdit
+	(*LinksEdit)(nil),                         // 50: music.central.v1.LinksEdit
+	(*TrackEdit)(nil),                         // 51: music.central.v1.TrackEdit
+	(*MediumEdit)(nil),                        // 52: music.central.v1.MediumEdit
+	(*MediaEdit)(nil),                         // 53: music.central.v1.MediaEdit
+	(*UpdateReleaseRequest)(nil),              // 54: music.central.v1.UpdateReleaseRequest
+	(*UpdateReleaseResponse)(nil),             // 55: music.central.v1.UpdateReleaseResponse
+	(*DeleteReleaseRequest)(nil),              // 56: music.central.v1.DeleteReleaseRequest
+	(*DeleteReleaseResponse)(nil),             // 57: music.central.v1.DeleteReleaseResponse
+	(*RematchReleaseRequest)(nil),             // 58: music.central.v1.RematchReleaseRequest
+	(*RematchReleaseResponse)(nil),            // 59: music.central.v1.RematchReleaseResponse
+	(*AddReleaseTagRequest)(nil),              // 60: music.central.v1.AddReleaseTagRequest
+	(*AddReleaseTagResponse)(nil),             // 61: music.central.v1.AddReleaseTagResponse
+	(*RemoveReleaseTagRequest)(nil),           // 62: music.central.v1.RemoveReleaseTagRequest
+	(*RemoveReleaseTagResponse)(nil),          // 63: music.central.v1.RemoveReleaseTagResponse
+	(*UpdateTagRequest)(nil),                  // 64: music.central.v1.UpdateTagRequest
+	(*UpdateTagResponse)(nil),                 // 65: music.central.v1.UpdateTagResponse
+	(*DeleteTagRequest)(nil),                  // 66: music.central.v1.DeleteTagRequest
+	(*DeleteTagResponse)(nil),                 // 67: music.central.v1.DeleteTagResponse
+	(*MergeTagRequest)(nil),                   // 68: music.central.v1.MergeTagRequest
+	(*MergeTagResponse)(nil),                  // 69: music.central.v1.MergeTagResponse
+	(*ListCoversRequest)(nil),                 // 70: music.central.v1.ListCoversRequest
+	(*ListCoversResponse)(nil),                // 71: music.central.v1.ListCoversResponse
+	(*AddCoverRequest)(nil),                   // 72: music.central.v1.AddCoverRequest
+	(*AddCoverResponse)(nil),                  // 73: music.central.v1.AddCoverResponse
+	(*ShowCoverRequest)(nil),                  // 74: music.central.v1.ShowCoverRequest
+	(*ShowCoverResponse)(nil),                 // 75: music.central.v1.ShowCoverResponse
+	(*DeleteCoverRequest)(nil),                // 76: music.central.v1.DeleteCoverRequest
+	(*DeleteCoverResponse)(nil),               // 77: music.central.v1.DeleteCoverResponse
+	(*ListArtistEditsRequest)(nil),            // 78: music.central.v1.ListArtistEditsRequest
+	(*ListArtistEditsResponse)(nil),           // 79: music.central.v1.ListArtistEditsResponse
+	(*ResetArtistFieldsRequest)(nil),          // 80: music.central.v1.ResetArtistFieldsRequest
+	(*ResetArtistFieldsResponse)(nil),         // 81: music.central.v1.ResetArtistFieldsResponse
+	(*UpdateArtistRequest)(nil),               // 82: music.central.v1.UpdateArtistRequest
+	(*UpdateArtistResponse)(nil),              // 83: music.central.v1.UpdateArtistResponse
+	(*SetArtistImageRequest)(nil),             // 84: music.central.v1.SetArtistImageRequest
+	(*SetArtistImageResponse)(nil),            // 85: music.central.v1.SetArtistImageResponse
+	(*DeleteArtistImageRequest)(nil),          // 86: music.central.v1.DeleteArtistImageRequest
+	(*DeleteArtistImageResponse)(nil),         // 87: music.central.v1.DeleteArtistImageResponse
+	(*ListUsersRequest)(nil),                  // 88: music.central.v1.ListUsersRequest
+	(*ListUsersResponse)(nil),                 // 89: music.central.v1.ListUsersResponse
+	(*GetUserAccountRequest)(nil),             // 90: music.central.v1.GetUserAccountRequest
+	(*GetUserAccountResponse)(nil),            // 91: music.central.v1.GetUserAccountResponse
+	(*CreateUserRequest)(nil),                 // 92: music.central.v1.CreateUserRequest
+	(*CreateUserResponse)(nil),                // 93: music.central.v1.CreateUserResponse
+	(*UpdateUserRequest)(nil),                 // 94: music.central.v1.UpdateUserRequest
+	(*UpdateUserResponse)(nil),                // 95: music.central.v1.UpdateUserResponse
+	(*DeleteUserPictureRequest)(nil),          // 96: music.central.v1.DeleteUserPictureRequest
+	(*DeleteUserPictureResponse)(nil),         // 97: music.central.v1.DeleteUserPictureResponse
+	(*LiftLoginBlockRequest)(nil),             // 98: music.central.v1.LiftLoginBlockRequest
+	(*LiftLoginBlockResponse)(nil),            // 99: music.central.v1.LiftLoginBlockResponse
+	(*DeleteUserReviewRequest)(nil),           // 100: music.central.v1.DeleteUserReviewRequest
+	(*DeleteUserReviewResponse)(nil),          // 101: music.central.v1.DeleteUserReviewResponse
+	(*GetIngestStatusRequest)(nil),            // 102: music.central.v1.GetIngestStatusRequest
+	(*GetIngestStatusResponse)(nil),           // 103: music.central.v1.GetIngestStatusResponse
+	(*ListScrapeJobsRequest)(nil),             // 104: music.central.v1.ListScrapeJobsRequest
+	(*ListScrapeJobsResponse)(nil),            // 105: music.central.v1.ListScrapeJobsResponse
+	(*timestamppb.Timestamp)(nil),             // 106: google.protobuf.Timestamp
+	(*ReleaseSummary)(nil),                    // 107: music.central.v1.ReleaseSummary
+	(ReleaseType)(0),                          // 108: music.central.v1.ReleaseType
+	(*date.Date)(nil),                         // 109: google.type.Date
+	(*MusicBrainzReference)(nil),              // 110: music.central.v1.MusicBrainzReference
+	(*ArtistCredit)(nil),                      // 111: music.central.v1.ArtistCredit
+	(*structpb.Value)(nil),                    // 112: google.protobuf.Value
+	(*Profile)(nil),                           // 113: music.central.v1.Profile
+	(*Release)(nil),                           // 114: music.central.v1.Release
+	(*Link)(nil),                              // 115: music.central.v1.Link
+	(*durationpb.Duration)(nil),               // 116: google.protobuf.Duration
+	(*SourcedText)(nil),                       // 117: music.central.v1.SourcedText
+	(*ReleaseTag)(nil),                        // 118: music.central.v1.ReleaseTag
+	(*Tag)(nil),                               // 119: music.central.v1.Tag
+	(*Artist)(nil),                            // 120: music.central.v1.Artist
+	(*ImageCredit)(nil),                       // 121: music.central.v1.ImageCredit
 }
 var file_music_central_v1_admin_proto_depIdxs = []int32{
 	0,   // 0: music.central.v1.PendingItem.kind:type_name -> music.central.v1.PendingKind
 	1,   // 1: music.central.v1.PendingItem.status:type_name -> music.central.v1.PendingStatus
-	5,   // 2: music.central.v1.PendingItem.original:type_name -> music.central.v1.OriginalItem
-	101, // 3: music.central.v1.PendingItem.next_retry_at:type_name -> google.protobuf.Timestamp
-	101, // 4: music.central.v1.PendingItem.created_at:type_name -> google.protobuf.Timestamp
-	102, // 5: music.central.v1.PendingItem.release:type_name -> music.central.v1.ReleaseSummary
-	103, // 6: music.central.v1.OriginalItem.type:type_name -> music.central.v1.ReleaseType
-	104, // 7: music.central.v1.OriginalItem.reference_date:type_name -> google.type.Date
-	101, // 8: music.central.v1.RetryAttempt.attempted_at:type_name -> google.protobuf.Timestamp
-	105, // 9: music.central.v1.MetadataCandidate.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
-	106, // 10: music.central.v1.MetadataCandidate.artist_credits:type_name -> music.central.v1.ArtistCredit
-	103, // 11: music.central.v1.MetadataCandidate.type:type_name -> music.central.v1.ReleaseType
-	104, // 12: music.central.v1.MetadataCandidate.release_date:type_name -> google.type.Date
-	104, // 13: music.central.v1.MetadataEdition.date:type_name -> google.type.Date
-	107, // 14: music.central.v1.FieldDifference.stored:type_name -> google.protobuf.Value
-	107, // 15: music.central.v1.FieldDifference.current:type_name -> google.protobuf.Value
+	6,   // 2: music.central.v1.PendingItem.original:type_name -> music.central.v1.OriginalItem
+	106, // 3: music.central.v1.PendingItem.next_retry_at:type_name -> google.protobuf.Timestamp
+	106, // 4: music.central.v1.PendingItem.created_at:type_name -> google.protobuf.Timestamp
+	107, // 5: music.central.v1.PendingItem.release:type_name -> music.central.v1.ReleaseSummary
+	108, // 6: music.central.v1.OriginalItem.type:type_name -> music.central.v1.ReleaseType
+	109, // 7: music.central.v1.OriginalItem.reference_date:type_name -> google.type.Date
+	106, // 8: music.central.v1.RetryAttempt.attempted_at:type_name -> google.protobuf.Timestamp
+	110, // 9: music.central.v1.MetadataCandidate.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
+	111, // 10: music.central.v1.MetadataCandidate.artist_credits:type_name -> music.central.v1.ArtistCredit
+	108, // 11: music.central.v1.MetadataCandidate.type:type_name -> music.central.v1.ReleaseType
+	109, // 12: music.central.v1.MetadataCandidate.release_date:type_name -> google.type.Date
+	109, // 13: music.central.v1.MetadataEdition.date:type_name -> google.type.Date
+	112, // 14: music.central.v1.FieldDifference.stored:type_name -> google.protobuf.Value
+	112, // 15: music.central.v1.FieldDifference.current:type_name -> google.protobuf.Value
 	2,   // 16: music.central.v1.Cover.source:type_name -> music.central.v1.CoverSource
-	101, // 17: music.central.v1.Cover.created_at:type_name -> google.protobuf.Timestamp
-	108, // 18: music.central.v1.User.profile:type_name -> music.central.v1.Profile
-	101, // 19: music.central.v1.User.created_at:type_name -> google.protobuf.Timestamp
-	101, // 20: music.central.v1.User.login_blocked_until:type_name -> google.protobuf.Timestamp
+	106, // 17: music.central.v1.Cover.created_at:type_name -> google.protobuf.Timestamp
+	113, // 18: music.central.v1.User.profile:type_name -> music.central.v1.Profile
+	106, // 19: music.central.v1.User.created_at:type_name -> google.protobuf.Timestamp
+	106, // 20: music.central.v1.User.login_blocked_until:type_name -> google.protobuf.Timestamp
 	3,   // 21: music.central.v1.ScrapeJob.status:type_name -> music.central.v1.ScrapeJobStatus
-	15,  // 22: music.central.v1.ScrapeJob.sources:type_name -> music.central.v1.ScrapeSource
-	101, // 23: music.central.v1.ScrapeJob.started_at:type_name -> google.protobuf.Timestamp
-	101, // 24: music.central.v1.ScrapeJob.finished_at:type_name -> google.protobuf.Timestamp
+	16,  // 22: music.central.v1.ScrapeJob.sources:type_name -> music.central.v1.ScrapeSource
+	106, // 23: music.central.v1.ScrapeJob.started_at:type_name -> google.protobuf.Timestamp
+	106, // 24: music.central.v1.ScrapeJob.finished_at:type_name -> google.protobuf.Timestamp
 	0,   // 25: music.central.v1.ListPendingItemsRequest.kinds:type_name -> music.central.v1.PendingKind
 	1,   // 26: music.central.v1.ListPendingItemsRequest.statuses:type_name -> music.central.v1.PendingStatus
-	104, // 27: music.central.v1.ListPendingItemsRequest.created_from:type_name -> google.type.Date
-	104, // 28: music.central.v1.ListPendingItemsRequest.created_to:type_name -> google.type.Date
-	4,   // 29: music.central.v1.ListPendingItemsResponse.items:type_name -> music.central.v1.PendingItem
-	4,   // 30: music.central.v1.GetPendingItemResponse.item:type_name -> music.central.v1.PendingItem
-	6,   // 31: music.central.v1.GetPendingItemResponse.attempts:type_name -> music.central.v1.RetryAttempt
-	7,   // 32: music.central.v1.GetPendingItemResponse.candidates:type_name -> music.central.v1.MetadataCandidate
-	7,   // 33: music.central.v1.ListPendingItemCandidatesResponse.candidates:type_name -> music.central.v1.MetadataCandidate
-	105, // 34: music.central.v1.ResolvePendingItemRequest.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
-	109, // 35: music.central.v1.ResolvePendingItemResponse.release:type_name -> music.central.v1.Release
-	4,   // 36: music.central.v1.RetryPendingItemResponse.item:type_name -> music.central.v1.PendingItem
-	4,   // 37: music.central.v1.RestorePendingItemResponse.item:type_name -> music.central.v1.PendingItem
-	7,   // 38: music.central.v1.SearchMetadataResponse.releases:type_name -> music.central.v1.MetadataCandidate
-	9,   // 39: music.central.v1.SearchMetadataResponse.artists:type_name -> music.central.v1.MetadataArtist
-	8,   // 40: music.central.v1.ListReleaseGroupEditionsResponse.editions:type_name -> music.central.v1.MetadataEdition
-	105, // 41: music.central.v1.AddReleaseRequest.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
-	109, // 42: music.central.v1.AddReleaseResponse.release:type_name -> music.central.v1.Release
-	10,  // 43: music.central.v1.GetMetadataDiffResponse.differences:type_name -> music.central.v1.FieldDifference
-	109, // 44: music.central.v1.ApplyMetadataDiffResponse.release:type_name -> music.central.v1.Release
-	106, // 45: music.central.v1.ArtistCreditsEdit.values:type_name -> music.central.v1.ArtistCredit
-	110, // 46: music.central.v1.LinksEdit.values:type_name -> music.central.v1.Link
-	111, // 47: music.central.v1.TrackEdit.duration:type_name -> google.protobuf.Duration
-	50,  // 48: music.central.v1.MediumEdit.tracks:type_name -> music.central.v1.TrackEdit
-	51,  // 49: music.central.v1.MediaEdit.values:type_name -> music.central.v1.MediumEdit
-	47,  // 50: music.central.v1.UpdateReleaseRequest.artist_credits:type_name -> music.central.v1.ArtistCreditsEdit
-	103, // 51: music.central.v1.UpdateReleaseRequest.type:type_name -> music.central.v1.ReleaseType
-	48,  // 52: music.central.v1.UpdateReleaseRequest.secondary_types:type_name -> music.central.v1.SecondaryTypesEdit
-	104, // 53: music.central.v1.UpdateReleaseRequest.release_date:type_name -> google.type.Date
-	104, // 54: music.central.v1.UpdateReleaseRequest.first_release_date:type_name -> google.type.Date
-	49,  // 55: music.central.v1.UpdateReleaseRequest.links:type_name -> music.central.v1.LinksEdit
-	112, // 56: music.central.v1.UpdateReleaseRequest.description:type_name -> music.central.v1.SourcedText
-	111, // 57: music.central.v1.UpdateReleaseRequest.duration:type_name -> google.protobuf.Duration
-	52,  // 58: music.central.v1.UpdateReleaseRequest.media:type_name -> music.central.v1.MediaEdit
-	109, // 59: music.central.v1.UpdateReleaseResponse.release:type_name -> music.central.v1.Release
-	105, // 60: music.central.v1.RematchReleaseRequest.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
-	109, // 61: music.central.v1.RematchReleaseResponse.release:type_name -> music.central.v1.Release
-	113, // 62: music.central.v1.AddReleaseTagResponse.tag:type_name -> music.central.v1.ReleaseTag
-	114, // 63: music.central.v1.UpdateTagResponse.tag:type_name -> music.central.v1.Tag
-	114, // 64: music.central.v1.MergeTagResponse.tag:type_name -> music.central.v1.Tag
-	11,  // 65: music.central.v1.ListCoversResponse.covers:type_name -> music.central.v1.Cover
-	11,  // 66: music.central.v1.AddCoverResponse.cover:type_name -> music.central.v1.Cover
-	11,  // 67: music.central.v1.ShowCoverResponse.cover:type_name -> music.central.v1.Cover
-	112, // 68: music.central.v1.UpdateArtistRequest.bio:type_name -> music.central.v1.SourcedText
-	115, // 69: music.central.v1.UpdateArtistResponse.artist:type_name -> music.central.v1.Artist
-	116, // 70: music.central.v1.SetArtistImageRequest.credit:type_name -> music.central.v1.ImageCredit
-	115, // 71: music.central.v1.SetArtistImageResponse.artist:type_name -> music.central.v1.Artist
-	12,  // 72: music.central.v1.ListUsersResponse.users:type_name -> music.central.v1.User
-	12,  // 73: music.central.v1.GetUserAccountResponse.user:type_name -> music.central.v1.User
-	12,  // 74: music.central.v1.CreateUserResponse.user:type_name -> music.central.v1.User
-	12,  // 75: music.central.v1.UpdateUserResponse.user:type_name -> music.central.v1.User
-	13,  // 76: music.central.v1.GetIngestStatusResponse.lag:type_name -> music.central.v1.TopicLag
-	14,  // 77: music.central.v1.GetIngestStatusResponse.sources:type_name -> music.central.v1.SourceCount
-	16,  // 78: music.central.v1.ListScrapeJobsResponse.jobs:type_name -> music.central.v1.ScrapeJob
-	17,  // 79: music.central.v1.AdminService.ListPendingItems:input_type -> music.central.v1.ListPendingItemsRequest
-	19,  // 80: music.central.v1.AdminService.GetPendingItem:input_type -> music.central.v1.GetPendingItemRequest
-	21,  // 81: music.central.v1.AdminService.GetPendingFilters:input_type -> music.central.v1.GetPendingFiltersRequest
-	23,  // 82: music.central.v1.AdminService.ListPendingItemCandidates:input_type -> music.central.v1.ListPendingItemCandidatesRequest
-	25,  // 83: music.central.v1.AdminService.ResolvePendingItem:input_type -> music.central.v1.ResolvePendingItemRequest
-	27,  // 84: music.central.v1.AdminService.RetryPendingItem:input_type -> music.central.v1.RetryPendingItemRequest
-	29,  // 85: music.central.v1.AdminService.RetryPendingItems:input_type -> music.central.v1.RetryPendingItemsRequest
-	31,  // 86: music.central.v1.AdminService.DismissPendingItem:input_type -> music.central.v1.DismissPendingItemRequest
-	33,  // 87: music.central.v1.AdminService.DismissPendingItems:input_type -> music.central.v1.DismissPendingItemsRequest
-	35,  // 88: music.central.v1.AdminService.RestorePendingItem:input_type -> music.central.v1.RestorePendingItemRequest
-	37,  // 89: music.central.v1.AdminService.SearchMetadata:input_type -> music.central.v1.SearchMetadataRequest
-	39,  // 90: music.central.v1.AdminService.ListReleaseGroupEditions:input_type -> music.central.v1.ListReleaseGroupEditionsRequest
-	41,  // 91: music.central.v1.AdminService.AddRelease:input_type -> music.central.v1.AddReleaseRequest
-	43,  // 92: music.central.v1.AdminService.GetMetadataDiff:input_type -> music.central.v1.GetMetadataDiffRequest
-	45,  // 93: music.central.v1.AdminService.ApplyMetadataDiff:input_type -> music.central.v1.ApplyMetadataDiffRequest
-	53,  // 94: music.central.v1.AdminService.UpdateRelease:input_type -> music.central.v1.UpdateReleaseRequest
-	55,  // 95: music.central.v1.AdminService.DeleteRelease:input_type -> music.central.v1.DeleteReleaseRequest
-	57,  // 96: music.central.v1.AdminService.RematchRelease:input_type -> music.central.v1.RematchReleaseRequest
-	59,  // 97: music.central.v1.AdminService.AddReleaseTag:input_type -> music.central.v1.AddReleaseTagRequest
-	61,  // 98: music.central.v1.AdminService.RemoveReleaseTag:input_type -> music.central.v1.RemoveReleaseTagRequest
-	63,  // 99: music.central.v1.AdminService.UpdateTag:input_type -> music.central.v1.UpdateTagRequest
-	65,  // 100: music.central.v1.AdminService.DeleteTag:input_type -> music.central.v1.DeleteTagRequest
-	67,  // 101: music.central.v1.AdminService.MergeTag:input_type -> music.central.v1.MergeTagRequest
-	69,  // 102: music.central.v1.AdminService.ListCovers:input_type -> music.central.v1.ListCoversRequest
-	71,  // 103: music.central.v1.AdminService.AddCover:input_type -> music.central.v1.AddCoverRequest
-	73,  // 104: music.central.v1.AdminService.ShowCover:input_type -> music.central.v1.ShowCoverRequest
-	75,  // 105: music.central.v1.AdminService.DeleteCover:input_type -> music.central.v1.DeleteCoverRequest
-	77,  // 106: music.central.v1.AdminService.UpdateArtist:input_type -> music.central.v1.UpdateArtistRequest
-	79,  // 107: music.central.v1.AdminService.SetArtistImage:input_type -> music.central.v1.SetArtistImageRequest
-	81,  // 108: music.central.v1.AdminService.DeleteArtistImage:input_type -> music.central.v1.DeleteArtistImageRequest
-	83,  // 109: music.central.v1.AdminService.ListUsers:input_type -> music.central.v1.ListUsersRequest
-	85,  // 110: music.central.v1.AdminService.GetUserAccount:input_type -> music.central.v1.GetUserAccountRequest
-	87,  // 111: music.central.v1.AdminService.CreateUser:input_type -> music.central.v1.CreateUserRequest
-	89,  // 112: music.central.v1.AdminService.UpdateUser:input_type -> music.central.v1.UpdateUserRequest
-	91,  // 113: music.central.v1.AdminService.DeleteUserPicture:input_type -> music.central.v1.DeleteUserPictureRequest
-	93,  // 114: music.central.v1.AdminService.LiftLoginBlock:input_type -> music.central.v1.LiftLoginBlockRequest
-	95,  // 115: music.central.v1.AdminService.DeleteUserReview:input_type -> music.central.v1.DeleteUserReviewRequest
-	97,  // 116: music.central.v1.AdminService.GetIngestStatus:input_type -> music.central.v1.GetIngestStatusRequest
-	99,  // 117: music.central.v1.AdminService.ListScrapeJobs:input_type -> music.central.v1.ListScrapeJobsRequest
-	18,  // 118: music.central.v1.AdminService.ListPendingItems:output_type -> music.central.v1.ListPendingItemsResponse
-	20,  // 119: music.central.v1.AdminService.GetPendingItem:output_type -> music.central.v1.GetPendingItemResponse
-	22,  // 120: music.central.v1.AdminService.GetPendingFilters:output_type -> music.central.v1.GetPendingFiltersResponse
-	24,  // 121: music.central.v1.AdminService.ListPendingItemCandidates:output_type -> music.central.v1.ListPendingItemCandidatesResponse
-	26,  // 122: music.central.v1.AdminService.ResolvePendingItem:output_type -> music.central.v1.ResolvePendingItemResponse
-	28,  // 123: music.central.v1.AdminService.RetryPendingItem:output_type -> music.central.v1.RetryPendingItemResponse
-	30,  // 124: music.central.v1.AdminService.RetryPendingItems:output_type -> music.central.v1.RetryPendingItemsResponse
-	32,  // 125: music.central.v1.AdminService.DismissPendingItem:output_type -> music.central.v1.DismissPendingItemResponse
-	34,  // 126: music.central.v1.AdminService.DismissPendingItems:output_type -> music.central.v1.DismissPendingItemsResponse
-	36,  // 127: music.central.v1.AdminService.RestorePendingItem:output_type -> music.central.v1.RestorePendingItemResponse
-	38,  // 128: music.central.v1.AdminService.SearchMetadata:output_type -> music.central.v1.SearchMetadataResponse
-	40,  // 129: music.central.v1.AdminService.ListReleaseGroupEditions:output_type -> music.central.v1.ListReleaseGroupEditionsResponse
-	42,  // 130: music.central.v1.AdminService.AddRelease:output_type -> music.central.v1.AddReleaseResponse
-	44,  // 131: music.central.v1.AdminService.GetMetadataDiff:output_type -> music.central.v1.GetMetadataDiffResponse
-	46,  // 132: music.central.v1.AdminService.ApplyMetadataDiff:output_type -> music.central.v1.ApplyMetadataDiffResponse
-	54,  // 133: music.central.v1.AdminService.UpdateRelease:output_type -> music.central.v1.UpdateReleaseResponse
-	56,  // 134: music.central.v1.AdminService.DeleteRelease:output_type -> music.central.v1.DeleteReleaseResponse
-	58,  // 135: music.central.v1.AdminService.RematchRelease:output_type -> music.central.v1.RematchReleaseResponse
-	60,  // 136: music.central.v1.AdminService.AddReleaseTag:output_type -> music.central.v1.AddReleaseTagResponse
-	62,  // 137: music.central.v1.AdminService.RemoveReleaseTag:output_type -> music.central.v1.RemoveReleaseTagResponse
-	64,  // 138: music.central.v1.AdminService.UpdateTag:output_type -> music.central.v1.UpdateTagResponse
-	66,  // 139: music.central.v1.AdminService.DeleteTag:output_type -> music.central.v1.DeleteTagResponse
-	68,  // 140: music.central.v1.AdminService.MergeTag:output_type -> music.central.v1.MergeTagResponse
-	70,  // 141: music.central.v1.AdminService.ListCovers:output_type -> music.central.v1.ListCoversResponse
-	72,  // 142: music.central.v1.AdminService.AddCover:output_type -> music.central.v1.AddCoverResponse
-	74,  // 143: music.central.v1.AdminService.ShowCover:output_type -> music.central.v1.ShowCoverResponse
-	76,  // 144: music.central.v1.AdminService.DeleteCover:output_type -> music.central.v1.DeleteCoverResponse
-	78,  // 145: music.central.v1.AdminService.UpdateArtist:output_type -> music.central.v1.UpdateArtistResponse
-	80,  // 146: music.central.v1.AdminService.SetArtistImage:output_type -> music.central.v1.SetArtistImageResponse
-	82,  // 147: music.central.v1.AdminService.DeleteArtistImage:output_type -> music.central.v1.DeleteArtistImageResponse
-	84,  // 148: music.central.v1.AdminService.ListUsers:output_type -> music.central.v1.ListUsersResponse
-	86,  // 149: music.central.v1.AdminService.GetUserAccount:output_type -> music.central.v1.GetUserAccountResponse
-	88,  // 150: music.central.v1.AdminService.CreateUser:output_type -> music.central.v1.CreateUserResponse
-	90,  // 151: music.central.v1.AdminService.UpdateUser:output_type -> music.central.v1.UpdateUserResponse
-	92,  // 152: music.central.v1.AdminService.DeleteUserPicture:output_type -> music.central.v1.DeleteUserPictureResponse
-	94,  // 153: music.central.v1.AdminService.LiftLoginBlock:output_type -> music.central.v1.LiftLoginBlockResponse
-	96,  // 154: music.central.v1.AdminService.DeleteUserReview:output_type -> music.central.v1.DeleteUserReviewResponse
-	98,  // 155: music.central.v1.AdminService.GetIngestStatus:output_type -> music.central.v1.GetIngestStatusResponse
-	100, // 156: music.central.v1.AdminService.ListScrapeJobs:output_type -> music.central.v1.ListScrapeJobsResponse
-	118, // [118:157] is the sub-list for method output_type
-	79,  // [79:118] is the sub-list for method input_type
-	79,  // [79:79] is the sub-list for extension type_name
-	79,  // [79:79] is the sub-list for extension extendee
-	0,   // [0:79] is the sub-list for field type_name
+	109, // 27: music.central.v1.ListPendingItemsRequest.created_from:type_name -> google.type.Date
+	109, // 28: music.central.v1.ListPendingItemsRequest.created_to:type_name -> google.type.Date
+	5,   // 29: music.central.v1.ListPendingItemsResponse.items:type_name -> music.central.v1.PendingItem
+	5,   // 30: music.central.v1.GetPendingItemResponse.item:type_name -> music.central.v1.PendingItem
+	7,   // 31: music.central.v1.GetPendingItemResponse.attempts:type_name -> music.central.v1.RetryAttempt
+	8,   // 32: music.central.v1.GetPendingItemResponse.candidates:type_name -> music.central.v1.MetadataCandidate
+	8,   // 33: music.central.v1.ListPendingItemCandidatesResponse.candidates:type_name -> music.central.v1.MetadataCandidate
+	110, // 34: music.central.v1.ResolvePendingItemRequest.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
+	114, // 35: music.central.v1.ResolvePendingItemResponse.release:type_name -> music.central.v1.Release
+	5,   // 36: music.central.v1.RetryPendingItemResponse.item:type_name -> music.central.v1.PendingItem
+	5,   // 37: music.central.v1.RestorePendingItemResponse.item:type_name -> music.central.v1.PendingItem
+	8,   // 38: music.central.v1.SearchMetadataResponse.releases:type_name -> music.central.v1.MetadataCandidate
+	10,  // 39: music.central.v1.SearchMetadataResponse.artists:type_name -> music.central.v1.MetadataArtist
+	9,   // 40: music.central.v1.ListReleaseGroupEditionsResponse.editions:type_name -> music.central.v1.MetadataEdition
+	110, // 41: music.central.v1.AddReleaseRequest.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
+	114, // 42: music.central.v1.AddReleaseResponse.release:type_name -> music.central.v1.Release
+	11,  // 43: music.central.v1.GetMetadataDiffResponse.differences:type_name -> music.central.v1.FieldDifference
+	114, // 44: music.central.v1.ApplyMetadataDiffResponse.release:type_name -> music.central.v1.Release
+	111, // 45: music.central.v1.ArtistCreditsEdit.values:type_name -> music.central.v1.ArtistCredit
+	115, // 46: music.central.v1.LinksEdit.values:type_name -> music.central.v1.Link
+	116, // 47: music.central.v1.TrackEdit.duration:type_name -> google.protobuf.Duration
+	51,  // 48: music.central.v1.MediumEdit.tracks:type_name -> music.central.v1.TrackEdit
+	52,  // 49: music.central.v1.MediaEdit.values:type_name -> music.central.v1.MediumEdit
+	48,  // 50: music.central.v1.UpdateReleaseRequest.artist_credits:type_name -> music.central.v1.ArtistCreditsEdit
+	108, // 51: music.central.v1.UpdateReleaseRequest.type:type_name -> music.central.v1.ReleaseType
+	49,  // 52: music.central.v1.UpdateReleaseRequest.secondary_types:type_name -> music.central.v1.SecondaryTypesEdit
+	109, // 53: music.central.v1.UpdateReleaseRequest.release_date:type_name -> google.type.Date
+	109, // 54: music.central.v1.UpdateReleaseRequest.first_release_date:type_name -> google.type.Date
+	50,  // 55: music.central.v1.UpdateReleaseRequest.links:type_name -> music.central.v1.LinksEdit
+	117, // 56: music.central.v1.UpdateReleaseRequest.description:type_name -> music.central.v1.SourcedText
+	116, // 57: music.central.v1.UpdateReleaseRequest.duration:type_name -> google.protobuf.Duration
+	53,  // 58: music.central.v1.UpdateReleaseRequest.media:type_name -> music.central.v1.MediaEdit
+	114, // 59: music.central.v1.UpdateReleaseResponse.release:type_name -> music.central.v1.Release
+	110, // 60: music.central.v1.RematchReleaseRequest.musicbrainz:type_name -> music.central.v1.MusicBrainzReference
+	114, // 61: music.central.v1.RematchReleaseResponse.release:type_name -> music.central.v1.Release
+	118, // 62: music.central.v1.AddReleaseTagResponse.tag:type_name -> music.central.v1.ReleaseTag
+	119, // 63: music.central.v1.UpdateTagResponse.tag:type_name -> music.central.v1.Tag
+	119, // 64: music.central.v1.MergeTagResponse.tag:type_name -> music.central.v1.Tag
+	12,  // 65: music.central.v1.ListCoversResponse.covers:type_name -> music.central.v1.Cover
+	12,  // 66: music.central.v1.AddCoverResponse.cover:type_name -> music.central.v1.Cover
+	12,  // 67: music.central.v1.ShowCoverResponse.cover:type_name -> music.central.v1.Cover
+	4,   // 68: music.central.v1.ListArtistEditsResponse.fields:type_name -> music.central.v1.ArtistField
+	4,   // 69: music.central.v1.ResetArtistFieldsRequest.fields:type_name -> music.central.v1.ArtistField
+	120, // 70: music.central.v1.ResetArtistFieldsResponse.artist:type_name -> music.central.v1.Artist
+	117, // 71: music.central.v1.UpdateArtistRequest.bio:type_name -> music.central.v1.SourcedText
+	120, // 72: music.central.v1.UpdateArtistResponse.artist:type_name -> music.central.v1.Artist
+	121, // 73: music.central.v1.SetArtistImageRequest.credit:type_name -> music.central.v1.ImageCredit
+	120, // 74: music.central.v1.SetArtistImageResponse.artist:type_name -> music.central.v1.Artist
+	13,  // 75: music.central.v1.ListUsersResponse.users:type_name -> music.central.v1.User
+	13,  // 76: music.central.v1.GetUserAccountResponse.user:type_name -> music.central.v1.User
+	13,  // 77: music.central.v1.CreateUserResponse.user:type_name -> music.central.v1.User
+	13,  // 78: music.central.v1.UpdateUserResponse.user:type_name -> music.central.v1.User
+	14,  // 79: music.central.v1.GetIngestStatusResponse.lag:type_name -> music.central.v1.TopicLag
+	15,  // 80: music.central.v1.GetIngestStatusResponse.sources:type_name -> music.central.v1.SourceCount
+	17,  // 81: music.central.v1.ListScrapeJobsResponse.jobs:type_name -> music.central.v1.ScrapeJob
+	18,  // 82: music.central.v1.AdminService.ListPendingItems:input_type -> music.central.v1.ListPendingItemsRequest
+	20,  // 83: music.central.v1.AdminService.GetPendingItem:input_type -> music.central.v1.GetPendingItemRequest
+	22,  // 84: music.central.v1.AdminService.GetPendingFilters:input_type -> music.central.v1.GetPendingFiltersRequest
+	24,  // 85: music.central.v1.AdminService.ListPendingItemCandidates:input_type -> music.central.v1.ListPendingItemCandidatesRequest
+	26,  // 86: music.central.v1.AdminService.ResolvePendingItem:input_type -> music.central.v1.ResolvePendingItemRequest
+	28,  // 87: music.central.v1.AdminService.RetryPendingItem:input_type -> music.central.v1.RetryPendingItemRequest
+	30,  // 88: music.central.v1.AdminService.RetryPendingItems:input_type -> music.central.v1.RetryPendingItemsRequest
+	32,  // 89: music.central.v1.AdminService.DismissPendingItem:input_type -> music.central.v1.DismissPendingItemRequest
+	34,  // 90: music.central.v1.AdminService.DismissPendingItems:input_type -> music.central.v1.DismissPendingItemsRequest
+	36,  // 91: music.central.v1.AdminService.RestorePendingItem:input_type -> music.central.v1.RestorePendingItemRequest
+	38,  // 92: music.central.v1.AdminService.SearchMetadata:input_type -> music.central.v1.SearchMetadataRequest
+	40,  // 93: music.central.v1.AdminService.ListReleaseGroupEditions:input_type -> music.central.v1.ListReleaseGroupEditionsRequest
+	42,  // 94: music.central.v1.AdminService.AddRelease:input_type -> music.central.v1.AddReleaseRequest
+	44,  // 95: music.central.v1.AdminService.GetMetadataDiff:input_type -> music.central.v1.GetMetadataDiffRequest
+	46,  // 96: music.central.v1.AdminService.ApplyMetadataDiff:input_type -> music.central.v1.ApplyMetadataDiffRequest
+	54,  // 97: music.central.v1.AdminService.UpdateRelease:input_type -> music.central.v1.UpdateReleaseRequest
+	56,  // 98: music.central.v1.AdminService.DeleteRelease:input_type -> music.central.v1.DeleteReleaseRequest
+	58,  // 99: music.central.v1.AdminService.RematchRelease:input_type -> music.central.v1.RematchReleaseRequest
+	60,  // 100: music.central.v1.AdminService.AddReleaseTag:input_type -> music.central.v1.AddReleaseTagRequest
+	62,  // 101: music.central.v1.AdminService.RemoveReleaseTag:input_type -> music.central.v1.RemoveReleaseTagRequest
+	64,  // 102: music.central.v1.AdminService.UpdateTag:input_type -> music.central.v1.UpdateTagRequest
+	66,  // 103: music.central.v1.AdminService.DeleteTag:input_type -> music.central.v1.DeleteTagRequest
+	68,  // 104: music.central.v1.AdminService.MergeTag:input_type -> music.central.v1.MergeTagRequest
+	70,  // 105: music.central.v1.AdminService.ListCovers:input_type -> music.central.v1.ListCoversRequest
+	72,  // 106: music.central.v1.AdminService.AddCover:input_type -> music.central.v1.AddCoverRequest
+	74,  // 107: music.central.v1.AdminService.ShowCover:input_type -> music.central.v1.ShowCoverRequest
+	76,  // 108: music.central.v1.AdminService.DeleteCover:input_type -> music.central.v1.DeleteCoverRequest
+	82,  // 109: music.central.v1.AdminService.UpdateArtist:input_type -> music.central.v1.UpdateArtistRequest
+	84,  // 110: music.central.v1.AdminService.SetArtistImage:input_type -> music.central.v1.SetArtistImageRequest
+	86,  // 111: music.central.v1.AdminService.DeleteArtistImage:input_type -> music.central.v1.DeleteArtistImageRequest
+	78,  // 112: music.central.v1.AdminService.ListArtistEdits:input_type -> music.central.v1.ListArtistEditsRequest
+	80,  // 113: music.central.v1.AdminService.ResetArtistFields:input_type -> music.central.v1.ResetArtistFieldsRequest
+	88,  // 114: music.central.v1.AdminService.ListUsers:input_type -> music.central.v1.ListUsersRequest
+	90,  // 115: music.central.v1.AdminService.GetUserAccount:input_type -> music.central.v1.GetUserAccountRequest
+	92,  // 116: music.central.v1.AdminService.CreateUser:input_type -> music.central.v1.CreateUserRequest
+	94,  // 117: music.central.v1.AdminService.UpdateUser:input_type -> music.central.v1.UpdateUserRequest
+	96,  // 118: music.central.v1.AdminService.DeleteUserPicture:input_type -> music.central.v1.DeleteUserPictureRequest
+	98,  // 119: music.central.v1.AdminService.LiftLoginBlock:input_type -> music.central.v1.LiftLoginBlockRequest
+	100, // 120: music.central.v1.AdminService.DeleteUserReview:input_type -> music.central.v1.DeleteUserReviewRequest
+	102, // 121: music.central.v1.AdminService.GetIngestStatus:input_type -> music.central.v1.GetIngestStatusRequest
+	104, // 122: music.central.v1.AdminService.ListScrapeJobs:input_type -> music.central.v1.ListScrapeJobsRequest
+	19,  // 123: music.central.v1.AdminService.ListPendingItems:output_type -> music.central.v1.ListPendingItemsResponse
+	21,  // 124: music.central.v1.AdminService.GetPendingItem:output_type -> music.central.v1.GetPendingItemResponse
+	23,  // 125: music.central.v1.AdminService.GetPendingFilters:output_type -> music.central.v1.GetPendingFiltersResponse
+	25,  // 126: music.central.v1.AdminService.ListPendingItemCandidates:output_type -> music.central.v1.ListPendingItemCandidatesResponse
+	27,  // 127: music.central.v1.AdminService.ResolvePendingItem:output_type -> music.central.v1.ResolvePendingItemResponse
+	29,  // 128: music.central.v1.AdminService.RetryPendingItem:output_type -> music.central.v1.RetryPendingItemResponse
+	31,  // 129: music.central.v1.AdminService.RetryPendingItems:output_type -> music.central.v1.RetryPendingItemsResponse
+	33,  // 130: music.central.v1.AdminService.DismissPendingItem:output_type -> music.central.v1.DismissPendingItemResponse
+	35,  // 131: music.central.v1.AdminService.DismissPendingItems:output_type -> music.central.v1.DismissPendingItemsResponse
+	37,  // 132: music.central.v1.AdminService.RestorePendingItem:output_type -> music.central.v1.RestorePendingItemResponse
+	39,  // 133: music.central.v1.AdminService.SearchMetadata:output_type -> music.central.v1.SearchMetadataResponse
+	41,  // 134: music.central.v1.AdminService.ListReleaseGroupEditions:output_type -> music.central.v1.ListReleaseGroupEditionsResponse
+	43,  // 135: music.central.v1.AdminService.AddRelease:output_type -> music.central.v1.AddReleaseResponse
+	45,  // 136: music.central.v1.AdminService.GetMetadataDiff:output_type -> music.central.v1.GetMetadataDiffResponse
+	47,  // 137: music.central.v1.AdminService.ApplyMetadataDiff:output_type -> music.central.v1.ApplyMetadataDiffResponse
+	55,  // 138: music.central.v1.AdminService.UpdateRelease:output_type -> music.central.v1.UpdateReleaseResponse
+	57,  // 139: music.central.v1.AdminService.DeleteRelease:output_type -> music.central.v1.DeleteReleaseResponse
+	59,  // 140: music.central.v1.AdminService.RematchRelease:output_type -> music.central.v1.RematchReleaseResponse
+	61,  // 141: music.central.v1.AdminService.AddReleaseTag:output_type -> music.central.v1.AddReleaseTagResponse
+	63,  // 142: music.central.v1.AdminService.RemoveReleaseTag:output_type -> music.central.v1.RemoveReleaseTagResponse
+	65,  // 143: music.central.v1.AdminService.UpdateTag:output_type -> music.central.v1.UpdateTagResponse
+	67,  // 144: music.central.v1.AdminService.DeleteTag:output_type -> music.central.v1.DeleteTagResponse
+	69,  // 145: music.central.v1.AdminService.MergeTag:output_type -> music.central.v1.MergeTagResponse
+	71,  // 146: music.central.v1.AdminService.ListCovers:output_type -> music.central.v1.ListCoversResponse
+	73,  // 147: music.central.v1.AdminService.AddCover:output_type -> music.central.v1.AddCoverResponse
+	75,  // 148: music.central.v1.AdminService.ShowCover:output_type -> music.central.v1.ShowCoverResponse
+	77,  // 149: music.central.v1.AdminService.DeleteCover:output_type -> music.central.v1.DeleteCoverResponse
+	83,  // 150: music.central.v1.AdminService.UpdateArtist:output_type -> music.central.v1.UpdateArtistResponse
+	85,  // 151: music.central.v1.AdminService.SetArtistImage:output_type -> music.central.v1.SetArtistImageResponse
+	87,  // 152: music.central.v1.AdminService.DeleteArtistImage:output_type -> music.central.v1.DeleteArtistImageResponse
+	79,  // 153: music.central.v1.AdminService.ListArtistEdits:output_type -> music.central.v1.ListArtistEditsResponse
+	81,  // 154: music.central.v1.AdminService.ResetArtistFields:output_type -> music.central.v1.ResetArtistFieldsResponse
+	89,  // 155: music.central.v1.AdminService.ListUsers:output_type -> music.central.v1.ListUsersResponse
+	91,  // 156: music.central.v1.AdminService.GetUserAccount:output_type -> music.central.v1.GetUserAccountResponse
+	93,  // 157: music.central.v1.AdminService.CreateUser:output_type -> music.central.v1.CreateUserResponse
+	95,  // 158: music.central.v1.AdminService.UpdateUser:output_type -> music.central.v1.UpdateUserResponse
+	97,  // 159: music.central.v1.AdminService.DeleteUserPicture:output_type -> music.central.v1.DeleteUserPictureResponse
+	99,  // 160: music.central.v1.AdminService.LiftLoginBlock:output_type -> music.central.v1.LiftLoginBlockResponse
+	101, // 161: music.central.v1.AdminService.DeleteUserReview:output_type -> music.central.v1.DeleteUserReviewResponse
+	103, // 162: music.central.v1.AdminService.GetIngestStatus:output_type -> music.central.v1.GetIngestStatusResponse
+	105, // 163: music.central.v1.AdminService.ListScrapeJobs:output_type -> music.central.v1.ListScrapeJobsResponse
+	123, // [123:164] is the sub-list for method output_type
+	82,  // [82:123] is the sub-list for method input_type
+	82,  // [82:82] is the sub-list for extension type_name
+	82,  // [82:82] is the sub-list for extension extendee
+	0,   // [0:82] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_admin_proto_init() }
@@ -6216,19 +6484,19 @@ func file_music_central_v1_admin_proto_init() {
 		(*AddCoverRequest_UploadId)(nil),
 		(*AddCoverRequest_Url)(nil),
 	}
-	file_music_central_v1_admin_proto_msgTypes[73].OneofWrappers = []any{}
-	file_music_central_v1_admin_proto_msgTypes[75].OneofWrappers = []any{
+	file_music_central_v1_admin_proto_msgTypes[77].OneofWrappers = []any{}
+	file_music_central_v1_admin_proto_msgTypes[79].OneofWrappers = []any{
 		(*SetArtistImageRequest_UploadId)(nil),
 		(*SetArtistImageRequest_Url)(nil),
 	}
-	file_music_central_v1_admin_proto_msgTypes[85].OneofWrappers = []any{}
+	file_music_central_v1_admin_proto_msgTypes[89].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_admin_proto_rawDesc), len(file_music_central_v1_admin_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   97,
+			NumEnums:      5,
+			NumMessages:   101,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
