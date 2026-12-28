@@ -5925,6 +5925,13 @@
         "average_score": {
           "type": "number",
           "format": "double"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ReleaseTag"
+          }
         }
       }
     },

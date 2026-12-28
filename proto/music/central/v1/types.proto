@@ -79,6 +79,7 @@ message ReleaseSummary {
   string edition_note = 7;
   string cover_url = 8;
   optional double average_score = 9;
+  repeated ReleaseTag tags = 10;
 }
 
 message ReleaseStats {

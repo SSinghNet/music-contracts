@@ -565,6 +565,7 @@ type ReleaseSummary struct {
 	EditionNote    string                 `protobuf:"bytes,7,opt,name=edition_note,json=editionNote,proto3" json:"edition_note,omitempty"`
 	CoverUrl       string                 `protobuf:"bytes,8,opt,name=cover_url,json=coverUrl,proto3" json:"cover_url,omitempty"`
 	AverageScore   *float64               `protobuf:"fixed64,9,opt,name=average_score,json=averageScore,proto3,oneof" json:"average_score,omitempty"`
+	Tags           []*ReleaseTag          `protobuf:"bytes,10,rep,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -660,6 +661,13 @@ func (x *ReleaseSummary) GetAverageScore() float64 {
 		return *x.AverageScore
 	}
 	return 0
+}
+
+func (x *ReleaseSummary) GetTags() []*ReleaseTag {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
 }
 
 type ReleaseStats struct {
@@ -1841,7 +1849,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x05media\x18\x10 \x03(\v2\x18.music.central.v1.MediumR\x05media\x12G\n" +
 	"\x0eother_editions\x18\x11 \x03(\v2 .music.central.v1.ReleaseSummaryR\rotherEditions\x12H\n" +
 	"\vmusicbrainz\x18\x12 \x01(\v2&.music.central.v1.MusicBrainzReferenceR\vmusicbrainz\x12>\n" +
-	"\tnew_music\x18\x13 \x03(\v2!.music.central.v1.NewMusicMentionR\bnewMusic\"\x8a\x03\n" +
+	"\tnew_music\x18\x13 \x03(\v2!.music.central.v1.NewMusicMentionR\bnewMusic\"\xbc\x03\n" +
 	"\x0eReleaseSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12E\n" +
@@ -1851,7 +1859,9 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x0edisambiguation\x18\x06 \x01(\tR\x0edisambiguation\x12!\n" +
 	"\fedition_note\x18\a \x01(\tR\veditionNote\x12\x1b\n" +
 	"\tcover_url\x18\b \x01(\tR\bcoverUrl\x12(\n" +
-	"\raverage_score\x18\t \x01(\x01H\x00R\faverageScore\x88\x01\x01B\x10\n" +
+	"\raverage_score\x18\t \x01(\x01H\x00R\faverageScore\x88\x01\x01\x120\n" +
+	"\x04tags\x18\n" +
+	" \x03(\v2\x1c.music.central.v1.ReleaseTagR\x04tagsB\x10\n" +
 	"\x0e_average_score\"\xaf\x02\n" +
 	"\fReleaseStats\x12!\n" +
 	"\freview_count\x18\x01 \x01(\x05R\vreviewCount\x12(\n" +
@@ -2033,29 +2043,30 @@ var file_music_central_v1_types_proto_depIdxs = []int32{
 	3,  // 13: music.central.v1.ReleaseSummary.artist_credits:type_name -> music.central.v1.ArtistCredit
 	0,  // 14: music.central.v1.ReleaseSummary.type:type_name -> music.central.v1.ReleaseType
 	22, // 15: music.central.v1.ReleaseSummary.release_date:type_name -> google.type.Date
-	1,  // 16: music.central.v1.ReleaseTag.source:type_name -> music.central.v1.TagSource
-	24, // 17: music.central.v1.NewMusicMention.publish_date:type_name -> google.protobuf.Timestamp
-	12, // 18: music.central.v1.Medium.tracks:type_name -> music.central.v1.Track
-	23, // 19: music.central.v1.Track.duration:type_name -> google.protobuf.Duration
-	3,  // 20: music.central.v1.Track.artist_credits:type_name -> music.central.v1.ArtistCredit
-	22, // 21: music.central.v1.Artist.begin_date:type_name -> google.type.Date
-	22, // 22: music.central.v1.Artist.end_date:type_name -> google.type.Date
-	5,  // 23: music.central.v1.Artist.bio:type_name -> music.central.v1.SourcedText
-	4,  // 24: music.central.v1.Artist.links:type_name -> music.central.v1.Link
-	14, // 25: music.central.v1.Artist.image_credit:type_name -> music.central.v1.ImageCredit
-	18, // 26: music.central.v1.Review.user:type_name -> music.central.v1.UserSummary
-	7,  // 27: music.central.v1.Review.release:type_name -> music.central.v1.ReleaseSummary
-	24, // 28: music.central.v1.Review.created_at:type_name -> google.protobuf.Timestamp
-	24, // 29: music.central.v1.Review.updated_at:type_name -> google.protobuf.Timestamp
-	18, // 30: music.central.v1.List.user:type_name -> music.central.v1.UserSummary
-	24, // 31: music.central.v1.List.created_at:type_name -> google.protobuf.Timestamp
-	24, // 32: music.central.v1.List.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 33: music.central.v1.ListItem.release:type_name -> music.central.v1.ReleaseSummary
-	34, // [34:34] is the sub-list for method output_type
-	34, // [34:34] is the sub-list for method input_type
-	34, // [34:34] is the sub-list for extension type_name
-	34, // [34:34] is the sub-list for extension extendee
-	0,  // [0:34] is the sub-list for field type_name
+	9,  // 16: music.central.v1.ReleaseSummary.tags:type_name -> music.central.v1.ReleaseTag
+	1,  // 17: music.central.v1.ReleaseTag.source:type_name -> music.central.v1.TagSource
+	24, // 18: music.central.v1.NewMusicMention.publish_date:type_name -> google.protobuf.Timestamp
+	12, // 19: music.central.v1.Medium.tracks:type_name -> music.central.v1.Track
+	23, // 20: music.central.v1.Track.duration:type_name -> google.protobuf.Duration
+	3,  // 21: music.central.v1.Track.artist_credits:type_name -> music.central.v1.ArtistCredit
+	22, // 22: music.central.v1.Artist.begin_date:type_name -> google.type.Date
+	22, // 23: music.central.v1.Artist.end_date:type_name -> google.type.Date
+	5,  // 24: music.central.v1.Artist.bio:type_name -> music.central.v1.SourcedText
+	4,  // 25: music.central.v1.Artist.links:type_name -> music.central.v1.Link
+	14, // 26: music.central.v1.Artist.image_credit:type_name -> music.central.v1.ImageCredit
+	18, // 27: music.central.v1.Review.user:type_name -> music.central.v1.UserSummary
+	7,  // 28: music.central.v1.Review.release:type_name -> music.central.v1.ReleaseSummary
+	24, // 29: music.central.v1.Review.created_at:type_name -> google.protobuf.Timestamp
+	24, // 30: music.central.v1.Review.updated_at:type_name -> google.protobuf.Timestamp
+	18, // 31: music.central.v1.List.user:type_name -> music.central.v1.UserSummary
+	24, // 32: music.central.v1.List.created_at:type_name -> google.protobuf.Timestamp
+	24, // 33: music.central.v1.List.updated_at:type_name -> google.protobuf.Timestamp
+	7,  // 34: music.central.v1.ListItem.release:type_name -> music.central.v1.ReleaseSummary
+	35, // [35:35] is the sub-list for method output_type
+	35, // [35:35] is the sub-list for method input_type
+	35, // [35:35] is the sub-list for extension type_name
+	35, // [35:35] is the sub-list for extension extendee
+	0,  // [0:35] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_types_proto_init() }
