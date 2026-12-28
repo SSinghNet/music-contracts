@@ -19,33 +19,36 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AdminService_ListPendingItems_FullMethodName   = "/music.central.v1.AdminService/ListPendingItems"
-	AdminService_GetPendingItem_FullMethodName     = "/music.central.v1.AdminService/GetPendingItem"
-	AdminService_ResolvePendingItem_FullMethodName = "/music.central.v1.AdminService/ResolvePendingItem"
-	AdminService_RetryPendingItem_FullMethodName   = "/music.central.v1.AdminService/RetryPendingItem"
-	AdminService_RetryPendingItems_FullMethodName  = "/music.central.v1.AdminService/RetryPendingItems"
-	AdminService_DismissPendingItem_FullMethodName = "/music.central.v1.AdminService/DismissPendingItem"
-	AdminService_SearchMetadata_FullMethodName     = "/music.central.v1.AdminService/SearchMetadata"
-	AdminService_AddRelease_FullMethodName         = "/music.central.v1.AdminService/AddRelease"
-	AdminService_GetMetadataDiff_FullMethodName    = "/music.central.v1.AdminService/GetMetadataDiff"
-	AdminService_ApplyMetadataDiff_FullMethodName  = "/music.central.v1.AdminService/ApplyMetadataDiff"
-	AdminService_UpdateRelease_FullMethodName      = "/music.central.v1.AdminService/UpdateRelease"
-	AdminService_RematchRelease_FullMethodName     = "/music.central.v1.AdminService/RematchRelease"
-	AdminService_AddReleaseTag_FullMethodName      = "/music.central.v1.AdminService/AddReleaseTag"
-	AdminService_RemoveReleaseTag_FullMethodName   = "/music.central.v1.AdminService/RemoveReleaseTag"
-	AdminService_UpdateTag_FullMethodName          = "/music.central.v1.AdminService/UpdateTag"
-	AdminService_DeleteTag_FullMethodName          = "/music.central.v1.AdminService/DeleteTag"
-	AdminService_MergeTag_FullMethodName           = "/music.central.v1.AdminService/MergeTag"
-	AdminService_ListCovers_FullMethodName         = "/music.central.v1.AdminService/ListCovers"
-	AdminService_AddCover_FullMethodName           = "/music.central.v1.AdminService/AddCover"
-	AdminService_ShowCover_FullMethodName          = "/music.central.v1.AdminService/ShowCover"
-	AdminService_DeleteCover_FullMethodName        = "/music.central.v1.AdminService/DeleteCover"
-	AdminService_ListUsers_FullMethodName          = "/music.central.v1.AdminService/ListUsers"
-	AdminService_CreateUser_FullMethodName         = "/music.central.v1.AdminService/CreateUser"
-	AdminService_UpdateUser_FullMethodName         = "/music.central.v1.AdminService/UpdateUser"
-	AdminService_DeleteUserReview_FullMethodName   = "/music.central.v1.AdminService/DeleteUserReview"
-	AdminService_GetIngestStatus_FullMethodName    = "/music.central.v1.AdminService/GetIngestStatus"
-	AdminService_ListScrapeJobs_FullMethodName     = "/music.central.v1.AdminService/ListScrapeJobs"
+	AdminService_ListPendingItems_FullMethodName          = "/music.central.v1.AdminService/ListPendingItems"
+	AdminService_GetPendingItem_FullMethodName            = "/music.central.v1.AdminService/GetPendingItem"
+	AdminService_GetPendingFilters_FullMethodName         = "/music.central.v1.AdminService/GetPendingFilters"
+	AdminService_ListPendingItemCandidates_FullMethodName = "/music.central.v1.AdminService/ListPendingItemCandidates"
+	AdminService_ResolvePendingItem_FullMethodName        = "/music.central.v1.AdminService/ResolvePendingItem"
+	AdminService_RetryPendingItem_FullMethodName          = "/music.central.v1.AdminService/RetryPendingItem"
+	AdminService_RetryPendingItems_FullMethodName         = "/music.central.v1.AdminService/RetryPendingItems"
+	AdminService_DismissPendingItem_FullMethodName        = "/music.central.v1.AdminService/DismissPendingItem"
+	AdminService_SearchMetadata_FullMethodName            = "/music.central.v1.AdminService/SearchMetadata"
+	AdminService_ListReleaseGroupEditions_FullMethodName  = "/music.central.v1.AdminService/ListReleaseGroupEditions"
+	AdminService_AddRelease_FullMethodName                = "/music.central.v1.AdminService/AddRelease"
+	AdminService_GetMetadataDiff_FullMethodName           = "/music.central.v1.AdminService/GetMetadataDiff"
+	AdminService_ApplyMetadataDiff_FullMethodName         = "/music.central.v1.AdminService/ApplyMetadataDiff"
+	AdminService_UpdateRelease_FullMethodName             = "/music.central.v1.AdminService/UpdateRelease"
+	AdminService_RematchRelease_FullMethodName            = "/music.central.v1.AdminService/RematchRelease"
+	AdminService_AddReleaseTag_FullMethodName             = "/music.central.v1.AdminService/AddReleaseTag"
+	AdminService_RemoveReleaseTag_FullMethodName          = "/music.central.v1.AdminService/RemoveReleaseTag"
+	AdminService_UpdateTag_FullMethodName                 = "/music.central.v1.AdminService/UpdateTag"
+	AdminService_DeleteTag_FullMethodName                 = "/music.central.v1.AdminService/DeleteTag"
+	AdminService_MergeTag_FullMethodName                  = "/music.central.v1.AdminService/MergeTag"
+	AdminService_ListCovers_FullMethodName                = "/music.central.v1.AdminService/ListCovers"
+	AdminService_AddCover_FullMethodName                  = "/music.central.v1.AdminService/AddCover"
+	AdminService_ShowCover_FullMethodName                 = "/music.central.v1.AdminService/ShowCover"
+	AdminService_DeleteCover_FullMethodName               = "/music.central.v1.AdminService/DeleteCover"
+	AdminService_ListUsers_FullMethodName                 = "/music.central.v1.AdminService/ListUsers"
+	AdminService_CreateUser_FullMethodName                = "/music.central.v1.AdminService/CreateUser"
+	AdminService_UpdateUser_FullMethodName                = "/music.central.v1.AdminService/UpdateUser"
+	AdminService_DeleteUserReview_FullMethodName          = "/music.central.v1.AdminService/DeleteUserReview"
+	AdminService_GetIngestStatus_FullMethodName           = "/music.central.v1.AdminService/GetIngestStatus"
+	AdminService_ListScrapeJobs_FullMethodName            = "/music.central.v1.AdminService/ListScrapeJobs"
 )
 
 // AdminServiceClient is the client API for AdminService service.
@@ -54,11 +57,14 @@ const (
 type AdminServiceClient interface {
 	ListPendingItems(ctx context.Context, in *ListPendingItemsRequest, opts ...grpc.CallOption) (*ListPendingItemsResponse, error)
 	GetPendingItem(ctx context.Context, in *GetPendingItemRequest, opts ...grpc.CallOption) (*GetPendingItemResponse, error)
+	GetPendingFilters(ctx context.Context, in *GetPendingFiltersRequest, opts ...grpc.CallOption) (*GetPendingFiltersResponse, error)
+	ListPendingItemCandidates(ctx context.Context, in *ListPendingItemCandidatesRequest, opts ...grpc.CallOption) (*ListPendingItemCandidatesResponse, error)
 	ResolvePendingItem(ctx context.Context, in *ResolvePendingItemRequest, opts ...grpc.CallOption) (*ResolvePendingItemResponse, error)
 	RetryPendingItem(ctx context.Context, in *RetryPendingItemRequest, opts ...grpc.CallOption) (*RetryPendingItemResponse, error)
 	RetryPendingItems(ctx context.Context, in *RetryPendingItemsRequest, opts ...grpc.CallOption) (*RetryPendingItemsResponse, error)
 	DismissPendingItem(ctx context.Context, in *DismissPendingItemRequest, opts ...grpc.CallOption) (*DismissPendingItemResponse, error)
 	SearchMetadata(ctx context.Context, in *SearchMetadataRequest, opts ...grpc.CallOption) (*SearchMetadataResponse, error)
+	ListReleaseGroupEditions(ctx context.Context, in *ListReleaseGroupEditionsRequest, opts ...grpc.CallOption) (*ListReleaseGroupEditionsResponse, error)
 	AddRelease(ctx context.Context, in *AddReleaseRequest, opts ...grpc.CallOption) (*AddReleaseResponse, error)
 	GetMetadataDiff(ctx context.Context, in *GetMetadataDiffRequest, opts ...grpc.CallOption) (*GetMetadataDiffResponse, error)
 	ApplyMetadataDiff(ctx context.Context, in *ApplyMetadataDiffRequest, opts ...grpc.CallOption) (*ApplyMetadataDiffResponse, error)
@@ -109,6 +115,26 @@ func (c *adminServiceClient) GetPendingItem(ctx context.Context, in *GetPendingI
 	return out, nil
 }
 
+func (c *adminServiceClient) GetPendingFilters(ctx context.Context, in *GetPendingFiltersRequest, opts ...grpc.CallOption) (*GetPendingFiltersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetPendingFiltersResponse)
+	err := c.cc.Invoke(ctx, AdminService_GetPendingFilters_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) ListPendingItemCandidates(ctx context.Context, in *ListPendingItemCandidatesRequest, opts ...grpc.CallOption) (*ListPendingItemCandidatesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPendingItemCandidatesResponse)
+	err := c.cc.Invoke(ctx, AdminService_ListPendingItemCandidates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) ResolvePendingItem(ctx context.Context, in *ResolvePendingItemRequest, opts ...grpc.CallOption) (*ResolvePendingItemResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResolvePendingItemResponse)
@@ -153,6 +179,16 @@ func (c *adminServiceClient) SearchMetadata(ctx context.Context, in *SearchMetad
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SearchMetadataResponse)
 	err := c.cc.Invoke(ctx, AdminService_SearchMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) ListReleaseGroupEditions(ctx context.Context, in *ListReleaseGroupEditionsRequest, opts ...grpc.CallOption) (*ListReleaseGroupEditionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListReleaseGroupEditionsResponse)
+	err := c.cc.Invoke(ctx, AdminService_ListReleaseGroupEditions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -365,11 +401,14 @@ func (c *adminServiceClient) ListScrapeJobs(ctx context.Context, in *ListScrapeJ
 type AdminServiceServer interface {
 	ListPendingItems(context.Context, *ListPendingItemsRequest) (*ListPendingItemsResponse, error)
 	GetPendingItem(context.Context, *GetPendingItemRequest) (*GetPendingItemResponse, error)
+	GetPendingFilters(context.Context, *GetPendingFiltersRequest) (*GetPendingFiltersResponse, error)
+	ListPendingItemCandidates(context.Context, *ListPendingItemCandidatesRequest) (*ListPendingItemCandidatesResponse, error)
 	ResolvePendingItem(context.Context, *ResolvePendingItemRequest) (*ResolvePendingItemResponse, error)
 	RetryPendingItem(context.Context, *RetryPendingItemRequest) (*RetryPendingItemResponse, error)
 	RetryPendingItems(context.Context, *RetryPendingItemsRequest) (*RetryPendingItemsResponse, error)
 	DismissPendingItem(context.Context, *DismissPendingItemRequest) (*DismissPendingItemResponse, error)
 	SearchMetadata(context.Context, *SearchMetadataRequest) (*SearchMetadataResponse, error)
+	ListReleaseGroupEditions(context.Context, *ListReleaseGroupEditionsRequest) (*ListReleaseGroupEditionsResponse, error)
 	AddRelease(context.Context, *AddReleaseRequest) (*AddReleaseResponse, error)
 	GetMetadataDiff(context.Context, *GetMetadataDiffRequest) (*GetMetadataDiffResponse, error)
 	ApplyMetadataDiff(context.Context, *ApplyMetadataDiffRequest) (*ApplyMetadataDiffResponse, error)
@@ -406,6 +445,12 @@ func (UnimplementedAdminServiceServer) ListPendingItems(context.Context, *ListPe
 func (UnimplementedAdminServiceServer) GetPendingItem(context.Context, *GetPendingItemRequest) (*GetPendingItemResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPendingItem not implemented")
 }
+func (UnimplementedAdminServiceServer) GetPendingFilters(context.Context, *GetPendingFiltersRequest) (*GetPendingFiltersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPendingFilters not implemented")
+}
+func (UnimplementedAdminServiceServer) ListPendingItemCandidates(context.Context, *ListPendingItemCandidatesRequest) (*ListPendingItemCandidatesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPendingItemCandidates not implemented")
+}
 func (UnimplementedAdminServiceServer) ResolvePendingItem(context.Context, *ResolvePendingItemRequest) (*ResolvePendingItemResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolvePendingItem not implemented")
 }
@@ -420,6 +465,9 @@ func (UnimplementedAdminServiceServer) DismissPendingItem(context.Context, *Dism
 }
 func (UnimplementedAdminServiceServer) SearchMetadata(context.Context, *SearchMetadataRequest) (*SearchMetadataResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchMetadata not implemented")
+}
+func (UnimplementedAdminServiceServer) ListReleaseGroupEditions(context.Context, *ListReleaseGroupEditionsRequest) (*ListReleaseGroupEditionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReleaseGroupEditions not implemented")
 }
 func (UnimplementedAdminServiceServer) AddRelease(context.Context, *AddReleaseRequest) (*AddReleaseResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddRelease not implemented")
@@ -538,6 +586,42 @@ func _AdminService_GetPendingItem_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_GetPendingFilters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPendingFiltersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).GetPendingFilters(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_GetPendingFilters_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).GetPendingFilters(ctx, req.(*GetPendingFiltersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_ListPendingItemCandidates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPendingItemCandidatesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ListPendingItemCandidates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ListPendingItemCandidates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ListPendingItemCandidates(ctx, req.(*ListPendingItemCandidatesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_ResolvePendingItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResolvePendingItemRequest)
 	if err := dec(in); err != nil {
@@ -624,6 +708,24 @@ func _AdminService_SearchMetadata_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminServiceServer).SearchMetadata(ctx, req.(*SearchMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_ListReleaseGroupEditions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReleaseGroupEditionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ListReleaseGroupEditions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ListReleaseGroupEditions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ListReleaseGroupEditions(ctx, req.(*ListReleaseGroupEditionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1004,6 +1106,14 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _AdminService_GetPendingItem_Handler,
 		},
 		{
+			MethodName: "GetPendingFilters",
+			Handler:    _AdminService_GetPendingFilters_Handler,
+		},
+		{
+			MethodName: "ListPendingItemCandidates",
+			Handler:    _AdminService_ListPendingItemCandidates_Handler,
+		},
+		{
 			MethodName: "ResolvePendingItem",
 			Handler:    _AdminService_ResolvePendingItem_Handler,
 		},
@@ -1022,6 +1132,10 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SearchMetadata",
 			Handler:    _AdminService_SearchMetadata_Handler,
+		},
+		{
+			MethodName: "ListReleaseGroupEditions",
+			Handler:    _AdminService_ListReleaseGroupEditions_Handler,
 		},
 		{
 			MethodName: "AddRelease",

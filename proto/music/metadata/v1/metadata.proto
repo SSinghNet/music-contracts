@@ -21,6 +21,10 @@ service MetadataService {
     option (google.api.http) = {get: "/v1/releases/{id}"};
   }
 
+  rpc ListEditions(ListEditionsRequest) returns (ListEditionsResponse) {
+    option (google.api.http) = {get: "/v1/releases/{release_id}/editions"};
+  }
+
   rpc GetTrack(GetTrackRequest) returns (GetTrackResponse) {
     option (google.api.http) = {get: "/v1/tracks/{id}"};
   }
@@ -131,6 +135,17 @@ message Edition {
   repeated Label labels = 6;
   repeated Medium media = 7;
   string disambiguation = 8;
+}
+
+message EditionSummary {
+  string id = 1;
+  string title = 2;
+  string disambiguation = 3;
+  google.type.Date date = 4;
+  string country = 5;
+  string status = 6;
+  string format = 7;
+  int32 track_count = 8;
 }
 
 message Label {
@@ -250,6 +265,14 @@ message GetReleaseRequest {
 
 message GetReleaseResponse {
   Release release = 1;
+}
+
+message ListEditionsRequest {
+  string release_id = 1;
+}
+
+message ListEditionsResponse {
+  repeated EditionSummary editions = 1;
 }
 
 message GetTrackRequest {
