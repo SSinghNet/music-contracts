@@ -18,6 +18,9 @@
       "name": "LibraryService"
     },
     {
+      "name": "SocialService"
+    },
+    {
       "name": "SpotifyService"
     }
   ],
@@ -2045,6 +2048,166 @@
         ]
       }
     },
+    "/v1/me/export": {
+      "get": {
+        "operationId": "SocialService_ExportMyData",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ExportMyDataResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "EXPORT_KIND_UNSPECIFIED",
+              "EXPORT_KIND_REVIEWS",
+              "EXPORT_KIND_LISTENED",
+              "EXPORT_KIND_LISTS"
+            ],
+            "default": "EXPORT_KIND_UNSPECIFIED"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ]
+      }
+    },
+    "/v1/me/feed": {
+      "get": {
+        "operationId": "SocialService_ListFeed",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListFeedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ]
+      }
+    },
+    "/v1/me/following/{user_id}": {
+      "get": {
+        "operationId": "SocialService_GetFollowState",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetFollowStateResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ]
+      },
+      "delete": {
+        "operationId": "SocialService_UnfollowUser",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UnfollowUserResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ]
+      },
+      "put": {
+        "operationId": "SocialService_FollowUser",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/FollowUserResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ]
+      }
+    },
     "/v1/me/listened": {
       "get": {
         "operationId": "LibraryService_ListListened",
@@ -3407,6 +3570,94 @@
         "security": []
       }
     },
+    "/v1/users/{user_id}/followers": {
+      "get": {
+        "operationId": "SocialService_ListFollowers",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListFollowersResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ],
+        "security": []
+      }
+    },
+    "/v1/users/{user_id}/following": {
+      "get": {
+        "operationId": "SocialService_ListFollowing",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListFollowingResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ],
+        "security": []
+      }
+    },
     "/v1/users/{user_id}/lists": {
       "get": {
         "operationId": "LibraryService_ListUserLists",
@@ -3494,9 +3745,65 @@
         ],
         "security": []
       }
+    },
+    "/v1/users/{user_id}/statistics": {
+      "get": {
+        "operationId": "SocialService_GetUserStatistics",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetUserStatisticsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "SocialService"
+        ],
+        "security": []
+      }
     }
   },
   "definitions": {
+    "Activity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "happened_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "review": {
+          "$ref": "#/definitions/Review"
+        },
+        "list": {
+          "$ref": "#/definitions/List"
+        }
+      }
+    },
     "AddCoverBody": {
       "type": "object",
       "properties": {
@@ -3698,6 +4005,22 @@
             "type": "object",
             "$ref": "#/definitions/ArtistCredit"
           }
+        }
+      }
+    },
+    "ArtistStatistics": {
+      "type": "object",
+      "properties": {
+        "artist": {
+          "$ref": "#/definitions/ArtistSummary"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "average_score": {
+          "type": "number",
+          "format": "double"
         }
       }
     },
@@ -3968,6 +4291,30 @@
     "EndSessionResponse": {
       "type": "object"
     },
+    "ExportKind": {
+      "type": "string",
+      "enum": [
+        "EXPORT_KIND_UNSPECIFIED",
+        "EXPORT_KIND_REVIEWS",
+        "EXPORT_KIND_LISTENED",
+        "EXPORT_KIND_LISTS"
+      ],
+      "default": "EXPORT_KIND_UNSPECIFIED"
+    },
+    "ExportMyDataResponse": {
+      "type": "object",
+      "properties": {
+        "file_name": {
+          "type": "string"
+        },
+        "content_type": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      }
+    },
     "FieldDifference": {
       "type": "object",
       "properties": {
@@ -3978,11 +4325,25 @@
         "current": {}
       }
     },
+    "FollowUserResponse": {
+      "type": "object"
+    },
     "GetArtistResponse": {
       "type": "object",
       "properties": {
         "artist": {
           "$ref": "#/definitions/Artist"
+        }
+      }
+    },
+    "GetFollowStateResponse": {
+      "type": "object",
+      "properties": {
+        "following": {
+          "type": "boolean"
+        },
+        "followed_by": {
+          "type": "boolean"
         }
       }
     },
@@ -4159,6 +4520,79 @@
         }
       }
     },
+    "GetUserStatisticsResponse": {
+      "type": "object",
+      "properties": {
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "average_score": {
+          "type": "number",
+          "format": "double"
+        },
+        "artist_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ScoreCount"
+          }
+        },
+        "review_months": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/PeriodCount"
+          }
+        },
+        "release_decades": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/PeriodCount"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/TagStatistics"
+          }
+        },
+        "artists": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ArtistStatistics"
+          }
+        },
+        "highest_reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/Review"
+          }
+        },
+        "lowest_reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/Review"
+          }
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    },
     "ImageCredit": {
       "type": "object",
       "properties": {
@@ -4284,6 +4718,59 @@
             "type": "object",
             "$ref": "#/definitions/Cover"
           }
+        }
+      }
+    },
+    "ListFeedResponse": {
+      "type": "object",
+      "properties": {
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/Activity"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        }
+      }
+    },
+    "ListFollowersResponse": {
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/UserSummary"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ListFollowingResponse": {
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/UserSummary"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -5017,6 +5504,23 @@
       ],
       "default": "PENDING_STATUS_UNSPECIFIED"
     },
+    "PeriodCount": {
+      "type": "object",
+      "properties": {
+        "period": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "average_score": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
     "Profile": {
       "type": "object",
       "properties": {
@@ -5040,6 +5544,14 @@
           "format": "int32"
         },
         "list_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "follower_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "following_count": {
           "type": "integer",
           "format": "int32"
         }
@@ -5405,6 +5917,23 @@
         "updated_at": {
           "type": "string",
           "format": "date-time"
+        }
+      }
+    },
+    "ScoreCount": {
+      "type": "object",
+      "properties": {
+        "lowest_score": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "highest_score": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -5801,6 +6330,22 @@
       ],
       "default": "TAG_SOURCE_UNSPECIFIED"
     },
+    "TagStatistics": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "$ref": "#/definitions/v1.Tag"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "average_score": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
     "Tokens": {
       "type": "object",
       "properties": {
@@ -5874,6 +6419,9 @@
           "type": "string"
         }
       }
+    },
+    "UnfollowUserResponse": {
+      "type": "object"
     },
     "UnmarkListenedResponse": {
       "type": "object"
