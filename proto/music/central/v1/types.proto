@@ -66,6 +66,7 @@ message Release {
   repeated Medium media = 16;
   repeated ReleaseSummary other_editions = 17;
   MusicBrainzReference musicbrainz = 18;
+  repeated NewMusicMention new_music = 19;
 }
 
 message ReleaseSummary {
@@ -93,6 +94,14 @@ message ReleaseTag {
   string id = 1;
   string name = 2;
   TagSource source = 3;
+}
+
+message NewMusicMention {
+  string id = 1;
+  string source = 2;
+  string link = 3;
+  google.protobuf.Timestamp publish_date = 4;
+  string special_label = 5;
 }
 
 message Medium {

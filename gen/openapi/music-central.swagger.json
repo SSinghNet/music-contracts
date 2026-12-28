@@ -5491,6 +5491,27 @@
         }
       }
     },
+    "NewMusicMention": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "publish_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "special_label": {
+          "type": "string"
+        }
+      }
+    },
     "NullValue": {
       "type": "string",
       "enum": [
@@ -5762,6 +5783,13 @@
         },
         "musicbrainz": {
           "$ref": "#/definitions/MusicBrainzReference"
+        },
+        "new_music": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/NewMusicMention"
+          }
         }
       }
     },
