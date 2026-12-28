@@ -25,6 +25,9 @@ const (
 	LibraryService_MarkListened_FullMethodName        = "/music.central.v1.LibraryService/MarkListened"
 	LibraryService_UnmarkListened_FullMethodName      = "/music.central.v1.LibraryService/UnmarkListened"
 	LibraryService_ListListened_FullMethodName        = "/music.central.v1.LibraryService/ListListened"
+	LibraryService_SaveToListen_FullMethodName        = "/music.central.v1.LibraryService/SaveToListen"
+	LibraryService_RemoveToListen_FullMethodName      = "/music.central.v1.LibraryService/RemoveToListen"
+	LibraryService_ListToListen_FullMethodName        = "/music.central.v1.LibraryService/ListToListen"
 	LibraryService_ListMyReleaseStates_FullMethodName = "/music.central.v1.LibraryService/ListMyReleaseStates"
 	LibraryService_ListReleaseReviews_FullMethodName  = "/music.central.v1.LibraryService/ListReleaseReviews"
 	LibraryService_GetUser_FullMethodName             = "/music.central.v1.LibraryService/GetUser"
@@ -54,6 +57,9 @@ type LibraryServiceClient interface {
 	MarkListened(ctx context.Context, in *MarkListenedRequest, opts ...grpc.CallOption) (*MarkListenedResponse, error)
 	UnmarkListened(ctx context.Context, in *UnmarkListenedRequest, opts ...grpc.CallOption) (*UnmarkListenedResponse, error)
 	ListListened(ctx context.Context, in *ListListenedRequest, opts ...grpc.CallOption) (*ListListenedResponse, error)
+	SaveToListen(ctx context.Context, in *SaveToListenRequest, opts ...grpc.CallOption) (*SaveToListenResponse, error)
+	RemoveToListen(ctx context.Context, in *RemoveToListenRequest, opts ...grpc.CallOption) (*RemoveToListenResponse, error)
+	ListToListen(ctx context.Context, in *ListToListenRequest, opts ...grpc.CallOption) (*ListToListenResponse, error)
 	ListMyReleaseStates(ctx context.Context, in *ListMyReleaseStatesRequest, opts ...grpc.CallOption) (*ListMyReleaseStatesResponse, error)
 	ListReleaseReviews(ctx context.Context, in *ListReleaseReviewsRequest, opts ...grpc.CallOption) (*ListReleaseReviewsResponse, error)
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*GetUserResponse, error)
@@ -135,6 +141,36 @@ func (c *libraryServiceClient) ListListened(ctx context.Context, in *ListListene
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListListenedResponse)
 	err := c.cc.Invoke(ctx, LibraryService_ListListened_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) SaveToListen(ctx context.Context, in *SaveToListenRequest, opts ...grpc.CallOption) (*SaveToListenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SaveToListenResponse)
+	err := c.cc.Invoke(ctx, LibraryService_SaveToListen_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) RemoveToListen(ctx context.Context, in *RemoveToListenRequest, opts ...grpc.CallOption) (*RemoveToListenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemoveToListenResponse)
+	err := c.cc.Invoke(ctx, LibraryService_RemoveToListen_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) ListToListen(ctx context.Context, in *ListToListenRequest, opts ...grpc.CallOption) (*ListToListenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListToListenResponse)
+	err := c.cc.Invoke(ctx, LibraryService_ListToListen_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -321,6 +357,9 @@ type LibraryServiceServer interface {
 	MarkListened(context.Context, *MarkListenedRequest) (*MarkListenedResponse, error)
 	UnmarkListened(context.Context, *UnmarkListenedRequest) (*UnmarkListenedResponse, error)
 	ListListened(context.Context, *ListListenedRequest) (*ListListenedResponse, error)
+	SaveToListen(context.Context, *SaveToListenRequest) (*SaveToListenResponse, error)
+	RemoveToListen(context.Context, *RemoveToListenRequest) (*RemoveToListenResponse, error)
+	ListToListen(context.Context, *ListToListenRequest) (*ListToListenResponse, error)
 	ListMyReleaseStates(context.Context, *ListMyReleaseStatesRequest) (*ListMyReleaseStatesResponse, error)
 	ListReleaseReviews(context.Context, *ListReleaseReviewsRequest) (*ListReleaseReviewsResponse, error)
 	GetUser(context.Context, *GetUserRequest) (*GetUserResponse, error)
@@ -365,6 +404,15 @@ func (UnimplementedLibraryServiceServer) UnmarkListened(context.Context, *Unmark
 }
 func (UnimplementedLibraryServiceServer) ListListened(context.Context, *ListListenedRequest) (*ListListenedResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListListened not implemented")
+}
+func (UnimplementedLibraryServiceServer) SaveToListen(context.Context, *SaveToListenRequest) (*SaveToListenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveToListen not implemented")
+}
+func (UnimplementedLibraryServiceServer) RemoveToListen(context.Context, *RemoveToListenRequest) (*RemoveToListenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemoveToListen not implemented")
+}
+func (UnimplementedLibraryServiceServer) ListToListen(context.Context, *ListToListenRequest) (*ListToListenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListToListen not implemented")
 }
 func (UnimplementedLibraryServiceServer) ListMyReleaseStates(context.Context, *ListMyReleaseStatesRequest) (*ListMyReleaseStatesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyReleaseStates not implemented")
@@ -542,6 +590,60 @@ func _LibraryService_ListListened_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LibraryServiceServer).ListListened(ctx, req.(*ListListenedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_SaveToListen_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveToListenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).SaveToListen(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_SaveToListen_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).SaveToListen(ctx, req.(*SaveToListenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_RemoveToListen_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemoveToListenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).RemoveToListen(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_RemoveToListen_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).RemoveToListen(ctx, req.(*RemoveToListenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_ListToListen_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListToListenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).ListToListen(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_ListToListen_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).ListToListen(ctx, req.(*ListToListenRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -882,6 +984,18 @@ var LibraryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListListened",
 			Handler:    _LibraryService_ListListened_Handler,
+		},
+		{
+			MethodName: "SaveToListen",
+			Handler:    _LibraryService_SaveToListen_Handler,
+		},
+		{
+			MethodName: "RemoveToListen",
+			Handler:    _LibraryService_RemoveToListen_Handler,
+		},
+		{
+			MethodName: "ListToListen",
+			Handler:    _LibraryService_ListToListen_Handler,
 		},
 		{
 			MethodName: "ListMyReleaseStates",

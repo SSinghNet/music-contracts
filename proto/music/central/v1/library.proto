@@ -40,6 +40,18 @@ service LibraryService {
     option (google.api.http) = {get: "/v1/me/listened"};
   }
 
+  rpc SaveToListen(SaveToListenRequest) returns (SaveToListenResponse) {
+    option (google.api.http) = {put: "/v1/releases/{release_id}/to-listen"};
+  }
+
+  rpc RemoveToListen(RemoveToListenRequest) returns (RemoveToListenResponse) {
+    option (google.api.http) = {delete: "/v1/releases/{release_id}/to-listen"};
+  }
+
+  rpc ListToListen(ListToListenRequest) returns (ListToListenResponse) {
+    option (google.api.http) = {get: "/v1/me/to-listen"};
+  }
+
   rpc ListMyReleaseStates(ListMyReleaseStatesRequest) returns (ListMyReleaseStatesResponse) {
     option (google.api.http) = {get: "/v1/me/release-states"};
   }
@@ -378,11 +390,40 @@ message ListListenedResponse {
   int32 total_size = 3;
 }
 
+message ToListenRelease {
+  ReleaseSummary release = 1;
+  google.protobuf.Timestamp saved_at = 2;
+}
+
+message SaveToListenRequest {
+  string release_id = 1;
+}
+
+message SaveToListenResponse {}
+
+message RemoveToListenRequest {
+  string release_id = 1;
+}
+
+message RemoveToListenResponse {}
+
+message ListToListenRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListToListenResponse {
+  repeated ToListenRelease releases = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
 message ReleaseState {
   string release_id = 1;
   google.protobuf.Timestamp listened_at = 2;
   Review review = 3;
   bool marked = 4;
+  google.protobuf.Timestamp to_listen_at = 5;
 }
 
 message ListMyReleaseStatesRequest {
