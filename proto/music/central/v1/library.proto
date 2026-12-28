@@ -336,6 +336,7 @@ message RemoveListItemResponse {}
 message ListenedRelease {
   ReleaseSummary release = 1;
   google.protobuf.Timestamp marked_at = 2;
+  bool reviewed = 3;
 }
 
 message MarkListenedRequest {

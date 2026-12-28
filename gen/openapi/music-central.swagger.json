@@ -4162,6 +4162,9 @@
         "marked_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "reviewed": {
+          "type": "boolean"
         }
       }
     },
