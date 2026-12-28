@@ -25,6 +25,7 @@ const (
 	CatalogService_GetArtist_FullMethodName          = "/music.central.v1.CatalogService/GetArtist"
 	CatalogService_ListArtistReleases_FullMethodName = "/music.central.v1.CatalogService/ListArtistReleases"
 	CatalogService_ListTags_FullMethodName           = "/music.central.v1.CatalogService/ListTags"
+	CatalogService_GetTag_FullMethodName             = "/music.central.v1.CatalogService/GetTag"
 	CatalogService_ListTagReleases_FullMethodName    = "/music.central.v1.CatalogService/ListTagReleases"
 	CatalogService_Search_FullMethodName             = "/music.central.v1.CatalogService/Search"
 	CatalogService_GetNewMusicFilters_FullMethodName = "/music.central.v1.CatalogService/GetNewMusicFilters"
@@ -41,6 +42,7 @@ type CatalogServiceClient interface {
 	GetArtist(ctx context.Context, in *GetArtistRequest, opts ...grpc.CallOption) (*GetArtistResponse, error)
 	ListArtistReleases(ctx context.Context, in *ListArtistReleasesRequest, opts ...grpc.CallOption) (*ListArtistReleasesResponse, error)
 	ListTags(ctx context.Context, in *ListTagsRequest, opts ...grpc.CallOption) (*ListTagsResponse, error)
+	GetTag(ctx context.Context, in *GetTagRequest, opts ...grpc.CallOption) (*GetTagResponse, error)
 	ListTagReleases(ctx context.Context, in *ListTagReleasesRequest, opts ...grpc.CallOption) (*ListTagReleasesResponse, error)
 	Search(ctx context.Context, in *SearchRequest, opts ...grpc.CallOption) (*SearchResponse, error)
 	GetNewMusicFilters(ctx context.Context, in *GetNewMusicFiltersRequest, opts ...grpc.CallOption) (*GetNewMusicFiltersResponse, error)
@@ -115,6 +117,16 @@ func (c *catalogServiceClient) ListTags(ctx context.Context, in *ListTagsRequest
 	return out, nil
 }
 
+func (c *catalogServiceClient) GetTag(ctx context.Context, in *GetTagRequest, opts ...grpc.CallOption) (*GetTagResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTagResponse)
+	err := c.cc.Invoke(ctx, CatalogService_GetTag_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *catalogServiceClient) ListTagReleases(ctx context.Context, in *ListTagReleasesRequest, opts ...grpc.CallOption) (*ListTagReleasesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListTagReleasesResponse)
@@ -165,6 +177,7 @@ type CatalogServiceServer interface {
 	GetArtist(context.Context, *GetArtistRequest) (*GetArtistResponse, error)
 	ListArtistReleases(context.Context, *ListArtistReleasesRequest) (*ListArtistReleasesResponse, error)
 	ListTags(context.Context, *ListTagsRequest) (*ListTagsResponse, error)
+	GetTag(context.Context, *GetTagRequest) (*GetTagResponse, error)
 	ListTagReleases(context.Context, *ListTagReleasesRequest) (*ListTagReleasesResponse, error)
 	Search(context.Context, *SearchRequest) (*SearchResponse, error)
 	GetNewMusicFilters(context.Context, *GetNewMusicFiltersRequest) (*GetNewMusicFiltersResponse, error)
@@ -196,6 +209,9 @@ func (UnimplementedCatalogServiceServer) ListArtistReleases(context.Context, *Li
 }
 func (UnimplementedCatalogServiceServer) ListTags(context.Context, *ListTagsRequest) (*ListTagsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTags not implemented")
+}
+func (UnimplementedCatalogServiceServer) GetTag(context.Context, *GetTagRequest) (*GetTagResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTag not implemented")
 }
 func (UnimplementedCatalogServiceServer) ListTagReleases(context.Context, *ListTagReleasesRequest) (*ListTagReleasesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTagReleases not implemented")
@@ -338,6 +354,24 @@ func _CatalogService_ListTags_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CatalogService_GetTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CatalogServiceServer).GetTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CatalogService_GetTag_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CatalogServiceServer).GetTag(ctx, req.(*GetTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CatalogService_ListTagReleases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListTagReleasesRequest)
 	if err := dec(in); err != nil {
@@ -440,6 +474,10 @@ var CatalogService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTags",
 			Handler:    _CatalogService_ListTags_Handler,
+		},
+		{
+			MethodName: "GetTag",
+			Handler:    _CatalogService_GetTag_Handler,
 		},
 		{
 			MethodName: "ListTagReleases",

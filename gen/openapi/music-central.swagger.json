@@ -2554,6 +2554,37 @@
         "security": []
       }
     },
+    "/v1/tags/{id}": {
+      "get": {
+        "operationId": "CatalogService_GetTag",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetTagResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "CatalogService"
+        ],
+        "security": []
+      }
+    },
     "/v1/tags/{id}/releases": {
       "get": {
         "operationId": "CatalogService_ListTagReleases",
@@ -3441,6 +3472,14 @@
         "linked_at": {
           "type": "string",
           "format": "date-time"
+        }
+      }
+    },
+    "GetTagResponse": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "$ref": "#/definitions/v1.Tag"
         }
       }
     },

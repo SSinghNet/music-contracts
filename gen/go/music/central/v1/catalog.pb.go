@@ -926,6 +926,94 @@ func (x *ListTagsResponse) GetTotalSize() int32 {
 	return 0
 }
 
+type GetTagRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTagRequest) Reset() {
+	*x = GetTagRequest{}
+	mi := &file_music_central_v1_catalog_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTagRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTagRequest) ProtoMessage() {}
+
+func (x *GetTagRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_catalog_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTagRequest.ProtoReflect.Descriptor instead.
+func (*GetTagRequest) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetTagRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetTagResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tag           *Tag                   `protobuf:"bytes,1,opt,name=tag,proto3" json:"tag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTagResponse) Reset() {
+	*x = GetTagResponse{}
+	mi := &file_music_central_v1_catalog_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTagResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTagResponse) ProtoMessage() {}
+
+func (x *GetTagResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_catalog_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTagResponse.ProtoReflect.Descriptor instead.
+func (*GetTagResponse) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetTagResponse) GetTag() *Tag {
+	if x != nil {
+		return x.Tag
+	}
+	return nil
+}
+
 type ListTagReleasesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -939,7 +1027,7 @@ type ListTagReleasesRequest struct {
 
 func (x *ListTagReleasesRequest) Reset() {
 	*x = ListTagReleasesRequest{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[13]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -951,7 +1039,7 @@ func (x *ListTagReleasesRequest) String() string {
 func (*ListTagReleasesRequest) ProtoMessage() {}
 
 func (x *ListTagReleasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[13]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -964,7 +1052,7 @@ func (x *ListTagReleasesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagReleasesRequest.ProtoReflect.Descriptor instead.
 func (*ListTagReleasesRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{13}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListTagReleasesRequest) GetId() string {
@@ -1013,7 +1101,7 @@ type ListTagReleasesResponse struct {
 
 func (x *ListTagReleasesResponse) Reset() {
 	*x = ListTagReleasesResponse{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[14]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1025,7 +1113,7 @@ func (x *ListTagReleasesResponse) String() string {
 func (*ListTagReleasesResponse) ProtoMessage() {}
 
 func (x *ListTagReleasesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[14]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1038,7 +1126,7 @@ func (x *ListTagReleasesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTagReleasesResponse.ProtoReflect.Descriptor instead.
 func (*ListTagReleasesResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{14}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListTagReleasesResponse) GetReleases() []*ReleaseSummary {
@@ -1074,7 +1162,7 @@ type SearchRequest struct {
 
 func (x *SearchRequest) Reset() {
 	*x = SearchRequest{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[15]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1086,7 +1174,7 @@ func (x *SearchRequest) String() string {
 func (*SearchRequest) ProtoMessage() {}
 
 func (x *SearchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[15]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1099,7 +1187,7 @@ func (x *SearchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchRequest.ProtoReflect.Descriptor instead.
 func (*SearchRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{15}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SearchRequest) GetQ() string {
@@ -1147,7 +1235,7 @@ type SearchResponse struct {
 
 func (x *SearchResponse) Reset() {
 	*x = SearchResponse{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[16]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1159,7 +1247,7 @@ func (x *SearchResponse) String() string {
 func (*SearchResponse) ProtoMessage() {}
 
 func (x *SearchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[16]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1172,7 +1260,7 @@ func (x *SearchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchResponse.ProtoReflect.Descriptor instead.
 func (*SearchResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{16}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SearchResponse) GetReleases() []*ReleaseSummary {
@@ -1246,7 +1334,7 @@ type GetNewMusicFiltersRequest struct {
 
 func (x *GetNewMusicFiltersRequest) Reset() {
 	*x = GetNewMusicFiltersRequest{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[17]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1258,7 +1346,7 @@ func (x *GetNewMusicFiltersRequest) String() string {
 func (*GetNewMusicFiltersRequest) ProtoMessage() {}
 
 func (x *GetNewMusicFiltersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[17]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1271,7 +1359,7 @@ func (x *GetNewMusicFiltersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNewMusicFiltersRequest.ProtoReflect.Descriptor instead.
 func (*GetNewMusicFiltersRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{17}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{19}
 }
 
 type GetNewMusicFiltersResponse struct {
@@ -1284,7 +1372,7 @@ type GetNewMusicFiltersResponse struct {
 
 func (x *GetNewMusicFiltersResponse) Reset() {
 	*x = GetNewMusicFiltersResponse{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[18]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1296,7 +1384,7 @@ func (x *GetNewMusicFiltersResponse) String() string {
 func (*GetNewMusicFiltersResponse) ProtoMessage() {}
 
 func (x *GetNewMusicFiltersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[18]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1309,7 +1397,7 @@ func (x *GetNewMusicFiltersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNewMusicFiltersResponse.ProtoReflect.Descriptor instead.
 func (*GetNewMusicFiltersResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{18}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetNewMusicFiltersResponse) GetSources() []string {
@@ -1341,7 +1429,7 @@ type ListNewMusicRequest struct {
 
 func (x *ListNewMusicRequest) Reset() {
 	*x = ListNewMusicRequest{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[19]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1353,7 +1441,7 @@ func (x *ListNewMusicRequest) String() string {
 func (*ListNewMusicRequest) ProtoMessage() {}
 
 func (x *ListNewMusicRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[19]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1366,7 +1454,7 @@ func (x *ListNewMusicRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNewMusicRequest.ProtoReflect.Descriptor instead.
 func (*ListNewMusicRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{19}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListNewMusicRequest) GetSources() []string {
@@ -1429,7 +1517,7 @@ type ListNewMusicResponse struct {
 
 func (x *ListNewMusicResponse) Reset() {
 	*x = ListNewMusicResponse{}
-	mi := &file_music_central_v1_catalog_proto_msgTypes[20]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1441,7 +1529,7 @@ func (x *ListNewMusicResponse) String() string {
 func (*ListNewMusicResponse) ProtoMessage() {}
 
 func (x *ListNewMusicResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_catalog_proto_msgTypes[20]
+	mi := &file_music_central_v1_catalog_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1454,7 +1542,7 @@ func (x *ListNewMusicResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNewMusicResponse.ProtoReflect.Descriptor instead.
 func (*ListNewMusicResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{20}
+	return file_music_central_v1_catalog_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListNewMusicResponse) GetItems() []*NewMusicItem {
@@ -1544,7 +1632,11 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x04tags\x18\x01 \x03(\v2\x15.music.central.v1.TagR\x04tags\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
 	"\n" +
-	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xcc\x01\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\x1f\n" +
+	"\rGetTagRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"9\n" +
+	"\x0eGetTagResponse\x12'\n" +
+	"\x03tag\x18\x01 \x01(\v2\x15.music.central.v1.TagR\x03tag\"\xcc\x01\n" +
 	"\x16ListTagReleasesRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x123\n" +
 	"\x05types\x18\x02 \x03(\x0e2\x1d.music.central.v1.ReleaseTypeR\x05types\x121\n" +
@@ -1606,7 +1698,8 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\x13SEARCH_TYPE_RELEASE\x10\x01\x12\x16\n" +
 	"\x12SEARCH_TYPE_ARTIST\x10\x02\x12\x13\n" +
 	"\x0fSEARCH_TYPE_TAG\x10\x03\x12\x14\n" +
-	"\x10SEARCH_TYPE_LIST\x10\x042\xf7\t\n" +
+	"\x10SEARCH_TYPE_LIST\x10\x042\xe0\n" +
+	"\n" +
 	"\x0eCatalogService\x12x\n" +
 	"\fListReleases\x12%.music.central.v1.ListReleasesRequest\x1a&.music.central.v1.ListReleasesResponse\"\x19\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x0e\x12\f/v1/releases\x12w\n" +
 	"\n" +
@@ -1615,7 +1708,8 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\tGetArtist\x12\".music.central.v1.GetArtistRequest\x1a#.music.central.v1.GetArtistResponse\"\x1d\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x12\x12\x10/v1/artists/{id}\x12\x97\x01\n" +
 	"\x12ListArtistReleases\x12+.music.central.v1.ListArtistReleasesRequest\x1a,.music.central.v1.ListArtistReleasesResponse\"&\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x1b\x12\x19/v1/artists/{id}/releases\x12h\n" +
 	"\bListTags\x12!.music.central.v1.ListTagsRequest\x1a\".music.central.v1.ListTagsResponse\"\x15\x92A\x02b\x00\x82\xd3\xe4\x93\x02\n" +
-	"\x12\b/v1/tags\x12\x8b\x01\n" +
+	"\x12\b/v1/tags\x12g\n" +
+	"\x06GetTag\x12\x1f.music.central.v1.GetTagRequest\x1a .music.central.v1.GetTagResponse\"\x1a\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x0f\x12\r/v1/tags/{id}\x12\x8b\x01\n" +
 	"\x0fListTagReleases\x12(.music.central.v1.ListTagReleasesRequest\x1a).music.central.v1.ListTagReleasesResponse\"#\x92A\x02b\x00\x82\xd3\xe4\x93\x02\x18\x12\x16/v1/tags/{id}/releases\x12d\n" +
 	"\x06Search\x12\x1f.music.central.v1.SearchRequest\x1a .music.central.v1.SearchResponse\"\x17\x92A\x02b\x00\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/v1/search\x12\x93\x01\n" +
@@ -1635,7 +1729,7 @@ func file_music_central_v1_catalog_proto_rawDescGZIP() []byte {
 }
 
 var file_music_central_v1_catalog_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_music_central_v1_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_music_central_v1_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_music_central_v1_catalog_proto_goTypes = []any{
 	(ReleaseSort)(0),                   // 0: music.central.v1.ReleaseSort
 	(SearchType)(0),                    // 1: music.central.v1.SearchType
@@ -1652,76 +1746,81 @@ var file_music_central_v1_catalog_proto_goTypes = []any{
 	(*ListArtistReleasesResponse)(nil), // 12: music.central.v1.ListArtistReleasesResponse
 	(*ListTagsRequest)(nil),            // 13: music.central.v1.ListTagsRequest
 	(*ListTagsResponse)(nil),           // 14: music.central.v1.ListTagsResponse
-	(*ListTagReleasesRequest)(nil),     // 15: music.central.v1.ListTagReleasesRequest
-	(*ListTagReleasesResponse)(nil),    // 16: music.central.v1.ListTagReleasesResponse
-	(*SearchRequest)(nil),              // 17: music.central.v1.SearchRequest
-	(*SearchResponse)(nil),             // 18: music.central.v1.SearchResponse
-	(*GetNewMusicFiltersRequest)(nil),  // 19: music.central.v1.GetNewMusicFiltersRequest
-	(*GetNewMusicFiltersResponse)(nil), // 20: music.central.v1.GetNewMusicFiltersResponse
-	(*ListNewMusicRequest)(nil),        // 21: music.central.v1.ListNewMusicRequest
-	(*ListNewMusicResponse)(nil),       // 22: music.central.v1.ListNewMusicResponse
-	(*ReleaseSummary)(nil),             // 23: music.central.v1.ReleaseSummary
-	(*timestamppb.Timestamp)(nil),      // 24: google.protobuf.Timestamp
-	(ReleaseType)(0),                   // 25: music.central.v1.ReleaseType
-	(*date.Date)(nil),                  // 26: google.type.Date
-	(*Release)(nil),                    // 27: music.central.v1.Release
-	(*ArtistSummary)(nil),              // 28: music.central.v1.ArtistSummary
-	(*Artist)(nil),                     // 29: music.central.v1.Artist
-	(*Tag)(nil),                        // 30: music.central.v1.Tag
-	(*List)(nil),                       // 31: music.central.v1.List
+	(*GetTagRequest)(nil),              // 15: music.central.v1.GetTagRequest
+	(*GetTagResponse)(nil),             // 16: music.central.v1.GetTagResponse
+	(*ListTagReleasesRequest)(nil),     // 17: music.central.v1.ListTagReleasesRequest
+	(*ListTagReleasesResponse)(nil),    // 18: music.central.v1.ListTagReleasesResponse
+	(*SearchRequest)(nil),              // 19: music.central.v1.SearchRequest
+	(*SearchResponse)(nil),             // 20: music.central.v1.SearchResponse
+	(*GetNewMusicFiltersRequest)(nil),  // 21: music.central.v1.GetNewMusicFiltersRequest
+	(*GetNewMusicFiltersResponse)(nil), // 22: music.central.v1.GetNewMusicFiltersResponse
+	(*ListNewMusicRequest)(nil),        // 23: music.central.v1.ListNewMusicRequest
+	(*ListNewMusicResponse)(nil),       // 24: music.central.v1.ListNewMusicResponse
+	(*ReleaseSummary)(nil),             // 25: music.central.v1.ReleaseSummary
+	(*timestamppb.Timestamp)(nil),      // 26: google.protobuf.Timestamp
+	(ReleaseType)(0),                   // 27: music.central.v1.ReleaseType
+	(*date.Date)(nil),                  // 28: google.type.Date
+	(*Release)(nil),                    // 29: music.central.v1.Release
+	(*ArtistSummary)(nil),              // 30: music.central.v1.ArtistSummary
+	(*Artist)(nil),                     // 31: music.central.v1.Artist
+	(*Tag)(nil),                        // 32: music.central.v1.Tag
+	(*List)(nil),                       // 33: music.central.v1.List
 }
 var file_music_central_v1_catalog_proto_depIdxs = []int32{
-	23, // 0: music.central.v1.NewMusicItem.release:type_name -> music.central.v1.ReleaseSummary
-	24, // 1: music.central.v1.NewMusicItem.publish_date:type_name -> google.protobuf.Timestamp
-	25, // 2: music.central.v1.ListReleasesRequest.types:type_name -> music.central.v1.ReleaseType
-	26, // 3: music.central.v1.ListReleasesRequest.released_from:type_name -> google.type.Date
-	26, // 4: music.central.v1.ListReleasesRequest.released_to:type_name -> google.type.Date
+	25, // 0: music.central.v1.NewMusicItem.release:type_name -> music.central.v1.ReleaseSummary
+	26, // 1: music.central.v1.NewMusicItem.publish_date:type_name -> google.protobuf.Timestamp
+	27, // 2: music.central.v1.ListReleasesRequest.types:type_name -> music.central.v1.ReleaseType
+	28, // 3: music.central.v1.ListReleasesRequest.released_from:type_name -> google.type.Date
+	28, // 4: music.central.v1.ListReleasesRequest.released_to:type_name -> google.type.Date
 	0,  // 5: music.central.v1.ListReleasesRequest.sort:type_name -> music.central.v1.ReleaseSort
-	23, // 6: music.central.v1.ListReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
-	27, // 7: music.central.v1.GetReleaseResponse.release:type_name -> music.central.v1.Release
-	28, // 8: music.central.v1.ListArtistsResponse.artists:type_name -> music.central.v1.ArtistSummary
-	29, // 9: music.central.v1.GetArtistResponse.artist:type_name -> music.central.v1.Artist
-	25, // 10: music.central.v1.ListArtistReleasesRequest.types:type_name -> music.central.v1.ReleaseType
+	25, // 6: music.central.v1.ListReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
+	29, // 7: music.central.v1.GetReleaseResponse.release:type_name -> music.central.v1.Release
+	30, // 8: music.central.v1.ListArtistsResponse.artists:type_name -> music.central.v1.ArtistSummary
+	31, // 9: music.central.v1.GetArtistResponse.artist:type_name -> music.central.v1.Artist
+	27, // 10: music.central.v1.ListArtistReleasesRequest.types:type_name -> music.central.v1.ReleaseType
 	0,  // 11: music.central.v1.ListArtistReleasesRequest.sort:type_name -> music.central.v1.ReleaseSort
-	23, // 12: music.central.v1.ListArtistReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
-	30, // 13: music.central.v1.ListTagsResponse.tags:type_name -> music.central.v1.Tag
-	25, // 14: music.central.v1.ListTagReleasesRequest.types:type_name -> music.central.v1.ReleaseType
-	0,  // 15: music.central.v1.ListTagReleasesRequest.sort:type_name -> music.central.v1.ReleaseSort
-	23, // 16: music.central.v1.ListTagReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
-	1,  // 17: music.central.v1.SearchRequest.types:type_name -> music.central.v1.SearchType
-	23, // 18: music.central.v1.SearchResponse.releases:type_name -> music.central.v1.ReleaseSummary
-	28, // 19: music.central.v1.SearchResponse.artists:type_name -> music.central.v1.ArtistSummary
-	30, // 20: music.central.v1.SearchResponse.tags:type_name -> music.central.v1.Tag
-	31, // 21: music.central.v1.SearchResponse.lists:type_name -> music.central.v1.List
-	25, // 22: music.central.v1.ListNewMusicRequest.types:type_name -> music.central.v1.ReleaseType
-	26, // 23: music.central.v1.ListNewMusicRequest.published_from:type_name -> google.type.Date
-	26, // 24: music.central.v1.ListNewMusicRequest.published_to:type_name -> google.type.Date
-	2,  // 25: music.central.v1.ListNewMusicResponse.items:type_name -> music.central.v1.NewMusicItem
-	3,  // 26: music.central.v1.CatalogService.ListReleases:input_type -> music.central.v1.ListReleasesRequest
-	5,  // 27: music.central.v1.CatalogService.GetRelease:input_type -> music.central.v1.GetReleaseRequest
-	7,  // 28: music.central.v1.CatalogService.ListArtists:input_type -> music.central.v1.ListArtistsRequest
-	9,  // 29: music.central.v1.CatalogService.GetArtist:input_type -> music.central.v1.GetArtistRequest
-	11, // 30: music.central.v1.CatalogService.ListArtistReleases:input_type -> music.central.v1.ListArtistReleasesRequest
-	13, // 31: music.central.v1.CatalogService.ListTags:input_type -> music.central.v1.ListTagsRequest
-	15, // 32: music.central.v1.CatalogService.ListTagReleases:input_type -> music.central.v1.ListTagReleasesRequest
-	17, // 33: music.central.v1.CatalogService.Search:input_type -> music.central.v1.SearchRequest
-	19, // 34: music.central.v1.CatalogService.GetNewMusicFilters:input_type -> music.central.v1.GetNewMusicFiltersRequest
-	21, // 35: music.central.v1.CatalogService.ListNewMusic:input_type -> music.central.v1.ListNewMusicRequest
-	4,  // 36: music.central.v1.CatalogService.ListReleases:output_type -> music.central.v1.ListReleasesResponse
-	6,  // 37: music.central.v1.CatalogService.GetRelease:output_type -> music.central.v1.GetReleaseResponse
-	8,  // 38: music.central.v1.CatalogService.ListArtists:output_type -> music.central.v1.ListArtistsResponse
-	10, // 39: music.central.v1.CatalogService.GetArtist:output_type -> music.central.v1.GetArtistResponse
-	12, // 40: music.central.v1.CatalogService.ListArtistReleases:output_type -> music.central.v1.ListArtistReleasesResponse
-	14, // 41: music.central.v1.CatalogService.ListTags:output_type -> music.central.v1.ListTagsResponse
-	16, // 42: music.central.v1.CatalogService.ListTagReleases:output_type -> music.central.v1.ListTagReleasesResponse
-	18, // 43: music.central.v1.CatalogService.Search:output_type -> music.central.v1.SearchResponse
-	20, // 44: music.central.v1.CatalogService.GetNewMusicFilters:output_type -> music.central.v1.GetNewMusicFiltersResponse
-	22, // 45: music.central.v1.CatalogService.ListNewMusic:output_type -> music.central.v1.ListNewMusicResponse
-	36, // [36:46] is the sub-list for method output_type
-	26, // [26:36] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	25, // 12: music.central.v1.ListArtistReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
+	32, // 13: music.central.v1.ListTagsResponse.tags:type_name -> music.central.v1.Tag
+	32, // 14: music.central.v1.GetTagResponse.tag:type_name -> music.central.v1.Tag
+	27, // 15: music.central.v1.ListTagReleasesRequest.types:type_name -> music.central.v1.ReleaseType
+	0,  // 16: music.central.v1.ListTagReleasesRequest.sort:type_name -> music.central.v1.ReleaseSort
+	25, // 17: music.central.v1.ListTagReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
+	1,  // 18: music.central.v1.SearchRequest.types:type_name -> music.central.v1.SearchType
+	25, // 19: music.central.v1.SearchResponse.releases:type_name -> music.central.v1.ReleaseSummary
+	30, // 20: music.central.v1.SearchResponse.artists:type_name -> music.central.v1.ArtistSummary
+	32, // 21: music.central.v1.SearchResponse.tags:type_name -> music.central.v1.Tag
+	33, // 22: music.central.v1.SearchResponse.lists:type_name -> music.central.v1.List
+	27, // 23: music.central.v1.ListNewMusicRequest.types:type_name -> music.central.v1.ReleaseType
+	28, // 24: music.central.v1.ListNewMusicRequest.published_from:type_name -> google.type.Date
+	28, // 25: music.central.v1.ListNewMusicRequest.published_to:type_name -> google.type.Date
+	2,  // 26: music.central.v1.ListNewMusicResponse.items:type_name -> music.central.v1.NewMusicItem
+	3,  // 27: music.central.v1.CatalogService.ListReleases:input_type -> music.central.v1.ListReleasesRequest
+	5,  // 28: music.central.v1.CatalogService.GetRelease:input_type -> music.central.v1.GetReleaseRequest
+	7,  // 29: music.central.v1.CatalogService.ListArtists:input_type -> music.central.v1.ListArtistsRequest
+	9,  // 30: music.central.v1.CatalogService.GetArtist:input_type -> music.central.v1.GetArtistRequest
+	11, // 31: music.central.v1.CatalogService.ListArtistReleases:input_type -> music.central.v1.ListArtistReleasesRequest
+	13, // 32: music.central.v1.CatalogService.ListTags:input_type -> music.central.v1.ListTagsRequest
+	15, // 33: music.central.v1.CatalogService.GetTag:input_type -> music.central.v1.GetTagRequest
+	17, // 34: music.central.v1.CatalogService.ListTagReleases:input_type -> music.central.v1.ListTagReleasesRequest
+	19, // 35: music.central.v1.CatalogService.Search:input_type -> music.central.v1.SearchRequest
+	21, // 36: music.central.v1.CatalogService.GetNewMusicFilters:input_type -> music.central.v1.GetNewMusicFiltersRequest
+	23, // 37: music.central.v1.CatalogService.ListNewMusic:input_type -> music.central.v1.ListNewMusicRequest
+	4,  // 38: music.central.v1.CatalogService.ListReleases:output_type -> music.central.v1.ListReleasesResponse
+	6,  // 39: music.central.v1.CatalogService.GetRelease:output_type -> music.central.v1.GetReleaseResponse
+	8,  // 40: music.central.v1.CatalogService.ListArtists:output_type -> music.central.v1.ListArtistsResponse
+	10, // 41: music.central.v1.CatalogService.GetArtist:output_type -> music.central.v1.GetArtistResponse
+	12, // 42: music.central.v1.CatalogService.ListArtistReleases:output_type -> music.central.v1.ListArtistReleasesResponse
+	14, // 43: music.central.v1.CatalogService.ListTags:output_type -> music.central.v1.ListTagsResponse
+	16, // 44: music.central.v1.CatalogService.GetTag:output_type -> music.central.v1.GetTagResponse
+	18, // 45: music.central.v1.CatalogService.ListTagReleases:output_type -> music.central.v1.ListTagReleasesResponse
+	20, // 46: music.central.v1.CatalogService.Search:output_type -> music.central.v1.SearchResponse
+	22, // 47: music.central.v1.CatalogService.GetNewMusicFilters:output_type -> music.central.v1.GetNewMusicFiltersResponse
+	24, // 48: music.central.v1.CatalogService.ListNewMusic:output_type -> music.central.v1.ListNewMusicResponse
+	38, // [38:49] is the sub-list for method output_type
+	27, // [27:38] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_catalog_proto_init() }
@@ -1736,7 +1835,7 @@ func file_music_central_v1_catalog_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_catalog_proto_rawDesc), len(file_music_central_v1_catalog_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   21,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
