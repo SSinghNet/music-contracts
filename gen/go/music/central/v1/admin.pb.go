@@ -1319,6 +1319,7 @@ type ListPendingItemsRequest struct {
 	PageSize      int32                  `protobuf:"varint,6,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,7,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	Q             string                 `protobuf:"bytes,8,opt,name=q,proto3" json:"q,omitempty"`
+	Page          int32                  `protobuf:"varint,9,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1407,6 +1408,13 @@ func (x *ListPendingItemsRequest) GetQ() string {
 		return x.Q
 	}
 	return ""
+}
+
+func (x *ListPendingItemsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListPendingItemsResponse struct {
@@ -4814,6 +4822,7 @@ type ListUsersRequest struct {
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	Q             string                 `protobuf:"bytes,3,opt,name=q,proto3" json:"q,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4867,6 +4876,13 @@ func (x *ListUsersRequest) GetQ() string {
 		return x.Q
 	}
 	return ""
+}
+
+func (x *ListUsersRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListUsersResponse struct {
@@ -5605,6 +5621,7 @@ type ListScrapeJobsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5651,6 +5668,13 @@ func (x *ListScrapeJobsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListScrapeJobsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListScrapeJobsResponse struct {
@@ -5811,7 +5835,7 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\n" +
 	"started_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12;\n" +
 	"\vfinished_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"finishedAt\"\xd7\x02\n" +
+	"finishedAt\"\xeb\x02\n" +
 	"\x17ListPendingItemsRequest\x123\n" +
 	"\x05kinds\x18\x01 \x03(\x0e2\x1d.music.central.v1.PendingKindR\x05kinds\x12;\n" +
 	"\bstatuses\x18\x02 \x03(\x0e2\x1f.music.central.v1.PendingStatusR\bstatuses\x12\x18\n" +
@@ -5822,7 +5846,8 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\tpage_size\x18\x06 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\a \x01(\tR\tpageToken\x12\f\n" +
-	"\x01q\x18\b \x01(\tR\x01q\"\x96\x01\n" +
+	"\x01q\x18\b \x01(\tR\x01q\x12\x12\n" +
+	"\x04page\x18\t \x01(\x05R\x04page\"\x96\x01\n" +
 	"\x18ListPendingItemsResponse\x123\n" +
 	"\x05items\x18\x01 \x03(\v2\x1d.music.central.v1.PendingItemR\x05items\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -6026,12 +6051,13 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\x06artist\x18\x01 \x01(\v2\x18.music.central.v1.ArtistR\x06artist\"*\n" +
 	"\x18DeleteArtistImageRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x1b\n" +
-	"\x19DeleteArtistImageResponse\"\\\n" +
+	"\x19DeleteArtistImageResponse\"p\n" +
 	"\x10ListUsersRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\x12\f\n" +
-	"\x01q\x18\x03 \x01(\tR\x01q\"\x88\x01\n" +
+	"\x01q\x18\x03 \x01(\tR\x01q\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x88\x01\n" +
 	"\x11ListUsersResponse\x12,\n" +
 	"\x05users\x18\x01 \x03(\v2\x16.music.central.v1.UserR\x05users\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -6076,11 +6102,12 @@ const file_music_central_v1_admin_proto_rawDesc = "" +
 	"\asources\x18\x02 \x03(\v2\x1d.music.central.v1.SourceCountR\asources\x12%\n" +
 	"\x0eretrying_count\x18\x03 \x01(\x05R\rretryingCount\x12'\n" +
 	"\x0fescalated_count\x18\x04 \x01(\x05R\x0eescalatedCount\x12'\n" +
-	"\x0flag_unavailable\x18\x05 \x01(\bR\x0elagUnavailable\"S\n" +
+	"\x0flag_unavailable\x18\x05 \x01(\bR\x0elagUnavailable\"g\n" +
 	"\x15ListScrapeJobsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\x90\x01\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"\x90\x01\n" +
 	"\x16ListScrapeJobsResponse\x12/\n" +
 	"\x04jobs\x18\x01 \x03(\v2\x1b.music.central.v1.ScrapeJobR\x04jobs\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +

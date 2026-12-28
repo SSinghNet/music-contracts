@@ -382,6 +382,7 @@ message ListPendingItemsRequest {
   int32 page_size = 6;
   string page_token = 7;
   string q = 8;
+  int32 page = 9;
 }
 
 message ListPendingItemsResponse {
@@ -707,6 +708,7 @@ message ListUsersRequest {
   int32 page_size = 1;
   string page_token = 2;
   string q = 3;
+  int32 page = 4;
 }
 
 message ListUsersResponse {
@@ -777,6 +779,7 @@ message GetIngestStatusResponse {
 message ListScrapeJobsRequest {
   int32 page_size = 1;
   string page_token = 2;
+  int32 page = 3;
 }
 
 message ListScrapeJobsResponse {

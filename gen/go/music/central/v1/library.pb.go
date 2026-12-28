@@ -410,6 +410,7 @@ type ListReleaseReviewsRequest struct {
 	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
 	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -463,6 +464,13 @@ func (x *ListReleaseReviewsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListReleaseReviewsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListReleaseReviewsResponse struct {
@@ -706,6 +714,7 @@ type ListUserReviewsRequest struct {
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -759,6 +768,13 @@ func (x *ListUserReviewsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListUserReviewsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListUserReviewsResponse struct {
@@ -828,6 +844,7 @@ type ListUserChartsRequest struct {
 	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	Kind          ChartKind              `protobuf:"varint,5,opt,name=kind,proto3,enum=music.central.v1.ChartKind" json:"kind,omitempty"`
+	Page          int32                  `protobuf:"varint,6,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -895,6 +912,13 @@ func (x *ListUserChartsRequest) GetKind() ChartKind {
 		return x.Kind
 	}
 	return ChartKind_CHART_KIND_UNSPECIFIED
+}
+
+func (x *ListUserChartsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListUserChartsResponse struct {
@@ -1058,6 +1082,7 @@ type ListUserListsRequest struct {
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1111,6 +1136,13 @@ func (x *ListUserListsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListUserListsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListUserListsResponse struct {
@@ -1230,6 +1262,7 @@ type ListMyListsRequest struct {
 	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
 	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1283,6 +1316,13 @@ func (x *ListMyListsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListMyListsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListMyListsResponse struct {
@@ -1718,6 +1758,7 @@ type ListListItemsRequest struct {
 	ListId        string                 `protobuf:"bytes,1,opt,name=list_id,json=listId,proto3" json:"list_id,omitempty"`
 	PageSize      int32                  `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1771,6 +1812,13 @@ func (x *ListListItemsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListListItemsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListListItemsResponse struct {
@@ -2361,6 +2409,7 @@ type ListListenedRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2407,6 +2456,13 @@ func (x *ListListenedRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListListenedRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListListenedResponse struct {
@@ -2685,6 +2741,7 @@ type ListToListenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2731,6 +2788,13 @@ func (x *ListToListenRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *ListToListenRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
 }
 
 type ListToListenResponse struct {
@@ -2982,13 +3046,14 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x10GetReviewRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"E\n" +
 	"\x11GetReviewResponse\x120\n" +
-	"\x06review\x18\x01 \x01(\v2\x18.music.central.v1.ReviewR\x06review\"v\n" +
+	"\x06review\x18\x01 \x01(\v2\x18.music.central.v1.ReviewR\x06review\"\x8a\x01\n" +
 	"\x19ListReleaseReviewsRequest\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x97\x01\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x97\x01\n" +
 	"\x1aListReleaseReviewsResponse\x122\n" +
 	"\areviews\x18\x01 \x03(\v2\x18.music.central.v1.ReviewR\areviews\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -3001,24 +3066,26 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x18GetUserByUsernameRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\"P\n" +
 	"\x19GetUserByUsernameResponse\x123\n" +
-	"\aprofile\x18\x01 \x01(\v2\x19.music.central.v1.ProfileR\aprofile\"m\n" +
+	"\aprofile\x18\x01 \x01(\v2\x19.music.central.v1.ProfileR\aprofile\"\x81\x01\n" +
 	"\x16ListUserReviewsRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x94\x01\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x94\x01\n" +
 	"\x17ListUserReviewsResponse\x122\n" +
 	"\areviews\x18\x01 \x03(\v2\x18.music.central.v1.ReviewR\areviews\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
 	"\n" +
-	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xb1\x01\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xc5\x01\n" +
 	"\x15ListUserChartsRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04year\x18\x02 \x01(\x05R\x04year\x12\x1b\n" +
 	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x04 \x01(\tR\tpageToken\x12/\n" +
-	"\x04kind\x18\x05 \x01(\x0e2\x1b.music.central.v1.ChartKindR\x04kind\"\x97\x01\n" +
+	"\x04kind\x18\x05 \x01(\x0e2\x1b.music.central.v1.ChartKindR\x04kind\x12\x12\n" +
+	"\x04page\x18\x06 \x01(\x05R\x04page\"\x97\x01\n" +
 	"\x16ListUserChartsResponse\x126\n" +
 	"\aentries\x18\x01 \x03(\v2\x1c.music.central.v1.ChartEntryR\aentries\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -3028,12 +3095,13 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12/\n" +
 	"\x04kind\x18\x02 \x01(\x0e2\x1b.music.central.v1.ChartKindR\x04kind\"2\n" +
 	"\x1aListUserChartYearsResponse\x12\x14\n" +
-	"\x05years\x18\x01 \x03(\x05R\x05years\"k\n" +
+	"\x05years\x18\x01 \x03(\x05R\x05years\"\x7f\n" +
 	"\x14ListUserListsRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x8c\x01\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x8c\x01\n" +
 	"\x15ListUserListsResponse\x12,\n" +
 	"\x05lists\x18\x01 \x03(\v2\x16.music.central.v1.ListR\x05lists\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -3041,13 +3109,14 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"total_size\x18\x03 \x01(\x05R\ttotalSize\"M\n" +
 	"\x06MyList\x12*\n" +
 	"\x04list\x18\x01 \x01(\v2\x16.music.central.v1.ListR\x04list\x12\x17\n" +
-	"\aitem_id\x18\x02 \x01(\tR\x06itemId\"o\n" +
+	"\aitem_id\x18\x02 \x01(\tR\x06itemId\"\x83\x01\n" +
 	"\x12ListMyListsRequest\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x8c\x01\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x8c\x01\n" +
 	"\x13ListMyListsResponse\x12.\n" +
 	"\x05lists\x18\x01 \x03(\v2\x18.music.central.v1.MyListR\x05lists\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -3072,12 +3141,13 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x04list\x18\x01 \x01(\v2\x16.music.central.v1.ListR\x04list\"#\n" +
 	"\x11DeleteListRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"\x14\n" +
-	"\x12DeleteListResponse\"k\n" +
+	"\x12DeleteListResponse\"\x7f\n" +
 	"\x14ListListItemsRequest\x12\x17\n" +
 	"\alist_id\x18\x01 \x01(\tR\x06listId\x12\x1b\n" +
 	"\tpage_size\x18\x02 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x03 \x01(\tR\tpageToken\"\x90\x01\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x04 \x01(\x05R\x04page\"\x90\x01\n" +
 	"\x15ListListItemsResponse\x120\n" +
 	"\x05items\x18\x01 \x03(\v2\x1a.music.central.v1.ListItemR\x05items\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -3113,11 +3183,12 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x15UnmarkListenedRequest\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\"\x18\n" +
-	"\x16UnmarkListenedResponse\"Q\n" +
+	"\x16UnmarkListenedResponse\"e\n" +
 	"\x13ListListenedRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\x9c\x01\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"\x9c\x01\n" +
 	"\x14ListListenedResponse\x12=\n" +
 	"\breleases\x18\x01 \x03(\v2!.music.central.v1.ListenedReleaseR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
@@ -3133,11 +3204,12 @@ const file_music_central_v1_library_proto_rawDesc = "" +
 	"\x15RemoveToListenRequest\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x01 \x01(\tR\treleaseId\"\x18\n" +
-	"\x16RemoveToListenResponse\"Q\n" +
+	"\x16RemoveToListenResponse\"e\n" +
 	"\x13ListToListenRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\x9c\x01\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\"\x9c\x01\n" +
 	"\x14ListToListenResponse\x12=\n" +
 	"\breleases\x18\x01 \x03(\v2!.music.central.v1.ToListenReleaseR\breleases\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +

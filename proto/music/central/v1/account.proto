@@ -169,6 +169,7 @@ message Session {
 message ListSessionsRequest {
   int32 page_size = 1;
   string page_token = 2;
+  int32 page = 3;
 }
 
 message ListSessionsResponse {
