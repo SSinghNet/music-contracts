@@ -25,6 +25,13 @@ service CatalogService {
     };
   }
 
+  rpc ListArtists(ListArtistsRequest) returns (ListArtistsResponse) {
+    option (google.api.http) = {get: "/v1/artists"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc GetArtist(GetArtistRequest) returns (GetArtistResponse) {
     option (google.api.http) = {get: "/v1/artists/{id}"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
@@ -55,6 +62,13 @@ service CatalogService {
 
   rpc Search(SearchRequest) returns (SearchResponse) {
     option (google.api.http) = {get: "/v1/search"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc GetNewMusicFilters(GetNewMusicFiltersRequest) returns (GetNewMusicFiltersResponse) {
+    option (google.api.http) = {get: "/v1/new-music/filters"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       security: {}
     };
@@ -109,6 +123,7 @@ message ListReleasesRequest {
 message ListReleasesResponse {
   repeated ReleaseSummary releases = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message GetReleaseRequest {
@@ -117,6 +132,17 @@ message GetReleaseRequest {
 
 message GetReleaseResponse {
   Release release = 1;
+}
+
+message ListArtistsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListArtistsResponse {
+  repeated ArtistSummary artists = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message GetArtistRequest {
@@ -138,6 +164,7 @@ message ListArtistReleasesRequest {
 message ListArtistReleasesResponse {
   repeated ReleaseSummary releases = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message ListTagsRequest {
@@ -148,6 +175,7 @@ message ListTagsRequest {
 message ListTagsResponse {
   repeated Tag tags = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message ListTagReleasesRequest {
@@ -161,6 +189,7 @@ message ListTagReleasesRequest {
 message ListTagReleasesResponse {
   repeated ReleaseSummary releases = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message SearchRequest {
@@ -176,6 +205,17 @@ message SearchResponse {
   repeated Tag tags = 3;
   repeated List lists = 4;
   string next_page_token = 5;
+  int32 total_releases = 6;
+  int32 total_artists = 7;
+  int32 total_tags = 8;
+  int32 total_lists = 9;
+}
+
+message GetNewMusicFiltersRequest {}
+
+message GetNewMusicFiltersResponse {
+  repeated string sources = 1;
+  repeated string special_labels = 2;
 }
 
 message ListNewMusicRequest {
@@ -191,4 +231,5 @@ message ListNewMusicRequest {
 message ListNewMusicResponse {
   repeated NewMusicItem items = 1;
   string next_page_token = 2;
+  int32 total_size = 3;
 }
