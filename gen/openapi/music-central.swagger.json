@@ -6387,6 +6387,9 @@
             "type": "object",
             "$ref": "#/definitions/ReleaseRecordLabel"
           }
+        },
+        "description": {
+          "$ref": "#/definitions/SourcedText"
         }
       }
     },

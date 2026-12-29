@@ -971,17 +971,19 @@ func (x *Label) GetCatalogNumber() string {
 }
 
 type LabelDetails struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Country       string                 `protobuf:"bytes,3,opt,name=country,proto3" json:"country,omitempty"`
-	BeginDate     *date.Date             `protobuf:"bytes,4,opt,name=begin_date,json=beginDate,proto3" json:"begin_date,omitempty"`
-	EndDate       *date.Date             `protobuf:"bytes,5,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
-	Ended         bool                   `protobuf:"varint,6,opt,name=ended,proto3" json:"ended,omitempty"`
-	Links         []*Link                `protobuf:"bytes,7,rep,name=links,proto3" json:"links,omitempty"`
-	Parents       []*LabelRef            `protobuf:"bytes,8,rep,name=parents,proto3" json:"parents,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name               string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Country            string                 `protobuf:"bytes,3,opt,name=country,proto3" json:"country,omitempty"`
+	BeginDate          *date.Date             `protobuf:"bytes,4,opt,name=begin_date,json=beginDate,proto3" json:"begin_date,omitempty"`
+	EndDate            *date.Date             `protobuf:"bytes,5,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
+	Ended              bool                   `protobuf:"varint,6,opt,name=ended,proto3" json:"ended,omitempty"`
+	Links              []*Link                `protobuf:"bytes,7,rep,name=links,proto3" json:"links,omitempty"`
+	Parents            []*LabelRef            `protobuf:"bytes,8,rep,name=parents,proto3" json:"parents,omitempty"`
+	Description        *SourcedText           `protobuf:"bytes,9,opt,name=description,proto3" json:"description,omitempty"`
+	UnavailableSources []Source               `protobuf:"varint,10,rep,packed,name=unavailable_sources,json=unavailableSources,proto3,enum=music.metadata.v1.Source" json:"unavailable_sources,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *LabelDetails) Reset() {
@@ -1066,6 +1068,20 @@ func (x *LabelDetails) GetLinks() []*Link {
 func (x *LabelDetails) GetParents() []*LabelRef {
 	if x != nil {
 		return x.Parents
+	}
+	return nil
+}
+
+func (x *LabelDetails) GetDescription() *SourcedText {
+	if x != nil {
+		return x.Description
+	}
+	return nil
+}
+
+func (x *LabelDetails) GetUnavailableSources() []Source {
+	if x != nil {
+		return x.UnavailableSources
 	}
 	return nil
 }
@@ -2904,7 +2920,7 @@ const file_music_metadata_v1_metadata_proto_rawDesc = "" +
 	"\x05Label\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12%\n" +
-	"\x0ecatalog_number\x18\x03 \x01(\tR\rcatalogNumber\"\xa8\x02\n" +
+	"\x0ecatalog_number\x18\x03 \x01(\tR\rcatalogNumber\"\xb6\x03\n" +
 	"\fLabelDetails\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2914,7 +2930,10 @@ const file_music_metadata_v1_metadata_proto_rawDesc = "" +
 	"\bend_date\x18\x05 \x01(\v2\x11.google.type.DateR\aendDate\x12\x14\n" +
 	"\x05ended\x18\x06 \x01(\bR\x05ended\x12-\n" +
 	"\x05links\x18\a \x03(\v2\x17.music.metadata.v1.LinkR\x05links\x125\n" +
-	"\aparents\x18\b \x03(\v2\x1b.music.metadata.v1.LabelRefR\aparents\".\n" +
+	"\aparents\x18\b \x03(\v2\x1b.music.metadata.v1.LabelRefR\aparents\x12@\n" +
+	"\vdescription\x18\t \x01(\v2\x1e.music.metadata.v1.SourcedTextR\vdescription\x12J\n" +
+	"\x13unavailable_sources\x18\n" +
+	" \x03(\x0e2\x19.music.metadata.v1.SourceR\x12unavailableSources\".\n" +
 	"\bLabelRef\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"\x84\x01\n" +
@@ -3172,53 +3191,55 @@ var file_music_metadata_v1_metadata_proto_depIdxs = []int32{
 	42, // 26: music.metadata.v1.LabelDetails.end_date:type_name -> google.type.Date
 	19, // 27: music.metadata.v1.LabelDetails.links:type_name -> music.metadata.v1.Link
 	12, // 28: music.metadata.v1.LabelDetails.parents:type_name -> music.metadata.v1.LabelRef
-	14, // 29: music.metadata.v1.Medium.tracks:type_name -> music.metadata.v1.Track
-	43, // 30: music.metadata.v1.Track.duration:type_name -> google.protobuf.Duration
-	16, // 31: music.metadata.v1.Track.artist_credits:type_name -> music.metadata.v1.ArtistCredit
-	16, // 32: music.metadata.v1.Recording.artist_credits:type_name -> music.metadata.v1.ArtistCredit
-	43, // 33: music.metadata.v1.Recording.duration:type_name -> google.protobuf.Duration
-	42, // 34: music.metadata.v1.Recording.first_release_date:type_name -> google.type.Date
-	24, // 35: music.metadata.v1.Recording.releases:type_name -> music.metadata.v1.ReleaseSummary
-	1,  // 36: music.metadata.v1.ArtistSummary.type:type_name -> music.metadata.v1.ArtistType
-	16, // 37: music.metadata.v1.ReleaseSummary.artist_credits:type_name -> music.metadata.v1.ArtistCredit
-	2,  // 38: music.metadata.v1.ReleaseSummary.primary_type:type_name -> music.metadata.v1.ReleaseType
-	42, // 39: music.metadata.v1.ReleaseSummary.first_release_date:type_name -> google.type.Date
-	0,  // 40: music.metadata.v1.SearchRequest.types:type_name -> music.metadata.v1.EntityType
-	23, // 41: music.metadata.v1.SearchResponse.artists:type_name -> music.metadata.v1.ArtistSummary
-	24, // 42: music.metadata.v1.SearchResponse.releases:type_name -> music.metadata.v1.ReleaseSummary
-	5,  // 43: music.metadata.v1.GetArtistResponse.artist:type_name -> music.metadata.v1.Artist
-	7,  // 44: music.metadata.v1.GetReleaseResponse.release:type_name -> music.metadata.v1.Release
-	9,  // 45: music.metadata.v1.ListEditionsResponse.editions:type_name -> music.metadata.v1.EditionSummary
-	15, // 46: music.metadata.v1.GetTrackResponse.recording:type_name -> music.metadata.v1.Recording
-	2,  // 47: music.metadata.v1.ListArtistReleasesRequest.types:type_name -> music.metadata.v1.ReleaseType
-	24, // 48: music.metadata.v1.ListArtistReleasesResponse.releases:type_name -> music.metadata.v1.ReleaseSummary
-	11, // 49: music.metadata.v1.GetLabelResponse.label:type_name -> music.metadata.v1.LabelDetails
-	3,  // 50: music.metadata.v1.MatchReleaseRequest.kind:type_name -> music.metadata.v1.ReleaseKind
-	42, // 51: music.metadata.v1.MatchReleaseRequest.reference_date:type_name -> google.type.Date
-	41, // 52: music.metadata.v1.MatchReleaseResponse.match:type_name -> music.metadata.v1.ReleaseMatch
-	41, // 53: music.metadata.v1.MatchReleaseResponse.candidates:type_name -> music.metadata.v1.ReleaseMatch
-	24, // 54: music.metadata.v1.ReleaseMatch.release:type_name -> music.metadata.v1.ReleaseSummary
-	25, // 55: music.metadata.v1.MetadataService.Search:input_type -> music.metadata.v1.SearchRequest
-	27, // 56: music.metadata.v1.MetadataService.GetArtist:input_type -> music.metadata.v1.GetArtistRequest
-	29, // 57: music.metadata.v1.MetadataService.GetRelease:input_type -> music.metadata.v1.GetReleaseRequest
-	31, // 58: music.metadata.v1.MetadataService.ListEditions:input_type -> music.metadata.v1.ListEditionsRequest
-	33, // 59: music.metadata.v1.MetadataService.GetTrack:input_type -> music.metadata.v1.GetTrackRequest
-	35, // 60: music.metadata.v1.MetadataService.ListArtistReleases:input_type -> music.metadata.v1.ListArtistReleasesRequest
-	37, // 61: music.metadata.v1.MetadataService.GetLabel:input_type -> music.metadata.v1.GetLabelRequest
-	39, // 62: music.metadata.v1.MetadataService.MatchRelease:input_type -> music.metadata.v1.MatchReleaseRequest
-	26, // 63: music.metadata.v1.MetadataService.Search:output_type -> music.metadata.v1.SearchResponse
-	28, // 64: music.metadata.v1.MetadataService.GetArtist:output_type -> music.metadata.v1.GetArtistResponse
-	30, // 65: music.metadata.v1.MetadataService.GetRelease:output_type -> music.metadata.v1.GetReleaseResponse
-	32, // 66: music.metadata.v1.MetadataService.ListEditions:output_type -> music.metadata.v1.ListEditionsResponse
-	34, // 67: music.metadata.v1.MetadataService.GetTrack:output_type -> music.metadata.v1.GetTrackResponse
-	36, // 68: music.metadata.v1.MetadataService.ListArtistReleases:output_type -> music.metadata.v1.ListArtistReleasesResponse
-	38, // 69: music.metadata.v1.MetadataService.GetLabel:output_type -> music.metadata.v1.GetLabelResponse
-	40, // 70: music.metadata.v1.MetadataService.MatchRelease:output_type -> music.metadata.v1.MatchReleaseResponse
-	63, // [63:71] is the sub-list for method output_type
-	55, // [55:63] is the sub-list for method input_type
-	55, // [55:55] is the sub-list for extension type_name
-	55, // [55:55] is the sub-list for extension extendee
-	0,  // [0:55] is the sub-list for field type_name
+	20, // 29: music.metadata.v1.LabelDetails.description:type_name -> music.metadata.v1.SourcedText
+	4,  // 30: music.metadata.v1.LabelDetails.unavailable_sources:type_name -> music.metadata.v1.Source
+	14, // 31: music.metadata.v1.Medium.tracks:type_name -> music.metadata.v1.Track
+	43, // 32: music.metadata.v1.Track.duration:type_name -> google.protobuf.Duration
+	16, // 33: music.metadata.v1.Track.artist_credits:type_name -> music.metadata.v1.ArtistCredit
+	16, // 34: music.metadata.v1.Recording.artist_credits:type_name -> music.metadata.v1.ArtistCredit
+	43, // 35: music.metadata.v1.Recording.duration:type_name -> google.protobuf.Duration
+	42, // 36: music.metadata.v1.Recording.first_release_date:type_name -> google.type.Date
+	24, // 37: music.metadata.v1.Recording.releases:type_name -> music.metadata.v1.ReleaseSummary
+	1,  // 38: music.metadata.v1.ArtistSummary.type:type_name -> music.metadata.v1.ArtistType
+	16, // 39: music.metadata.v1.ReleaseSummary.artist_credits:type_name -> music.metadata.v1.ArtistCredit
+	2,  // 40: music.metadata.v1.ReleaseSummary.primary_type:type_name -> music.metadata.v1.ReleaseType
+	42, // 41: music.metadata.v1.ReleaseSummary.first_release_date:type_name -> google.type.Date
+	0,  // 42: music.metadata.v1.SearchRequest.types:type_name -> music.metadata.v1.EntityType
+	23, // 43: music.metadata.v1.SearchResponse.artists:type_name -> music.metadata.v1.ArtistSummary
+	24, // 44: music.metadata.v1.SearchResponse.releases:type_name -> music.metadata.v1.ReleaseSummary
+	5,  // 45: music.metadata.v1.GetArtistResponse.artist:type_name -> music.metadata.v1.Artist
+	7,  // 46: music.metadata.v1.GetReleaseResponse.release:type_name -> music.metadata.v1.Release
+	9,  // 47: music.metadata.v1.ListEditionsResponse.editions:type_name -> music.metadata.v1.EditionSummary
+	15, // 48: music.metadata.v1.GetTrackResponse.recording:type_name -> music.metadata.v1.Recording
+	2,  // 49: music.metadata.v1.ListArtistReleasesRequest.types:type_name -> music.metadata.v1.ReleaseType
+	24, // 50: music.metadata.v1.ListArtistReleasesResponse.releases:type_name -> music.metadata.v1.ReleaseSummary
+	11, // 51: music.metadata.v1.GetLabelResponse.label:type_name -> music.metadata.v1.LabelDetails
+	3,  // 52: music.metadata.v1.MatchReleaseRequest.kind:type_name -> music.metadata.v1.ReleaseKind
+	42, // 53: music.metadata.v1.MatchReleaseRequest.reference_date:type_name -> google.type.Date
+	41, // 54: music.metadata.v1.MatchReleaseResponse.match:type_name -> music.metadata.v1.ReleaseMatch
+	41, // 55: music.metadata.v1.MatchReleaseResponse.candidates:type_name -> music.metadata.v1.ReleaseMatch
+	24, // 56: music.metadata.v1.ReleaseMatch.release:type_name -> music.metadata.v1.ReleaseSummary
+	25, // 57: music.metadata.v1.MetadataService.Search:input_type -> music.metadata.v1.SearchRequest
+	27, // 58: music.metadata.v1.MetadataService.GetArtist:input_type -> music.metadata.v1.GetArtistRequest
+	29, // 59: music.metadata.v1.MetadataService.GetRelease:input_type -> music.metadata.v1.GetReleaseRequest
+	31, // 60: music.metadata.v1.MetadataService.ListEditions:input_type -> music.metadata.v1.ListEditionsRequest
+	33, // 61: music.metadata.v1.MetadataService.GetTrack:input_type -> music.metadata.v1.GetTrackRequest
+	35, // 62: music.metadata.v1.MetadataService.ListArtistReleases:input_type -> music.metadata.v1.ListArtistReleasesRequest
+	37, // 63: music.metadata.v1.MetadataService.GetLabel:input_type -> music.metadata.v1.GetLabelRequest
+	39, // 64: music.metadata.v1.MetadataService.MatchRelease:input_type -> music.metadata.v1.MatchReleaseRequest
+	26, // 65: music.metadata.v1.MetadataService.Search:output_type -> music.metadata.v1.SearchResponse
+	28, // 66: music.metadata.v1.MetadataService.GetArtist:output_type -> music.metadata.v1.GetArtistResponse
+	30, // 67: music.metadata.v1.MetadataService.GetRelease:output_type -> music.metadata.v1.GetReleaseResponse
+	32, // 68: music.metadata.v1.MetadataService.ListEditions:output_type -> music.metadata.v1.ListEditionsResponse
+	34, // 69: music.metadata.v1.MetadataService.GetTrack:output_type -> music.metadata.v1.GetTrackResponse
+	36, // 70: music.metadata.v1.MetadataService.ListArtistReleases:output_type -> music.metadata.v1.ListArtistReleasesResponse
+	38, // 71: music.metadata.v1.MetadataService.GetLabel:output_type -> music.metadata.v1.GetLabelResponse
+	40, // 72: music.metadata.v1.MetadataService.MatchRelease:output_type -> music.metadata.v1.MatchReleaseResponse
+	65, // [65:73] is the sub-list for method output_type
+	57, // [57:65] is the sub-list for method input_type
+	57, // [57:57] is the sub-list for extension type_name
+	57, // [57:57] is the sub-list for extension extendee
+	0,  // [0:57] is the sub-list for field type_name
 }
 
 func init() { file_music_metadata_v1_metadata_proto_init() }

@@ -167,6 +167,8 @@ message LabelDetails {
   bool ended = 6;
   repeated Link links = 7;
   repeated LabelRef parents = 8;
+  SourcedText description = 9;
+  repeated Source unavailable_sources = 10;
 }
 
 message LabelRef {

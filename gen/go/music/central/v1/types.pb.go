@@ -1600,6 +1600,7 @@ type RecordLabelDetails struct {
 	Ended         bool                   `protobuf:"varint,5,opt,name=ended,proto3" json:"ended,omitempty"`
 	Links         []*Link                `protobuf:"bytes,6,rep,name=links,proto3" json:"links,omitempty"`
 	Parents       []*ReleaseRecordLabel  `protobuf:"bytes,7,rep,name=parents,proto3" json:"parents,omitempty"`
+	Description   *SourcedText           `protobuf:"bytes,8,opt,name=description,proto3" json:"description,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1679,6 +1680,13 @@ func (x *RecordLabelDetails) GetLinks() []*Link {
 func (x *RecordLabelDetails) GetParents() []*ReleaseRecordLabel {
 	if x != nil {
 		return x.Parents
+	}
+	return nil
+}
+
+func (x *RecordLabelDetails) GetDescription() *SourcedText {
+	if x != nil {
+		return x.Description
 	}
 	return nil
 }
@@ -2251,7 +2259,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\vRecordLabel\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
-	"\rrelease_count\x18\x03 \x01(\x05R\freleaseCount\"\xb9\x02\n" +
+	"\rrelease_count\x18\x03 \x01(\x05R\freleaseCount\"\xfa\x02\n" +
 	"\x12RecordLabelDetails\x12%\n" +
 	"\x0emusicbrainz_id\x18\x01 \x01(\tR\rmusicbrainzId\x12\x18\n" +
 	"\acountry\x18\x02 \x01(\tR\acountry\x120\n" +
@@ -2260,7 +2268,8 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\bend_date\x18\x04 \x01(\v2\x11.google.type.DateR\aendDate\x12\x14\n" +
 	"\x05ended\x18\x05 \x01(\bR\x05ended\x12,\n" +
 	"\x05links\x18\x06 \x03(\v2\x16.music.central.v1.LinkR\x05links\x12>\n" +
-	"\aparents\x18\a \x03(\v2$.music.central.v1.ReleaseRecordLabelR\aparents\"\x9d\x02\n" +
+	"\aparents\x18\a \x03(\v2$.music.central.v1.ReleaseRecordLabelR\aparents\x12?\n" +
+	"\vdescription\x18\b \x01(\v2\x1d.music.central.v1.SourcedTextR\vdescription\"\x9d\x02\n" +
 	"\aProfile\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +
@@ -2409,19 +2418,20 @@ var file_music_central_v1_types_proto_depIdxs = []int32{
 	26, // 31: music.central.v1.RecordLabelDetails.end_date:type_name -> google.type.Date
 	5,  // 32: music.central.v1.RecordLabelDetails.links:type_name -> music.central.v1.Link
 	11, // 33: music.central.v1.RecordLabelDetails.parents:type_name -> music.central.v1.ReleaseRecordLabel
-	22, // 34: music.central.v1.Review.user:type_name -> music.central.v1.UserSummary
-	8,  // 35: music.central.v1.Review.release:type_name -> music.central.v1.ReleaseSummary
-	28, // 36: music.central.v1.Review.created_at:type_name -> google.protobuf.Timestamp
-	28, // 37: music.central.v1.Review.updated_at:type_name -> google.protobuf.Timestamp
-	22, // 38: music.central.v1.List.user:type_name -> music.central.v1.UserSummary
-	28, // 39: music.central.v1.List.created_at:type_name -> google.protobuf.Timestamp
-	28, // 40: music.central.v1.List.updated_at:type_name -> google.protobuf.Timestamp
-	8,  // 41: music.central.v1.ListItem.release:type_name -> music.central.v1.ReleaseSummary
-	42, // [42:42] is the sub-list for method output_type
-	42, // [42:42] is the sub-list for method input_type
-	42, // [42:42] is the sub-list for extension type_name
-	42, // [42:42] is the sub-list for extension extendee
-	0,  // [0:42] is the sub-list for field type_name
+	6,  // 34: music.central.v1.RecordLabelDetails.description:type_name -> music.central.v1.SourcedText
+	22, // 35: music.central.v1.Review.user:type_name -> music.central.v1.UserSummary
+	8,  // 36: music.central.v1.Review.release:type_name -> music.central.v1.ReleaseSummary
+	28, // 37: music.central.v1.Review.created_at:type_name -> google.protobuf.Timestamp
+	28, // 38: music.central.v1.Review.updated_at:type_name -> google.protobuf.Timestamp
+	22, // 39: music.central.v1.List.user:type_name -> music.central.v1.UserSummary
+	28, // 40: music.central.v1.List.created_at:type_name -> google.protobuf.Timestamp
+	28, // 41: music.central.v1.List.updated_at:type_name -> google.protobuf.Timestamp
+	8,  // 42: music.central.v1.ListItem.release:type_name -> music.central.v1.ReleaseSummary
+	43, // [43:43] is the sub-list for method output_type
+	43, // [43:43] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_types_proto_init() }
