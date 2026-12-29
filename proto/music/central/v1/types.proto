@@ -183,6 +183,16 @@ message RecordLabel {
   int32 release_count = 3;
 }
 
+message RecordLabelDetails {
+  string musicbrainz_id = 1;
+  string country = 2;
+  google.type.Date begin_date = 3;
+  google.type.Date end_date = 4;
+  bool ended = 5;
+  repeated Link links = 6;
+  repeated ReleaseRecordLabel parents = 7;
+}
+
 message Profile {
   string id = 1;
   string username = 2;

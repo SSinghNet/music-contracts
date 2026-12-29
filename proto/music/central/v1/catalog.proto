@@ -267,6 +267,7 @@ message GetRecordLabelRequest {
 
 message GetRecordLabelResponse {
   RecordLabel record_label = 1;
+  RecordLabelDetails details = 2;
 }
 
 message ListRecordLabelReleasesRequest {

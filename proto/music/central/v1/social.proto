@@ -154,6 +154,12 @@ message ArtistStatistics {
   double average_score = 3;
 }
 
+message RecordLabelStatistics {
+  RecordLabel record_label = 1;
+  int32 review_count = 2;
+  double average_score = 3;
+}
+
 message GetUserStatisticsResponse {
   int32 review_count = 1;
   optional double average_score = 2;
@@ -166,6 +172,7 @@ message GetUserStatisticsResponse {
   repeated Review highest_reviews = 9;
   repeated Review lowest_reviews = 10;
   repeated int32 years = 11;
+  repeated RecordLabelStatistics record_labels = 12;
 }
 
 message ExportMyDataRequest {
