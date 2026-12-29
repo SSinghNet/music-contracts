@@ -77,6 +77,7 @@ message Release {
   repeated ReleaseSummary other_editions = 17;
   MusicBrainzReference musicbrainz = 18;
   repeated NewMusicMention new_music = 19;
+  string small_cover_url = 20;
 }
 
 message ReleaseSummary {
@@ -90,6 +91,7 @@ message ReleaseSummary {
   string cover_url = 8;
   optional double average_score = 9;
   repeated ReleaseTag tags = 10;
+  string small_cover_url = 11;
 }
 
 message ReleaseStats {
@@ -207,6 +209,7 @@ message List {
   google.protobuf.Timestamp created_at = 6;
   google.protobuf.Timestamp updated_at = 7;
   repeated string cover_urls = 8;
+  repeated string small_cover_urls = 9;
 }
 
 message ListItem {

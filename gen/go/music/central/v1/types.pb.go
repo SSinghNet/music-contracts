@@ -448,6 +448,7 @@ type Release struct {
 	OtherEditions    []*ReleaseSummary      `protobuf:"bytes,17,rep,name=other_editions,json=otherEditions,proto3" json:"other_editions,omitempty"`
 	Musicbrainz      *MusicBrainzReference  `protobuf:"bytes,18,opt,name=musicbrainz,proto3" json:"musicbrainz,omitempty"`
 	NewMusic         []*NewMusicMention     `protobuf:"bytes,19,rep,name=new_music,json=newMusic,proto3" json:"new_music,omitempty"`
+	SmallCoverUrl    string                 `protobuf:"bytes,20,opt,name=small_cover_url,json=smallCoverUrl,proto3" json:"small_cover_url,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -615,6 +616,13 @@ func (x *Release) GetNewMusic() []*NewMusicMention {
 	return nil
 }
 
+func (x *Release) GetSmallCoverUrl() string {
+	if x != nil {
+		return x.SmallCoverUrl
+	}
+	return ""
+}
+
 type ReleaseSummary struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -627,6 +635,7 @@ type ReleaseSummary struct {
 	CoverUrl       string                 `protobuf:"bytes,8,opt,name=cover_url,json=coverUrl,proto3" json:"cover_url,omitempty"`
 	AverageScore   *float64               `protobuf:"fixed64,9,opt,name=average_score,json=averageScore,proto3,oneof" json:"average_score,omitempty"`
 	Tags           []*ReleaseTag          `protobuf:"bytes,10,rep,name=tags,proto3" json:"tags,omitempty"`
+	SmallCoverUrl  string                 `protobuf:"bytes,11,opt,name=small_cover_url,json=smallCoverUrl,proto3" json:"small_cover_url,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -729,6 +738,13 @@ func (x *ReleaseSummary) GetTags() []*ReleaseTag {
 		return x.Tags
 	}
 	return nil
+}
+
+func (x *ReleaseSummary) GetSmallCoverUrl() string {
+	if x != nil {
+		return x.SmallCoverUrl
+	}
+	return ""
 }
 
 type ReleaseStats struct {
@@ -1724,17 +1740,18 @@ func (x *Review) GetUpdatedAt() *timestamppb.Timestamp {
 }
 
 type List struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	User          *UserSummary           `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	ItemCount     int32                  `protobuf:"varint,5,opt,name=item_count,json=itemCount,proto3" json:"item_count,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	CoverUrls     []string               `protobuf:"bytes,8,rep,name=cover_urls,json=coverUrls,proto3" json:"cover_urls,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	User           *UserSummary           `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
+	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	ItemCount      int32                  `protobuf:"varint,5,opt,name=item_count,json=itemCount,proto3" json:"item_count,omitempty"`
+	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	CoverUrls      []string               `protobuf:"bytes,8,rep,name=cover_urls,json=coverUrls,proto3" json:"cover_urls,omitempty"`
+	SmallCoverUrls []string               `protobuf:"bytes,9,rep,name=small_cover_urls,json=smallCoverUrls,proto3" json:"small_cover_urls,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *List) Reset() {
@@ -1823,6 +1840,13 @@ func (x *List) GetCoverUrls() []string {
 	return nil
 }
 
+func (x *List) GetSmallCoverUrls() []string {
+	if x != nil {
+		return x.SmallCoverUrls
+	}
+	return nil
+}
+
 type ListItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1905,7 +1929,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x04text\x18\x01 \x01(\tR\x04text\x12\x1d\n" +
 	"\n" +
 	"source_url\x18\x02 \x01(\tR\tsourceUrl\x12\x18\n" +
-	"\alicense\x18\x03 \x01(\tR\alicense\"\xc2\a\n" +
+	"\alicense\x18\x03 \x01(\tR\alicense\"\xea\a\n" +
 	"\aRelease\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12E\n" +
@@ -1926,7 +1950,8 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\x05media\x18\x10 \x03(\v2\x18.music.central.v1.MediumR\x05media\x12G\n" +
 	"\x0eother_editions\x18\x11 \x03(\v2 .music.central.v1.ReleaseSummaryR\rotherEditions\x12H\n" +
 	"\vmusicbrainz\x18\x12 \x01(\v2&.music.central.v1.MusicBrainzReferenceR\vmusicbrainz\x12>\n" +
-	"\tnew_music\x18\x13 \x03(\v2!.music.central.v1.NewMusicMentionR\bnewMusic\"\xbc\x03\n" +
+	"\tnew_music\x18\x13 \x03(\v2!.music.central.v1.NewMusicMentionR\bnewMusic\x12&\n" +
+	"\x0fsmall_cover_url\x18\x14 \x01(\tR\rsmallCoverUrl\"\xe4\x03\n" +
 	"\x0eReleaseSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12E\n" +
@@ -1938,7 +1963,8 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\tcover_url\x18\b \x01(\tR\bcoverUrl\x12(\n" +
 	"\raverage_score\x18\t \x01(\x01H\x00R\faverageScore\x88\x01\x01\x120\n" +
 	"\x04tags\x18\n" +
-	" \x03(\v2\x1c.music.central.v1.ReleaseTagR\x04tagsB\x10\n" +
+	" \x03(\v2\x1c.music.central.v1.ReleaseTagR\x04tags\x12&\n" +
+	"\x0fsmall_cover_url\x18\v \x01(\tR\rsmallCoverUrlB\x10\n" +
 	"\x0e_average_score\"\xaf\x02\n" +
 	"\fReleaseStats\x12!\n" +
 	"\freview_count\x18\x01 \x01(\x05R\vreviewCount\x12(\n" +
@@ -2033,7 +2059,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xb3\x02\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xdd\x02\n" +
 	"\x04List\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x121\n" +
 	"\x04user\x18\x02 \x01(\v2\x1d.music.central.v1.UserSummaryR\x04user\x12\x12\n" +
@@ -2046,7 +2072,8 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1d\n" +
 	"\n" +
-	"cover_urls\x18\b \x03(\tR\tcoverUrls\"r\n" +
+	"cover_urls\x18\b \x03(\tR\tcoverUrls\x12(\n" +
+	"\x10small_cover_urls\x18\t \x03(\tR\x0esmallCoverUrls\"r\n" +
 	"\bListItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bposition\x18\x02 \x01(\x05R\bposition\x12:\n" +
