@@ -42,6 +42,8 @@ const (
 	AdminService_UpdateTag_FullMethodName                 = "/music.central.v1.AdminService/UpdateTag"
 	AdminService_DeleteTag_FullMethodName                 = "/music.central.v1.AdminService/DeleteTag"
 	AdminService_MergeTag_FullMethodName                  = "/music.central.v1.AdminService/MergeTag"
+	AdminService_UpdateRecordLabel_FullMethodName         = "/music.central.v1.AdminService/UpdateRecordLabel"
+	AdminService_MergeRecordLabel_FullMethodName          = "/music.central.v1.AdminService/MergeRecordLabel"
 	AdminService_ListCovers_FullMethodName                = "/music.central.v1.AdminService/ListCovers"
 	AdminService_AddCover_FullMethodName                  = "/music.central.v1.AdminService/AddCover"
 	AdminService_ShowCover_FullMethodName                 = "/music.central.v1.AdminService/ShowCover"
@@ -89,6 +91,8 @@ type AdminServiceClient interface {
 	UpdateTag(ctx context.Context, in *UpdateTagRequest, opts ...grpc.CallOption) (*UpdateTagResponse, error)
 	DeleteTag(ctx context.Context, in *DeleteTagRequest, opts ...grpc.CallOption) (*DeleteTagResponse, error)
 	MergeTag(ctx context.Context, in *MergeTagRequest, opts ...grpc.CallOption) (*MergeTagResponse, error)
+	UpdateRecordLabel(ctx context.Context, in *UpdateRecordLabelRequest, opts ...grpc.CallOption) (*UpdateRecordLabelResponse, error)
+	MergeRecordLabel(ctx context.Context, in *MergeRecordLabelRequest, opts ...grpc.CallOption) (*MergeRecordLabelResponse, error)
 	ListCovers(ctx context.Context, in *ListCoversRequest, opts ...grpc.CallOption) (*ListCoversResponse, error)
 	AddCover(ctx context.Context, in *AddCoverRequest, opts ...grpc.CallOption) (*AddCoverResponse, error)
 	ShowCover(ctx context.Context, in *ShowCoverRequest, opts ...grpc.CallOption) (*ShowCoverResponse, error)
@@ -347,6 +351,26 @@ func (c *adminServiceClient) MergeTag(ctx context.Context, in *MergeTagRequest, 
 	return out, nil
 }
 
+func (c *adminServiceClient) UpdateRecordLabel(ctx context.Context, in *UpdateRecordLabelRequest, opts ...grpc.CallOption) (*UpdateRecordLabelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateRecordLabelResponse)
+	err := c.cc.Invoke(ctx, AdminService_UpdateRecordLabel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) MergeRecordLabel(ctx context.Context, in *MergeRecordLabelRequest, opts ...grpc.CallOption) (*MergeRecordLabelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MergeRecordLabelResponse)
+	err := c.cc.Invoke(ctx, AdminService_MergeRecordLabel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) ListCovers(ctx context.Context, in *ListCoversRequest, opts ...grpc.CallOption) (*ListCoversResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListCoversResponse)
@@ -554,6 +578,8 @@ type AdminServiceServer interface {
 	UpdateTag(context.Context, *UpdateTagRequest) (*UpdateTagResponse, error)
 	DeleteTag(context.Context, *DeleteTagRequest) (*DeleteTagResponse, error)
 	MergeTag(context.Context, *MergeTagRequest) (*MergeTagResponse, error)
+	UpdateRecordLabel(context.Context, *UpdateRecordLabelRequest) (*UpdateRecordLabelResponse, error)
+	MergeRecordLabel(context.Context, *MergeRecordLabelRequest) (*MergeRecordLabelResponse, error)
 	ListCovers(context.Context, *ListCoversRequest) (*ListCoversResponse, error)
 	AddCover(context.Context, *AddCoverRequest) (*AddCoverResponse, error)
 	ShowCover(context.Context, *ShowCoverRequest) (*ShowCoverResponse, error)
@@ -650,6 +676,12 @@ func (UnimplementedAdminServiceServer) DeleteTag(context.Context, *DeleteTagRequ
 }
 func (UnimplementedAdminServiceServer) MergeTag(context.Context, *MergeTagRequest) (*MergeTagResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method MergeTag not implemented")
+}
+func (UnimplementedAdminServiceServer) UpdateRecordLabel(context.Context, *UpdateRecordLabelRequest) (*UpdateRecordLabelResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateRecordLabel not implemented")
+}
+func (UnimplementedAdminServiceServer) MergeRecordLabel(context.Context, *MergeRecordLabelRequest) (*MergeRecordLabelResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method MergeRecordLabel not implemented")
 }
 func (UnimplementedAdminServiceServer) ListCovers(context.Context, *ListCoversRequest) (*ListCoversResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCovers not implemented")
@@ -1140,6 +1172,42 @@ func _AdminService_MergeTag_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_UpdateRecordLabel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateRecordLabelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).UpdateRecordLabel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_UpdateRecordLabel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).UpdateRecordLabel(ctx, req.(*UpdateRecordLabelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_MergeRecordLabel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MergeRecordLabelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).MergeRecordLabel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_MergeRecordLabel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).MergeRecordLabel(ctx, req.(*MergeRecordLabelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_ListCovers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListCoversRequest)
 	if err := dec(in); err != nil {
@@ -1562,6 +1630,14 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MergeTag",
 			Handler:    _AdminService_MergeTag_Handler,
+		},
+		{
+			MethodName: "UpdateRecordLabel",
+			Handler:    _AdminService_UpdateRecordLabel_Handler,
+		},
+		{
+			MethodName: "MergeRecordLabel",
+			Handler:    _AdminService_MergeRecordLabel_Handler,
 		},
 		{
 			MethodName: "ListCovers",

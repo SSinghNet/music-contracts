@@ -33,6 +33,10 @@ service MetadataService {
     option (google.api.http) = {get: "/v1/artists/{artist_id}/releases"};
   }
 
+  rpc GetLabel(GetLabelRequest) returns (GetLabelResponse) {
+    option (google.api.http) = {get: "/v1/labels/{id}"};
+  }
+
   rpc MatchRelease(MatchReleaseRequest) returns (MatchReleaseResponse) {
     option (google.api.http) = {
       post: "/v1/releases:match"
@@ -152,6 +156,22 @@ message Label {
   string id = 1;
   string name = 2;
   string catalog_number = 3;
+}
+
+message LabelDetails {
+  string id = 1;
+  string name = 2;
+  string country = 3;
+  google.type.Date begin_date = 4;
+  google.type.Date end_date = 5;
+  bool ended = 6;
+  repeated Link links = 7;
+  repeated LabelRef parents = 8;
+}
+
+message LabelRef {
+  string id = 1;
+  string name = 2;
 }
 
 message Medium {
@@ -294,6 +314,14 @@ message ListArtistReleasesResponse {
   repeated ReleaseSummary releases = 1;
   int32 total_releases = 2;
   string next_page_token = 3;
+}
+
+message GetLabelRequest {
+  string id = 1;
+}
+
+message GetLabelResponse {
+  LabelDetails label = 1;
 }
 
 message MatchReleaseRequest {

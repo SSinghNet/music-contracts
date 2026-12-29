@@ -1082,26 +1082,87 @@ func (x *ArtistStatistics) GetAverageScore() float64 {
 	return 0
 }
 
+type RecordLabelStatistics struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RecordLabel   *RecordLabel           `protobuf:"bytes,1,opt,name=record_label,json=recordLabel,proto3" json:"record_label,omitempty"`
+	ReviewCount   int32                  `protobuf:"varint,2,opt,name=review_count,json=reviewCount,proto3" json:"review_count,omitempty"`
+	AverageScore  float64                `protobuf:"fixed64,3,opt,name=average_score,json=averageScore,proto3" json:"average_score,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordLabelStatistics) Reset() {
+	*x = RecordLabelStatistics{}
+	mi := &file_music_central_v1_social_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordLabelStatistics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordLabelStatistics) ProtoMessage() {}
+
+func (x *RecordLabelStatistics) ProtoReflect() protoreflect.Message {
+	mi := &file_music_central_v1_social_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordLabelStatistics.ProtoReflect.Descriptor instead.
+func (*RecordLabelStatistics) Descriptor() ([]byte, []int) {
+	return file_music_central_v1_social_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *RecordLabelStatistics) GetRecordLabel() *RecordLabel {
+	if x != nil {
+		return x.RecordLabel
+	}
+	return nil
+}
+
+func (x *RecordLabelStatistics) GetReviewCount() int32 {
+	if x != nil {
+		return x.ReviewCount
+	}
+	return 0
+}
+
+func (x *RecordLabelStatistics) GetAverageScore() float64 {
+	if x != nil {
+		return x.AverageScore
+	}
+	return 0
+}
+
 type GetUserStatisticsResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	ReviewCount    int32                  `protobuf:"varint,1,opt,name=review_count,json=reviewCount,proto3" json:"review_count,omitempty"`
-	AverageScore   *float64               `protobuf:"fixed64,2,opt,name=average_score,json=averageScore,proto3,oneof" json:"average_score,omitempty"`
-	ArtistCount    int32                  `protobuf:"varint,3,opt,name=artist_count,json=artistCount,proto3" json:"artist_count,omitempty"`
-	Scores         []*ScoreCount          `protobuf:"bytes,4,rep,name=scores,proto3" json:"scores,omitempty"`
-	ReviewMonths   []*PeriodCount         `protobuf:"bytes,5,rep,name=review_months,json=reviewMonths,proto3" json:"review_months,omitempty"`
-	ReleaseDecades []*PeriodCount         `protobuf:"bytes,6,rep,name=release_decades,json=releaseDecades,proto3" json:"release_decades,omitempty"`
-	Tags           []*TagStatistics       `protobuf:"bytes,7,rep,name=tags,proto3" json:"tags,omitempty"`
-	Artists        []*ArtistStatistics    `protobuf:"bytes,8,rep,name=artists,proto3" json:"artists,omitempty"`
-	HighestReviews []*Review              `protobuf:"bytes,9,rep,name=highest_reviews,json=highestReviews,proto3" json:"highest_reviews,omitempty"`
-	LowestReviews  []*Review              `protobuf:"bytes,10,rep,name=lowest_reviews,json=lowestReviews,proto3" json:"lowest_reviews,omitempty"`
-	Years          []int32                `protobuf:"varint,11,rep,packed,name=years,proto3" json:"years,omitempty"`
+	state          protoimpl.MessageState   `protogen:"open.v1"`
+	ReviewCount    int32                    `protobuf:"varint,1,opt,name=review_count,json=reviewCount,proto3" json:"review_count,omitempty"`
+	AverageScore   *float64                 `protobuf:"fixed64,2,opt,name=average_score,json=averageScore,proto3,oneof" json:"average_score,omitempty"`
+	ArtistCount    int32                    `protobuf:"varint,3,opt,name=artist_count,json=artistCount,proto3" json:"artist_count,omitempty"`
+	Scores         []*ScoreCount            `protobuf:"bytes,4,rep,name=scores,proto3" json:"scores,omitempty"`
+	ReviewMonths   []*PeriodCount           `protobuf:"bytes,5,rep,name=review_months,json=reviewMonths,proto3" json:"review_months,omitempty"`
+	ReleaseDecades []*PeriodCount           `protobuf:"bytes,6,rep,name=release_decades,json=releaseDecades,proto3" json:"release_decades,omitempty"`
+	Tags           []*TagStatistics         `protobuf:"bytes,7,rep,name=tags,proto3" json:"tags,omitempty"`
+	Artists        []*ArtistStatistics      `protobuf:"bytes,8,rep,name=artists,proto3" json:"artists,omitempty"`
+	HighestReviews []*Review                `protobuf:"bytes,9,rep,name=highest_reviews,json=highestReviews,proto3" json:"highest_reviews,omitempty"`
+	LowestReviews  []*Review                `protobuf:"bytes,10,rep,name=lowest_reviews,json=lowestReviews,proto3" json:"lowest_reviews,omitempty"`
+	Years          []int32                  `protobuf:"varint,11,rep,packed,name=years,proto3" json:"years,omitempty"`
+	RecordLabels   []*RecordLabelStatistics `protobuf:"bytes,12,rep,name=record_labels,json=recordLabels,proto3" json:"record_labels,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetUserStatisticsResponse) Reset() {
 	*x = GetUserStatisticsResponse{}
-	mi := &file_music_central_v1_social_proto_msgTypes[18]
+	mi := &file_music_central_v1_social_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1113,7 +1174,7 @@ func (x *GetUserStatisticsResponse) String() string {
 func (*GetUserStatisticsResponse) ProtoMessage() {}
 
 func (x *GetUserStatisticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_social_proto_msgTypes[18]
+	mi := &file_music_central_v1_social_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1126,7 +1187,7 @@ func (x *GetUserStatisticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserStatisticsResponse.ProtoReflect.Descriptor instead.
 func (*GetUserStatisticsResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_social_proto_rawDescGZIP(), []int{18}
+	return file_music_central_v1_social_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetUserStatisticsResponse) GetReviewCount() int32 {
@@ -1206,6 +1267,13 @@ func (x *GetUserStatisticsResponse) GetYears() []int32 {
 	return nil
 }
 
+func (x *GetUserStatisticsResponse) GetRecordLabels() []*RecordLabelStatistics {
+	if x != nil {
+		return x.RecordLabels
+	}
+	return nil
+}
+
 type ExportMyDataRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Kind          ExportKind             `protobuf:"varint,1,opt,name=kind,proto3,enum=music.central.v1.ExportKind" json:"kind,omitempty"`
@@ -1215,7 +1283,7 @@ type ExportMyDataRequest struct {
 
 func (x *ExportMyDataRequest) Reset() {
 	*x = ExportMyDataRequest{}
-	mi := &file_music_central_v1_social_proto_msgTypes[19]
+	mi := &file_music_central_v1_social_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1227,7 +1295,7 @@ func (x *ExportMyDataRequest) String() string {
 func (*ExportMyDataRequest) ProtoMessage() {}
 
 func (x *ExportMyDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_social_proto_msgTypes[19]
+	mi := &file_music_central_v1_social_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1240,7 +1308,7 @@ func (x *ExportMyDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportMyDataRequest.ProtoReflect.Descriptor instead.
 func (*ExportMyDataRequest) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_social_proto_rawDescGZIP(), []int{19}
+	return file_music_central_v1_social_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ExportMyDataRequest) GetKind() ExportKind {
@@ -1261,7 +1329,7 @@ type ExportMyDataResponse struct {
 
 func (x *ExportMyDataResponse) Reset() {
 	*x = ExportMyDataResponse{}
-	mi := &file_music_central_v1_social_proto_msgTypes[20]
+	mi := &file_music_central_v1_social_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1273,7 +1341,7 @@ func (x *ExportMyDataResponse) String() string {
 func (*ExportMyDataResponse) ProtoMessage() {}
 
 func (x *ExportMyDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_music_central_v1_social_proto_msgTypes[20]
+	mi := &file_music_central_v1_social_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1286,7 +1354,7 @@ func (x *ExportMyDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportMyDataResponse.ProtoReflect.Descriptor instead.
 func (*ExportMyDataResponse) Descriptor() ([]byte, []int) {
-	return file_music_central_v1_social_proto_rawDescGZIP(), []int{20}
+	return file_music_central_v1_social_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ExportMyDataResponse) GetFileName() string {
@@ -1384,7 +1452,11 @@ const file_music_central_v1_social_proto_rawDesc = "" +
 	"\x10ArtistStatistics\x127\n" +
 	"\x06artist\x18\x01 \x01(\v2\x1f.music.central.v1.ArtistSummaryR\x06artist\x12!\n" +
 	"\freview_count\x18\x02 \x01(\x05R\vreviewCount\x12#\n" +
-	"\raverage_score\x18\x03 \x01(\x01R\faverageScore\"\xec\x04\n" +
+	"\raverage_score\x18\x03 \x01(\x01R\faverageScore\"\xa1\x01\n" +
+	"\x15RecordLabelStatistics\x12@\n" +
+	"\frecord_label\x18\x01 \x01(\v2\x1d.music.central.v1.RecordLabelR\vrecordLabel\x12!\n" +
+	"\freview_count\x18\x02 \x01(\x05R\vreviewCount\x12#\n" +
+	"\raverage_score\x18\x03 \x01(\x01R\faverageScore\"\xba\x05\n" +
 	"\x19GetUserStatisticsResponse\x12!\n" +
 	"\freview_count\x18\x01 \x01(\x05R\vreviewCount\x12(\n" +
 	"\raverage_score\x18\x02 \x01(\x01H\x00R\faverageScore\x88\x01\x01\x12!\n" +
@@ -1397,7 +1469,8 @@ const file_music_central_v1_social_proto_rawDesc = "" +
 	"\x0fhighest_reviews\x18\t \x03(\v2\x18.music.central.v1.ReviewR\x0ehighestReviews\x12?\n" +
 	"\x0elowest_reviews\x18\n" +
 	" \x03(\v2\x18.music.central.v1.ReviewR\rlowestReviews\x12\x14\n" +
-	"\x05years\x18\v \x03(\x05R\x05yearsB\x10\n" +
+	"\x05years\x18\v \x03(\x05R\x05years\x12L\n" +
+	"\rrecord_labels\x18\f \x03(\v2'.music.central.v1.RecordLabelStatisticsR\frecordLabelsB\x10\n" +
 	"\x0e_average_score\"G\n" +
 	"\x13ExportMyDataRequest\x120\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x1c.music.central.v1.ExportKindR\x04kind\"p\n" +
@@ -1435,7 +1508,7 @@ func file_music_central_v1_social_proto_rawDescGZIP() []byte {
 }
 
 var file_music_central_v1_social_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_music_central_v1_social_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_music_central_v1_social_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_music_central_v1_social_proto_goTypes = []any{
 	(ExportKind)(0),                   // 0: music.central.v1.ExportKind
 	(*FollowUserRequest)(nil),         // 1: music.central.v1.FollowUserRequest
@@ -1456,54 +1529,58 @@ var file_music_central_v1_social_proto_goTypes = []any{
 	(*PeriodCount)(nil),               // 16: music.central.v1.PeriodCount
 	(*TagStatistics)(nil),             // 17: music.central.v1.TagStatistics
 	(*ArtistStatistics)(nil),          // 18: music.central.v1.ArtistStatistics
-	(*GetUserStatisticsResponse)(nil), // 19: music.central.v1.GetUserStatisticsResponse
-	(*ExportMyDataRequest)(nil),       // 20: music.central.v1.ExportMyDataRequest
-	(*ExportMyDataResponse)(nil),      // 21: music.central.v1.ExportMyDataResponse
-	(*UserSummary)(nil),               // 22: music.central.v1.UserSummary
-	(*timestamppb.Timestamp)(nil),     // 23: google.protobuf.Timestamp
-	(*Review)(nil),                    // 24: music.central.v1.Review
-	(*List)(nil),                      // 25: music.central.v1.List
-	(*Tag)(nil),                       // 26: music.central.v1.Tag
-	(*ArtistSummary)(nil),             // 27: music.central.v1.ArtistSummary
+	(*RecordLabelStatistics)(nil),     // 19: music.central.v1.RecordLabelStatistics
+	(*GetUserStatisticsResponse)(nil), // 20: music.central.v1.GetUserStatisticsResponse
+	(*ExportMyDataRequest)(nil),       // 21: music.central.v1.ExportMyDataRequest
+	(*ExportMyDataResponse)(nil),      // 22: music.central.v1.ExportMyDataResponse
+	(*UserSummary)(nil),               // 23: music.central.v1.UserSummary
+	(*timestamppb.Timestamp)(nil),     // 24: google.protobuf.Timestamp
+	(*Review)(nil),                    // 25: music.central.v1.Review
+	(*List)(nil),                      // 26: music.central.v1.List
+	(*Tag)(nil),                       // 27: music.central.v1.Tag
+	(*ArtistSummary)(nil),             // 28: music.central.v1.ArtistSummary
+	(*RecordLabel)(nil),               // 29: music.central.v1.RecordLabel
 }
 var file_music_central_v1_social_proto_depIdxs = []int32{
-	22, // 0: music.central.v1.ListFollowingResponse.users:type_name -> music.central.v1.UserSummary
-	22, // 1: music.central.v1.ListFollowersResponse.users:type_name -> music.central.v1.UserSummary
-	23, // 2: music.central.v1.Activity.happened_at:type_name -> google.protobuf.Timestamp
-	24, // 3: music.central.v1.Activity.review:type_name -> music.central.v1.Review
-	25, // 4: music.central.v1.Activity.list:type_name -> music.central.v1.List
+	23, // 0: music.central.v1.ListFollowingResponse.users:type_name -> music.central.v1.UserSummary
+	23, // 1: music.central.v1.ListFollowersResponse.users:type_name -> music.central.v1.UserSummary
+	24, // 2: music.central.v1.Activity.happened_at:type_name -> google.protobuf.Timestamp
+	25, // 3: music.central.v1.Activity.review:type_name -> music.central.v1.Review
+	26, // 4: music.central.v1.Activity.list:type_name -> music.central.v1.List
 	11, // 5: music.central.v1.ListFeedResponse.activities:type_name -> music.central.v1.Activity
-	26, // 6: music.central.v1.TagStatistics.tag:type_name -> music.central.v1.Tag
-	27, // 7: music.central.v1.ArtistStatistics.artist:type_name -> music.central.v1.ArtistSummary
-	15, // 8: music.central.v1.GetUserStatisticsResponse.scores:type_name -> music.central.v1.ScoreCount
-	16, // 9: music.central.v1.GetUserStatisticsResponse.review_months:type_name -> music.central.v1.PeriodCount
-	16, // 10: music.central.v1.GetUserStatisticsResponse.release_decades:type_name -> music.central.v1.PeriodCount
-	17, // 11: music.central.v1.GetUserStatisticsResponse.tags:type_name -> music.central.v1.TagStatistics
-	18, // 12: music.central.v1.GetUserStatisticsResponse.artists:type_name -> music.central.v1.ArtistStatistics
-	24, // 13: music.central.v1.GetUserStatisticsResponse.highest_reviews:type_name -> music.central.v1.Review
-	24, // 14: music.central.v1.GetUserStatisticsResponse.lowest_reviews:type_name -> music.central.v1.Review
-	0,  // 15: music.central.v1.ExportMyDataRequest.kind:type_name -> music.central.v1.ExportKind
-	1,  // 16: music.central.v1.SocialService.FollowUser:input_type -> music.central.v1.FollowUserRequest
-	3,  // 17: music.central.v1.SocialService.UnfollowUser:input_type -> music.central.v1.UnfollowUserRequest
-	5,  // 18: music.central.v1.SocialService.GetFollowState:input_type -> music.central.v1.GetFollowStateRequest
-	7,  // 19: music.central.v1.SocialService.ListFollowing:input_type -> music.central.v1.ListFollowingRequest
-	9,  // 20: music.central.v1.SocialService.ListFollowers:input_type -> music.central.v1.ListFollowersRequest
-	12, // 21: music.central.v1.SocialService.ListFeed:input_type -> music.central.v1.ListFeedRequest
-	14, // 22: music.central.v1.SocialService.GetUserStatistics:input_type -> music.central.v1.GetUserStatisticsRequest
-	20, // 23: music.central.v1.SocialService.ExportMyData:input_type -> music.central.v1.ExportMyDataRequest
-	2,  // 24: music.central.v1.SocialService.FollowUser:output_type -> music.central.v1.FollowUserResponse
-	4,  // 25: music.central.v1.SocialService.UnfollowUser:output_type -> music.central.v1.UnfollowUserResponse
-	6,  // 26: music.central.v1.SocialService.GetFollowState:output_type -> music.central.v1.GetFollowStateResponse
-	8,  // 27: music.central.v1.SocialService.ListFollowing:output_type -> music.central.v1.ListFollowingResponse
-	10, // 28: music.central.v1.SocialService.ListFollowers:output_type -> music.central.v1.ListFollowersResponse
-	13, // 29: music.central.v1.SocialService.ListFeed:output_type -> music.central.v1.ListFeedResponse
-	19, // 30: music.central.v1.SocialService.GetUserStatistics:output_type -> music.central.v1.GetUserStatisticsResponse
-	21, // 31: music.central.v1.SocialService.ExportMyData:output_type -> music.central.v1.ExportMyDataResponse
-	24, // [24:32] is the sub-list for method output_type
-	16, // [16:24] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	27, // 6: music.central.v1.TagStatistics.tag:type_name -> music.central.v1.Tag
+	28, // 7: music.central.v1.ArtistStatistics.artist:type_name -> music.central.v1.ArtistSummary
+	29, // 8: music.central.v1.RecordLabelStatistics.record_label:type_name -> music.central.v1.RecordLabel
+	15, // 9: music.central.v1.GetUserStatisticsResponse.scores:type_name -> music.central.v1.ScoreCount
+	16, // 10: music.central.v1.GetUserStatisticsResponse.review_months:type_name -> music.central.v1.PeriodCount
+	16, // 11: music.central.v1.GetUserStatisticsResponse.release_decades:type_name -> music.central.v1.PeriodCount
+	17, // 12: music.central.v1.GetUserStatisticsResponse.tags:type_name -> music.central.v1.TagStatistics
+	18, // 13: music.central.v1.GetUserStatisticsResponse.artists:type_name -> music.central.v1.ArtistStatistics
+	25, // 14: music.central.v1.GetUserStatisticsResponse.highest_reviews:type_name -> music.central.v1.Review
+	25, // 15: music.central.v1.GetUserStatisticsResponse.lowest_reviews:type_name -> music.central.v1.Review
+	19, // 16: music.central.v1.GetUserStatisticsResponse.record_labels:type_name -> music.central.v1.RecordLabelStatistics
+	0,  // 17: music.central.v1.ExportMyDataRequest.kind:type_name -> music.central.v1.ExportKind
+	1,  // 18: music.central.v1.SocialService.FollowUser:input_type -> music.central.v1.FollowUserRequest
+	3,  // 19: music.central.v1.SocialService.UnfollowUser:input_type -> music.central.v1.UnfollowUserRequest
+	5,  // 20: music.central.v1.SocialService.GetFollowState:input_type -> music.central.v1.GetFollowStateRequest
+	7,  // 21: music.central.v1.SocialService.ListFollowing:input_type -> music.central.v1.ListFollowingRequest
+	9,  // 22: music.central.v1.SocialService.ListFollowers:input_type -> music.central.v1.ListFollowersRequest
+	12, // 23: music.central.v1.SocialService.ListFeed:input_type -> music.central.v1.ListFeedRequest
+	14, // 24: music.central.v1.SocialService.GetUserStatistics:input_type -> music.central.v1.GetUserStatisticsRequest
+	21, // 25: music.central.v1.SocialService.ExportMyData:input_type -> music.central.v1.ExportMyDataRequest
+	2,  // 26: music.central.v1.SocialService.FollowUser:output_type -> music.central.v1.FollowUserResponse
+	4,  // 27: music.central.v1.SocialService.UnfollowUser:output_type -> music.central.v1.UnfollowUserResponse
+	6,  // 28: music.central.v1.SocialService.GetFollowState:output_type -> music.central.v1.GetFollowStateResponse
+	8,  // 29: music.central.v1.SocialService.ListFollowing:output_type -> music.central.v1.ListFollowingResponse
+	10, // 30: music.central.v1.SocialService.ListFollowers:output_type -> music.central.v1.ListFollowersResponse
+	13, // 31: music.central.v1.SocialService.ListFeed:output_type -> music.central.v1.ListFeedResponse
+	20, // 32: music.central.v1.SocialService.GetUserStatistics:output_type -> music.central.v1.GetUserStatisticsResponse
+	22, // 33: music.central.v1.SocialService.ExportMyData:output_type -> music.central.v1.ExportMyDataResponse
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_social_proto_init() }
@@ -1516,14 +1593,14 @@ func file_music_central_v1_social_proto_init() {
 		(*Activity_Review)(nil),
 		(*Activity_List)(nil),
 	}
-	file_music_central_v1_social_proto_msgTypes[18].OneofWrappers = []any{}
+	file_music_central_v1_social_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_music_central_v1_social_proto_rawDesc), len(file_music_central_v1_social_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   21,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -746,6 +746,82 @@
         ]
       }
     },
+    "/v1/admin/record-labels/{id}": {
+      "patch": {
+        "operationId": "AdminService_UpdateRecordLabel",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UpdateRecordLabelResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateRecordLabelBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/record-labels/{id}/merge": {
+      "post": {
+        "operationId": "AdminService_MergeRecordLabel",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/MergeRecordLabelResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MergeRecordLabelBody"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/releases": {
       "post": {
         "operationId": "AdminService_AddRelease",
@@ -5021,6 +5097,9 @@
       "properties": {
         "record_label": {
           "$ref": "#/definitions/RecordLabel"
+        },
+        "details": {
+          "$ref": "#/definitions/RecordLabelDetails"
         }
       }
     },
@@ -5156,6 +5235,13 @@
           "items": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "record_labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/RecordLabelStatistics"
           }
         }
       }
@@ -5882,6 +5968,22 @@
         }
       }
     },
+    "MergeRecordLabelBody": {
+      "type": "object",
+      "properties": {
+        "into_record_label_id": {
+          "type": "string"
+        }
+      }
+    },
+    "MergeRecordLabelResponse": {
+      "type": "object",
+      "properties": {
+        "record_label": {
+          "$ref": "#/definitions/RecordLabel"
+        }
+      }
+    },
     "MergeTagBody": {
       "type": "object",
       "properties": {
@@ -6254,6 +6356,40 @@
         }
       }
     },
+    "RecordLabelDetails": {
+      "type": "object",
+      "properties": {
+        "musicbrainz_id": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "begin_date": {
+          "$ref": "#/definitions/Date"
+        },
+        "end_date": {
+          "$ref": "#/definitions/Date"
+        },
+        "ended": {
+          "type": "boolean"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/Link"
+          }
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ReleaseRecordLabel"
+          }
+        }
+      }
+    },
     "RecordLabelSort": {
       "type": "string",
       "enum": [
@@ -6262,6 +6398,22 @@
         "RECORD_LABEL_SORT_MOST_RELEASES"
       ],
       "default": "RECORD_LABEL_SORT_UNSPECIFIED"
+    },
+    "RecordLabelStatistics": {
+      "type": "object",
+      "properties": {
+        "record_label": {
+          "$ref": "#/definitions/RecordLabel"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "average_score": {
+          "type": "number",
+          "format": "double"
+        }
+      }
     },
     "RecordLabelsEdit": {
       "type": "object",
@@ -7275,6 +7427,22 @@
       "properties": {
         "profile": {
           "$ref": "#/definitions/Profile"
+        }
+      }
+    },
+    "UpdateRecordLabelBody": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "UpdateRecordLabelResponse": {
+      "type": "object",
+      "properties": {
+        "record_label": {
+          "$ref": "#/definitions/RecordLabel"
         }
       }
     },

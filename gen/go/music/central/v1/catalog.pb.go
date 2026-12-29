@@ -1482,6 +1482,7 @@ func (x *GetRecordLabelRequest) GetId() string {
 type GetRecordLabelResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	RecordLabel   *RecordLabel           `protobuf:"bytes,1,opt,name=record_label,json=recordLabel,proto3" json:"record_label,omitempty"`
+	Details       *RecordLabelDetails    `protobuf:"bytes,2,opt,name=details,proto3" json:"details,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1519,6 +1520,13 @@ func (*GetRecordLabelResponse) Descriptor() ([]byte, []int) {
 func (x *GetRecordLabelResponse) GetRecordLabel() *RecordLabel {
 	if x != nil {
 		return x.RecordLabel
+	}
+	return nil
+}
+
+func (x *GetRecordLabelResponse) GetDetails() *RecordLabelDetails {
+	if x != nil {
+		return x.Details
 	}
 	return nil
 }
@@ -2218,9 +2226,10 @@ const file_music_central_v1_catalog_proto_rawDesc = "" +
 	"\n" +
 	"total_size\x18\x03 \x01(\x05R\ttotalSize\"'\n" +
 	"\x15GetRecordLabelRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"Z\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x9a\x01\n" +
 	"\x16GetRecordLabelResponse\x12@\n" +
-	"\frecord_label\x18\x01 \x01(\v2\x1d.music.central.v1.RecordLabelR\vrecordLabel\"\xe8\x01\n" +
+	"\frecord_label\x18\x01 \x01(\v2\x1d.music.central.v1.RecordLabelR\vrecordLabel\x12>\n" +
+	"\adetails\x18\x02 \x01(\v2$.music.central.v1.RecordLabelDetailsR\adetails\"\xe8\x01\n" +
 	"\x1eListRecordLabelReleasesRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x123\n" +
 	"\x05types\x18\x02 \x03(\x0e2\x1d.music.central.v1.ReleaseTypeR\x05types\x121\n" +
@@ -2374,7 +2383,8 @@ var file_music_central_v1_catalog_proto_goTypes = []any{
 	(*Artist)(nil),                          // 39: music.central.v1.Artist
 	(*Tag)(nil),                             // 40: music.central.v1.Tag
 	(*RecordLabel)(nil),                     // 41: music.central.v1.RecordLabel
-	(*List)(nil),                            // 42: music.central.v1.List
+	(*RecordLabelDetails)(nil),              // 42: music.central.v1.RecordLabelDetails
+	(*List)(nil),                            // 43: music.central.v1.List
 }
 var file_music_central_v1_catalog_proto_depIdxs = []int32{
 	33, // 0: music.central.v1.NewMusicItem.release:type_name -> music.central.v1.ReleaseSummary
@@ -2399,52 +2409,53 @@ var file_music_central_v1_catalog_proto_depIdxs = []int32{
 	2,  // 19: music.central.v1.ListRecordLabelsRequest.sort:type_name -> music.central.v1.RecordLabelSort
 	41, // 20: music.central.v1.ListRecordLabelsResponse.record_labels:type_name -> music.central.v1.RecordLabel
 	41, // 21: music.central.v1.GetRecordLabelResponse.record_label:type_name -> music.central.v1.RecordLabel
-	35, // 22: music.central.v1.ListRecordLabelReleasesRequest.types:type_name -> music.central.v1.ReleaseType
-	0,  // 23: music.central.v1.ListRecordLabelReleasesRequest.sort:type_name -> music.central.v1.ReleaseSort
-	33, // 24: music.central.v1.ListRecordLabelReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
-	3,  // 25: music.central.v1.SearchRequest.types:type_name -> music.central.v1.SearchType
-	33, // 26: music.central.v1.SearchResponse.releases:type_name -> music.central.v1.ReleaseSummary
-	38, // 27: music.central.v1.SearchResponse.artists:type_name -> music.central.v1.ArtistSummary
-	40, // 28: music.central.v1.SearchResponse.tags:type_name -> music.central.v1.Tag
-	42, // 29: music.central.v1.SearchResponse.lists:type_name -> music.central.v1.List
-	41, // 30: music.central.v1.SearchResponse.record_labels:type_name -> music.central.v1.RecordLabel
-	35, // 31: music.central.v1.ListNewMusicRequest.types:type_name -> music.central.v1.ReleaseType
-	36, // 32: music.central.v1.ListNewMusicRequest.published_from:type_name -> google.type.Date
-	36, // 33: music.central.v1.ListNewMusicRequest.published_to:type_name -> google.type.Date
-	4,  // 34: music.central.v1.ListNewMusicResponse.items:type_name -> music.central.v1.NewMusicItem
-	5,  // 35: music.central.v1.CatalogService.ListReleases:input_type -> music.central.v1.ListReleasesRequest
-	7,  // 36: music.central.v1.CatalogService.GetRelease:input_type -> music.central.v1.GetReleaseRequest
-	9,  // 37: music.central.v1.CatalogService.ListArtists:input_type -> music.central.v1.ListArtistsRequest
-	11, // 38: music.central.v1.CatalogService.GetArtist:input_type -> music.central.v1.GetArtistRequest
-	13, // 39: music.central.v1.CatalogService.ListArtistReleases:input_type -> music.central.v1.ListArtistReleasesRequest
-	15, // 40: music.central.v1.CatalogService.ListTags:input_type -> music.central.v1.ListTagsRequest
-	17, // 41: music.central.v1.CatalogService.GetTag:input_type -> music.central.v1.GetTagRequest
-	19, // 42: music.central.v1.CatalogService.ListTagReleases:input_type -> music.central.v1.ListTagReleasesRequest
-	21, // 43: music.central.v1.CatalogService.ListRecordLabels:input_type -> music.central.v1.ListRecordLabelsRequest
-	23, // 44: music.central.v1.CatalogService.GetRecordLabel:input_type -> music.central.v1.GetRecordLabelRequest
-	25, // 45: music.central.v1.CatalogService.ListRecordLabelReleases:input_type -> music.central.v1.ListRecordLabelReleasesRequest
-	27, // 46: music.central.v1.CatalogService.Search:input_type -> music.central.v1.SearchRequest
-	29, // 47: music.central.v1.CatalogService.GetNewMusicFilters:input_type -> music.central.v1.GetNewMusicFiltersRequest
-	31, // 48: music.central.v1.CatalogService.ListNewMusic:input_type -> music.central.v1.ListNewMusicRequest
-	6,  // 49: music.central.v1.CatalogService.ListReleases:output_type -> music.central.v1.ListReleasesResponse
-	8,  // 50: music.central.v1.CatalogService.GetRelease:output_type -> music.central.v1.GetReleaseResponse
-	10, // 51: music.central.v1.CatalogService.ListArtists:output_type -> music.central.v1.ListArtistsResponse
-	12, // 52: music.central.v1.CatalogService.GetArtist:output_type -> music.central.v1.GetArtistResponse
-	14, // 53: music.central.v1.CatalogService.ListArtistReleases:output_type -> music.central.v1.ListArtistReleasesResponse
-	16, // 54: music.central.v1.CatalogService.ListTags:output_type -> music.central.v1.ListTagsResponse
-	18, // 55: music.central.v1.CatalogService.GetTag:output_type -> music.central.v1.GetTagResponse
-	20, // 56: music.central.v1.CatalogService.ListTagReleases:output_type -> music.central.v1.ListTagReleasesResponse
-	22, // 57: music.central.v1.CatalogService.ListRecordLabels:output_type -> music.central.v1.ListRecordLabelsResponse
-	24, // 58: music.central.v1.CatalogService.GetRecordLabel:output_type -> music.central.v1.GetRecordLabelResponse
-	26, // 59: music.central.v1.CatalogService.ListRecordLabelReleases:output_type -> music.central.v1.ListRecordLabelReleasesResponse
-	28, // 60: music.central.v1.CatalogService.Search:output_type -> music.central.v1.SearchResponse
-	30, // 61: music.central.v1.CatalogService.GetNewMusicFilters:output_type -> music.central.v1.GetNewMusicFiltersResponse
-	32, // 62: music.central.v1.CatalogService.ListNewMusic:output_type -> music.central.v1.ListNewMusicResponse
-	49, // [49:63] is the sub-list for method output_type
-	35, // [35:49] is the sub-list for method input_type
-	35, // [35:35] is the sub-list for extension type_name
-	35, // [35:35] is the sub-list for extension extendee
-	0,  // [0:35] is the sub-list for field type_name
+	42, // 22: music.central.v1.GetRecordLabelResponse.details:type_name -> music.central.v1.RecordLabelDetails
+	35, // 23: music.central.v1.ListRecordLabelReleasesRequest.types:type_name -> music.central.v1.ReleaseType
+	0,  // 24: music.central.v1.ListRecordLabelReleasesRequest.sort:type_name -> music.central.v1.ReleaseSort
+	33, // 25: music.central.v1.ListRecordLabelReleasesResponse.releases:type_name -> music.central.v1.ReleaseSummary
+	3,  // 26: music.central.v1.SearchRequest.types:type_name -> music.central.v1.SearchType
+	33, // 27: music.central.v1.SearchResponse.releases:type_name -> music.central.v1.ReleaseSummary
+	38, // 28: music.central.v1.SearchResponse.artists:type_name -> music.central.v1.ArtistSummary
+	40, // 29: music.central.v1.SearchResponse.tags:type_name -> music.central.v1.Tag
+	43, // 30: music.central.v1.SearchResponse.lists:type_name -> music.central.v1.List
+	41, // 31: music.central.v1.SearchResponse.record_labels:type_name -> music.central.v1.RecordLabel
+	35, // 32: music.central.v1.ListNewMusicRequest.types:type_name -> music.central.v1.ReleaseType
+	36, // 33: music.central.v1.ListNewMusicRequest.published_from:type_name -> google.type.Date
+	36, // 34: music.central.v1.ListNewMusicRequest.published_to:type_name -> google.type.Date
+	4,  // 35: music.central.v1.ListNewMusicResponse.items:type_name -> music.central.v1.NewMusicItem
+	5,  // 36: music.central.v1.CatalogService.ListReleases:input_type -> music.central.v1.ListReleasesRequest
+	7,  // 37: music.central.v1.CatalogService.GetRelease:input_type -> music.central.v1.GetReleaseRequest
+	9,  // 38: music.central.v1.CatalogService.ListArtists:input_type -> music.central.v1.ListArtistsRequest
+	11, // 39: music.central.v1.CatalogService.GetArtist:input_type -> music.central.v1.GetArtistRequest
+	13, // 40: music.central.v1.CatalogService.ListArtistReleases:input_type -> music.central.v1.ListArtistReleasesRequest
+	15, // 41: music.central.v1.CatalogService.ListTags:input_type -> music.central.v1.ListTagsRequest
+	17, // 42: music.central.v1.CatalogService.GetTag:input_type -> music.central.v1.GetTagRequest
+	19, // 43: music.central.v1.CatalogService.ListTagReleases:input_type -> music.central.v1.ListTagReleasesRequest
+	21, // 44: music.central.v1.CatalogService.ListRecordLabels:input_type -> music.central.v1.ListRecordLabelsRequest
+	23, // 45: music.central.v1.CatalogService.GetRecordLabel:input_type -> music.central.v1.GetRecordLabelRequest
+	25, // 46: music.central.v1.CatalogService.ListRecordLabelReleases:input_type -> music.central.v1.ListRecordLabelReleasesRequest
+	27, // 47: music.central.v1.CatalogService.Search:input_type -> music.central.v1.SearchRequest
+	29, // 48: music.central.v1.CatalogService.GetNewMusicFilters:input_type -> music.central.v1.GetNewMusicFiltersRequest
+	31, // 49: music.central.v1.CatalogService.ListNewMusic:input_type -> music.central.v1.ListNewMusicRequest
+	6,  // 50: music.central.v1.CatalogService.ListReleases:output_type -> music.central.v1.ListReleasesResponse
+	8,  // 51: music.central.v1.CatalogService.GetRelease:output_type -> music.central.v1.GetReleaseResponse
+	10, // 52: music.central.v1.CatalogService.ListArtists:output_type -> music.central.v1.ListArtistsResponse
+	12, // 53: music.central.v1.CatalogService.GetArtist:output_type -> music.central.v1.GetArtistResponse
+	14, // 54: music.central.v1.CatalogService.ListArtistReleases:output_type -> music.central.v1.ListArtistReleasesResponse
+	16, // 55: music.central.v1.CatalogService.ListTags:output_type -> music.central.v1.ListTagsResponse
+	18, // 56: music.central.v1.CatalogService.GetTag:output_type -> music.central.v1.GetTagResponse
+	20, // 57: music.central.v1.CatalogService.ListTagReleases:output_type -> music.central.v1.ListTagReleasesResponse
+	22, // 58: music.central.v1.CatalogService.ListRecordLabels:output_type -> music.central.v1.ListRecordLabelsResponse
+	24, // 59: music.central.v1.CatalogService.GetRecordLabel:output_type -> music.central.v1.GetRecordLabelResponse
+	26, // 60: music.central.v1.CatalogService.ListRecordLabelReleases:output_type -> music.central.v1.ListRecordLabelReleasesResponse
+	28, // 61: music.central.v1.CatalogService.Search:output_type -> music.central.v1.SearchResponse
+	30, // 62: music.central.v1.CatalogService.GetNewMusicFilters:output_type -> music.central.v1.GetNewMusicFiltersResponse
+	32, // 63: music.central.v1.CatalogService.ListNewMusic:output_type -> music.central.v1.ListNewMusicResponse
+	50, // [50:64] is the sub-list for method output_type
+	36, // [36:50] is the sub-list for method input_type
+	36, // [36:36] is the sub-list for extension type_name
+	36, // [36:36] is the sub-list for extension extendee
+	0,  // [0:36] is the sub-list for field type_name
 }
 
 func init() { file_music_central_v1_catalog_proto_init() }

@@ -143,6 +143,20 @@ service AdminService {
     };
   }
 
+  rpc UpdateRecordLabel(UpdateRecordLabelRequest) returns (UpdateRecordLabelResponse) {
+    option (google.api.http) = {
+      patch: "/v1/admin/record-labels/{id}"
+      body: "*"
+    };
+  }
+
+  rpc MergeRecordLabel(MergeRecordLabelRequest) returns (MergeRecordLabelResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/record-labels/{id}/merge"
+      body: "*"
+    };
+  }
+
   rpc ListCovers(ListCoversRequest) returns (ListCoversResponse) {
     option (google.api.http) = {get: "/v1/admin/releases/{release_id}/covers"};
   }
@@ -615,6 +629,24 @@ message MergeTagRequest {
 
 message MergeTagResponse {
   Tag tag = 1;
+}
+
+message UpdateRecordLabelRequest {
+  string id = 1;
+  optional string name = 2;
+}
+
+message UpdateRecordLabelResponse {
+  RecordLabel record_label = 1;
+}
+
+message MergeRecordLabelRequest {
+  string id = 1;
+  string into_record_label_id = 2;
+}
+
+message MergeRecordLabelResponse {
+  RecordLabel record_label = 1;
 }
 
 message ListCoversRequest {
