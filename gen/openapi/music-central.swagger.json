@@ -5047,6 +5047,12 @@
           "items": {
             "type": "string"
           }
+        },
+        "small_cover_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -6109,6 +6115,9 @@
             "type": "object",
             "$ref": "#/definitions/NewMusicMention"
           }
+        },
+        "small_cover_url": {
+          "type": "string"
         }
       }
     },
@@ -6216,6 +6225,9 @@
             "type": "object",
             "$ref": "#/definitions/ReleaseTag"
           }
+        },
+        "small_cover_url": {
+          "type": "string"
         }
       }
     },
