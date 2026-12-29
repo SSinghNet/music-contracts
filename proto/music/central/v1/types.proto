@@ -191,6 +191,7 @@ message RecordLabelDetails {
   bool ended = 5;
   repeated Link links = 6;
   repeated ReleaseRecordLabel parents = 7;
+  SourcedText description = 8;
 }
 
 message Profile {
