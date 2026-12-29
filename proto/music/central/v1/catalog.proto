@@ -67,6 +67,27 @@ service CatalogService {
     };
   }
 
+  rpc ListRecordLabels(ListRecordLabelsRequest) returns (ListRecordLabelsResponse) {
+    option (google.api.http) = {get: "/v1/record-labels"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc GetRecordLabel(GetRecordLabelRequest) returns (GetRecordLabelResponse) {
+    option (google.api.http) = {get: "/v1/record-labels/{id}"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListRecordLabelReleases(ListRecordLabelReleasesRequest) returns (ListRecordLabelReleasesResponse) {
+    option (google.api.http) = {get: "/v1/record-labels/{id}/releases"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc Search(SearchRequest) returns (SearchResponse) {
     option (google.api.http) = {get: "/v1/search"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
@@ -104,12 +125,19 @@ enum TagSort {
   TAG_SORT_MOST_RELEASES = 2;
 }
 
+enum RecordLabelSort {
+  RECORD_LABEL_SORT_UNSPECIFIED = 0;
+  RECORD_LABEL_SORT_NAME = 1;
+  RECORD_LABEL_SORT_MOST_RELEASES = 2;
+}
+
 enum SearchType {
   SEARCH_TYPE_UNSPECIFIED = 0;
   SEARCH_TYPE_RELEASE = 1;
   SEARCH_TYPE_ARTIST = 2;
   SEARCH_TYPE_TAG = 3;
   SEARCH_TYPE_LIST = 4;
+  SEARCH_TYPE_RECORD_LABEL = 5;
 }
 
 message NewMusicItem {
@@ -132,6 +160,7 @@ message ListReleasesRequest {
   int32 page_size = 8;
   string page_token = 9;
   int32 page = 10;
+  string record_label_id = 11;
 }
 
 message ListReleasesResponse {
@@ -219,6 +248,42 @@ message ListTagReleasesResponse {
   int32 total_size = 3;
 }
 
+message ListRecordLabelsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+  RecordLabelSort sort = 3;
+  int32 page = 4;
+}
+
+message ListRecordLabelsResponse {
+  repeated RecordLabel record_labels = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message GetRecordLabelRequest {
+  string id = 1;
+}
+
+message GetRecordLabelResponse {
+  RecordLabel record_label = 1;
+}
+
+message ListRecordLabelReleasesRequest {
+  string id = 1;
+  repeated ReleaseType types = 2;
+  ReleaseSort sort = 3;
+  int32 page_size = 4;
+  string page_token = 5;
+  int32 page = 6;
+}
+
+message ListRecordLabelReleasesResponse {
+  repeated ReleaseSummary releases = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
 message SearchRequest {
   string q = 1;
   repeated SearchType types = 2;
@@ -237,6 +302,8 @@ message SearchResponse {
   int32 total_artists = 7;
   int32 total_tags = 8;
   int32 total_lists = 9;
+  repeated RecordLabel record_labels = 10;
+  int32 total_record_labels = 11;
 }
 
 message GetNewMusicFiltersRequest {}

@@ -19,17 +19,20 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CatalogService_ListReleases_FullMethodName       = "/music.central.v1.CatalogService/ListReleases"
-	CatalogService_GetRelease_FullMethodName         = "/music.central.v1.CatalogService/GetRelease"
-	CatalogService_ListArtists_FullMethodName        = "/music.central.v1.CatalogService/ListArtists"
-	CatalogService_GetArtist_FullMethodName          = "/music.central.v1.CatalogService/GetArtist"
-	CatalogService_ListArtistReleases_FullMethodName = "/music.central.v1.CatalogService/ListArtistReleases"
-	CatalogService_ListTags_FullMethodName           = "/music.central.v1.CatalogService/ListTags"
-	CatalogService_GetTag_FullMethodName             = "/music.central.v1.CatalogService/GetTag"
-	CatalogService_ListTagReleases_FullMethodName    = "/music.central.v1.CatalogService/ListTagReleases"
-	CatalogService_Search_FullMethodName             = "/music.central.v1.CatalogService/Search"
-	CatalogService_GetNewMusicFilters_FullMethodName = "/music.central.v1.CatalogService/GetNewMusicFilters"
-	CatalogService_ListNewMusic_FullMethodName       = "/music.central.v1.CatalogService/ListNewMusic"
+	CatalogService_ListReleases_FullMethodName            = "/music.central.v1.CatalogService/ListReleases"
+	CatalogService_GetRelease_FullMethodName              = "/music.central.v1.CatalogService/GetRelease"
+	CatalogService_ListArtists_FullMethodName             = "/music.central.v1.CatalogService/ListArtists"
+	CatalogService_GetArtist_FullMethodName               = "/music.central.v1.CatalogService/GetArtist"
+	CatalogService_ListArtistReleases_FullMethodName      = "/music.central.v1.CatalogService/ListArtistReleases"
+	CatalogService_ListTags_FullMethodName                = "/music.central.v1.CatalogService/ListTags"
+	CatalogService_GetTag_FullMethodName                  = "/music.central.v1.CatalogService/GetTag"
+	CatalogService_ListTagReleases_FullMethodName         = "/music.central.v1.CatalogService/ListTagReleases"
+	CatalogService_ListRecordLabels_FullMethodName        = "/music.central.v1.CatalogService/ListRecordLabels"
+	CatalogService_GetRecordLabel_FullMethodName          = "/music.central.v1.CatalogService/GetRecordLabel"
+	CatalogService_ListRecordLabelReleases_FullMethodName = "/music.central.v1.CatalogService/ListRecordLabelReleases"
+	CatalogService_Search_FullMethodName                  = "/music.central.v1.CatalogService/Search"
+	CatalogService_GetNewMusicFilters_FullMethodName      = "/music.central.v1.CatalogService/GetNewMusicFilters"
+	CatalogService_ListNewMusic_FullMethodName            = "/music.central.v1.CatalogService/ListNewMusic"
 )
 
 // CatalogServiceClient is the client API for CatalogService service.
@@ -44,6 +47,9 @@ type CatalogServiceClient interface {
 	ListTags(ctx context.Context, in *ListTagsRequest, opts ...grpc.CallOption) (*ListTagsResponse, error)
 	GetTag(ctx context.Context, in *GetTagRequest, opts ...grpc.CallOption) (*GetTagResponse, error)
 	ListTagReleases(ctx context.Context, in *ListTagReleasesRequest, opts ...grpc.CallOption) (*ListTagReleasesResponse, error)
+	ListRecordLabels(ctx context.Context, in *ListRecordLabelsRequest, opts ...grpc.CallOption) (*ListRecordLabelsResponse, error)
+	GetRecordLabel(ctx context.Context, in *GetRecordLabelRequest, opts ...grpc.CallOption) (*GetRecordLabelResponse, error)
+	ListRecordLabelReleases(ctx context.Context, in *ListRecordLabelReleasesRequest, opts ...grpc.CallOption) (*ListRecordLabelReleasesResponse, error)
 	Search(ctx context.Context, in *SearchRequest, opts ...grpc.CallOption) (*SearchResponse, error)
 	GetNewMusicFilters(ctx context.Context, in *GetNewMusicFiltersRequest, opts ...grpc.CallOption) (*GetNewMusicFiltersResponse, error)
 	ListNewMusic(ctx context.Context, in *ListNewMusicRequest, opts ...grpc.CallOption) (*ListNewMusicResponse, error)
@@ -137,6 +143,36 @@ func (c *catalogServiceClient) ListTagReleases(ctx context.Context, in *ListTagR
 	return out, nil
 }
 
+func (c *catalogServiceClient) ListRecordLabels(ctx context.Context, in *ListRecordLabelsRequest, opts ...grpc.CallOption) (*ListRecordLabelsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRecordLabelsResponse)
+	err := c.cc.Invoke(ctx, CatalogService_ListRecordLabels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *catalogServiceClient) GetRecordLabel(ctx context.Context, in *GetRecordLabelRequest, opts ...grpc.CallOption) (*GetRecordLabelResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRecordLabelResponse)
+	err := c.cc.Invoke(ctx, CatalogService_GetRecordLabel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *catalogServiceClient) ListRecordLabelReleases(ctx context.Context, in *ListRecordLabelReleasesRequest, opts ...grpc.CallOption) (*ListRecordLabelReleasesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRecordLabelReleasesResponse)
+	err := c.cc.Invoke(ctx, CatalogService_ListRecordLabelReleases_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *catalogServiceClient) Search(ctx context.Context, in *SearchRequest, opts ...grpc.CallOption) (*SearchResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SearchResponse)
@@ -179,6 +215,9 @@ type CatalogServiceServer interface {
 	ListTags(context.Context, *ListTagsRequest) (*ListTagsResponse, error)
 	GetTag(context.Context, *GetTagRequest) (*GetTagResponse, error)
 	ListTagReleases(context.Context, *ListTagReleasesRequest) (*ListTagReleasesResponse, error)
+	ListRecordLabels(context.Context, *ListRecordLabelsRequest) (*ListRecordLabelsResponse, error)
+	GetRecordLabel(context.Context, *GetRecordLabelRequest) (*GetRecordLabelResponse, error)
+	ListRecordLabelReleases(context.Context, *ListRecordLabelReleasesRequest) (*ListRecordLabelReleasesResponse, error)
 	Search(context.Context, *SearchRequest) (*SearchResponse, error)
 	GetNewMusicFilters(context.Context, *GetNewMusicFiltersRequest) (*GetNewMusicFiltersResponse, error)
 	ListNewMusic(context.Context, *ListNewMusicRequest) (*ListNewMusicResponse, error)
@@ -215,6 +254,15 @@ func (UnimplementedCatalogServiceServer) GetTag(context.Context, *GetTagRequest)
 }
 func (UnimplementedCatalogServiceServer) ListTagReleases(context.Context, *ListTagReleasesRequest) (*ListTagReleasesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTagReleases not implemented")
+}
+func (UnimplementedCatalogServiceServer) ListRecordLabels(context.Context, *ListRecordLabelsRequest) (*ListRecordLabelsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRecordLabels not implemented")
+}
+func (UnimplementedCatalogServiceServer) GetRecordLabel(context.Context, *GetRecordLabelRequest) (*GetRecordLabelResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRecordLabel not implemented")
+}
+func (UnimplementedCatalogServiceServer) ListRecordLabelReleases(context.Context, *ListRecordLabelReleasesRequest) (*ListRecordLabelReleasesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRecordLabelReleases not implemented")
 }
 func (UnimplementedCatalogServiceServer) Search(context.Context, *SearchRequest) (*SearchResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Search not implemented")
@@ -390,6 +438,60 @@ func _CatalogService_ListTagReleases_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CatalogService_ListRecordLabels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRecordLabelsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CatalogServiceServer).ListRecordLabels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CatalogService_ListRecordLabels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CatalogServiceServer).ListRecordLabels(ctx, req.(*ListRecordLabelsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CatalogService_GetRecordLabel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRecordLabelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CatalogServiceServer).GetRecordLabel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CatalogService_GetRecordLabel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CatalogServiceServer).GetRecordLabel(ctx, req.(*GetRecordLabelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CatalogService_ListRecordLabelReleases_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRecordLabelReleasesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CatalogServiceServer).ListRecordLabelReleases(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CatalogService_ListRecordLabelReleases_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CatalogServiceServer).ListRecordLabelReleases(ctx, req.(*ListRecordLabelReleasesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CatalogService_Search_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SearchRequest)
 	if err := dec(in); err != nil {
@@ -482,6 +584,18 @@ var CatalogService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTagReleases",
 			Handler:    _CatalogService_ListTagReleases_Handler,
+		},
+		{
+			MethodName: "ListRecordLabels",
+			Handler:    _CatalogService_ListRecordLabels_Handler,
+		},
+		{
+			MethodName: "GetRecordLabel",
+			Handler:    _CatalogService_GetRecordLabel_Handler,
+		},
+		{
+			MethodName: "ListRecordLabelReleases",
+			Handler:    _CatalogService_ListRecordLabelReleases_Handler,
 		},
 		{
 			MethodName: "Search",

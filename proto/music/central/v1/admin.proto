@@ -518,6 +518,10 @@ message SecondaryTypesEdit {
   repeated string values = 1;
 }
 
+message RecordLabelsEdit {
+  repeated ReleaseRecordLabel values = 1;
+}
+
 message LinksEdit {
   repeated Link values = 1;
 }
@@ -551,6 +555,7 @@ message UpdateReleaseRequest {
   SourcedText description = 11;
   google.protobuf.Duration duration = 12;
   MediaEdit media = 13;
+  RecordLabelsEdit record_labels = 14;
 }
 
 message UpdateReleaseResponse {
