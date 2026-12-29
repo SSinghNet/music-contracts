@@ -78,6 +78,7 @@ message Release {
   MusicBrainzReference musicbrainz = 18;
   repeated NewMusicMention new_music = 19;
   string small_cover_url = 20;
+  repeated ReleaseRecordLabel record_labels = 21;
 }
 
 message ReleaseSummary {
@@ -107,6 +108,11 @@ message ReleaseTag {
   string id = 1;
   string name = 2;
   TagSource source = 3;
+}
+
+message ReleaseRecordLabel {
+  string id = 1;
+  string name = 2;
 }
 
 message NewMusicMention {
@@ -166,6 +172,12 @@ message ArtistSummary {
 }
 
 message Tag {
+  string id = 1;
+  string name = 2;
+  int32 release_count = 3;
+}
+
+message RecordLabel {
   string id = 1;
   string name = 2;
   int32 release_count = 3;

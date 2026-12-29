@@ -2995,6 +2995,179 @@
         "security": []
       }
     },
+    "/v1/record-labels": {
+      "get": {
+        "operationId": "CatalogService_ListRecordLabels",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListRecordLabelsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "RECORD_LABEL_SORT_UNSPECIFIED",
+              "RECORD_LABEL_SORT_NAME",
+              "RECORD_LABEL_SORT_MOST_RELEASES"
+            ],
+            "default": "RECORD_LABEL_SORT_UNSPECIFIED"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "CatalogService"
+        ],
+        "security": []
+      }
+    },
+    "/v1/record-labels/{id}": {
+      "get": {
+        "operationId": "CatalogService_GetRecordLabel",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetRecordLabelResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "CatalogService"
+        ],
+        "security": []
+      }
+    },
+    "/v1/record-labels/{id}/releases": {
+      "get": {
+        "operationId": "CatalogService_ListRecordLabelReleases",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListRecordLabelReleasesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RELEASE_TYPE_UNSPECIFIED",
+                "RELEASE_TYPE_ALBUM",
+                "RELEASE_TYPE_EP",
+                "RELEASE_TYPE_SINGLE",
+                "RELEASE_TYPE_BROADCAST",
+                "RELEASE_TYPE_OTHER",
+                "RELEASE_TYPE_TRACK"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "RELEASE_SORT_UNSPECIFIED",
+              "RELEASE_SORT_NEWEST",
+              "RELEASE_SORT_OLDEST",
+              "RELEASE_SORT_TITLE",
+              "RELEASE_SORT_HIGHEST_SCORE",
+              "RELEASE_SORT_RECENTLY_ADDED"
+            ],
+            "default": "RELEASE_SORT_UNSPECIFIED"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "CatalogService"
+        ],
+        "security": []
+      }
+    },
     "/v1/releases": {
       "get": {
         "operationId": "CatalogService_ListReleases",
@@ -3132,6 +3305,12 @@
             "required": false,
             "type": "integer",
             "format": "int32"
+          },
+          {
+            "name": "record_label_id",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [
@@ -3471,7 +3650,8 @@
                 "SEARCH_TYPE_RELEASE",
                 "SEARCH_TYPE_ARTIST",
                 "SEARCH_TYPE_TAG",
-                "SEARCH_TYPE_LIST"
+                "SEARCH_TYPE_LIST",
+                "SEARCH_TYPE_RECORD_LABEL"
               ]
             },
             "collectionFormat": "multi"
@@ -4836,6 +5016,14 @@
         }
       }
     },
+    "GetRecordLabelResponse": {
+      "type": "object",
+      "properties": {
+        "record_label": {
+          "$ref": "#/definitions/RecordLabel"
+        }
+      }
+    },
     "GetReleaseResponse": {
       "type": "object",
       "properties": {
@@ -5293,6 +5481,44 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/PendingItem"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ListRecordLabelReleasesResponse": {
+      "type": "object",
+      "properties": {
+        "releases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ReleaseSummary"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ListRecordLabelsResponse": {
+      "type": "object",
+      "properties": {
+        "record_labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/RecordLabel"
           }
         },
         "next_page_token": {
@@ -6013,6 +6239,42 @@
         }
       }
     },
+    "RecordLabel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "release_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "RecordLabelSort": {
+      "type": "string",
+      "enum": [
+        "RECORD_LABEL_SORT_UNSPECIFIED",
+        "RECORD_LABEL_SORT_NAME",
+        "RECORD_LABEL_SORT_MOST_RELEASES"
+      ],
+      "default": "RECORD_LABEL_SORT_UNSPECIFIED"
+    },
+    "RecordLabelsEdit": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ReleaseRecordLabel"
+          }
+        }
+      }
+    },
     "RefreshTokenRequest": {
       "type": "object",
       "properties": {
@@ -6117,6 +6379,24 @@
           }
         },
         "small_cover_url": {
+          "type": "string"
+        },
+        "record_labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/ReleaseRecordLabel"
+          }
+        }
+      }
+    },
+    "ReleaseRecordLabel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
           "type": "string"
         }
       }
@@ -6566,6 +6846,17 @@
         "total_lists": {
           "type": "integer",
           "format": "int32"
+        },
+        "record_labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/RecordLabel"
+          }
+        },
+        "total_record_labels": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -6576,7 +6867,8 @@
         "SEARCH_TYPE_RELEASE",
         "SEARCH_TYPE_ARTIST",
         "SEARCH_TYPE_TAG",
-        "SEARCH_TYPE_LIST"
+        "SEARCH_TYPE_LIST",
+        "SEARCH_TYPE_RECORD_LABEL"
       ],
       "default": "SEARCH_TYPE_UNSPECIFIED"
     },
@@ -7024,6 +7316,9 @@
         },
         "media": {
           "$ref": "#/definitions/MediaEdit"
+        },
+        "record_labels": {
+          "$ref": "#/definitions/RecordLabelsEdit"
         }
       }
     },
