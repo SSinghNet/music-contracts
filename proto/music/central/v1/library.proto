@@ -28,6 +28,13 @@ service LibraryService {
     };
   }
 
+  rpc ListRecentReviews(ListRecentReviewsRequest) returns (ListRecentReviewsResponse) {
+    option (google.api.http) = {get: "/v1/reviews"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc MarkListened(MarkListenedRequest) returns (MarkListenedResponse) {
     option (google.api.http) = {put: "/v1/releases/{release_id}/listened"};
   }
@@ -194,6 +201,18 @@ message GetReviewRequest {
 
 message GetReviewResponse {
   Review review = 1;
+}
+
+message ListRecentReviewsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+  int32 page = 3;
+}
+
+message ListRecentReviewsResponse {
+  repeated Review reviews = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message ListReleaseReviewsRequest {
