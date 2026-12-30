@@ -258,6 +258,16 @@ enum PendingKind {
   PENDING_KIND_REVIEW_WITHOUT_SCORE = 3;
 }
 
+enum BackgroundQueueKind {
+  BACKGROUND_QUEUE_KIND_UNSPECIFIED = 0;
+  BACKGROUND_QUEUE_KIND_ARTIST_DETAILS = 1;
+  BACKGROUND_QUEUE_KIND_RELEASE_LABELS = 2;
+  BACKGROUND_QUEUE_KIND_LABEL_DETAILS = 3;
+  BACKGROUND_QUEUE_KIND_COVERS = 4;
+  BACKGROUND_QUEUE_KIND_SMALL_COVERS = 5;
+  BACKGROUND_QUEUE_KIND_ARTIST_PHOTOS = 6;
+}
+
 enum PendingStatus {
   PENDING_STATUS_UNSPECIFIED = 0;
   PENDING_STATUS_RETRYING = 1;
@@ -361,6 +371,14 @@ message User {
 message TopicLag {
   string topic = 1;
   int64 messages = 2;
+}
+
+message BackgroundQueue {
+  BackgroundQueueKind kind = 1;
+  int32 done = 2;
+  int32 waiting = 3;
+  int32 retrying = 4;
+  google.protobuf.Timestamp next_retry_at = 5;
 }
 
 message SourceCount {
@@ -811,6 +829,7 @@ message GetIngestStatusResponse {
   int32 retrying_count = 3;
   int32 escalated_count = 4;
   bool lag_unavailable = 5;
+  repeated BackgroundQueue queues = 6;
 }
 
 message ListScrapeJobsRequest {
