@@ -4668,6 +4668,43 @@
       ],
       "default": "ARTIST_TYPE_UNSPECIFIED"
     },
+    "BackgroundQueue": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/BackgroundQueueKind"
+        },
+        "done": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "waiting": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "retrying": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "next_retry_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "BackgroundQueueKind": {
+      "type": "string",
+      "enum": [
+        "BACKGROUND_QUEUE_KIND_UNSPECIFIED",
+        "BACKGROUND_QUEUE_KIND_ARTIST_DETAILS",
+        "BACKGROUND_QUEUE_KIND_RELEASE_LABELS",
+        "BACKGROUND_QUEUE_KIND_LABEL_DETAILS",
+        "BACKGROUND_QUEUE_KIND_COVERS",
+        "BACKGROUND_QUEUE_KIND_SMALL_COVERS",
+        "BACKGROUND_QUEUE_KIND_ARTIST_PHOTOS"
+      ],
+      "default": "BACKGROUND_QUEUE_KIND_UNSPECIFIED"
+    },
     "ChangePasswordRequest": {
       "type": "object",
       "properties": {
@@ -5001,6 +5038,13 @@
         },
         "lag_unavailable": {
           "type": "boolean"
+        },
+        "queues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/BackgroundQueue"
+          }
         }
       }
     },
