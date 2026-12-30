@@ -746,6 +746,99 @@
         ]
       }
     },
+    "/v1/admin/queue-failures": {
+      "get": {
+        "operationId": "AdminService_ListQueueFailures",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListQueueFailuresResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "BACKGROUND_QUEUE_KIND_UNSPECIFIED",
+              "BACKGROUND_QUEUE_KIND_ARTIST_DETAILS",
+              "BACKGROUND_QUEUE_KIND_RELEASE_LABELS",
+              "BACKGROUND_QUEUE_KIND_LABEL_DETAILS",
+              "BACKGROUND_QUEUE_KIND_COVERS",
+              "BACKGROUND_QUEUE_KIND_SMALL_COVERS",
+              "BACKGROUND_QUEUE_KIND_ARTIST_PHOTOS",
+              "BACKGROUND_QUEUE_KIND_RELEASE_DETAILS"
+            ],
+            "default": "BACKGROUND_QUEUE_KIND_UNSPECIFIED"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
+    "/v1/admin/queue-failures/retry": {
+      "post": {
+        "operationId": "AdminService_RetryQueueFailures",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RetryQueueFailuresResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RetryQueueFailuresRequest"
+            }
+          }
+        ],
+        "tags": [
+          "AdminService"
+        ]
+      }
+    },
     "/v1/admin/record-labels/{id}": {
       "patch": {
         "operationId": "AdminService_UpdateRecordLabel",
@@ -4689,6 +4782,10 @@
         "next_retry_at": {
           "type": "string",
           "format": "date-time"
+        },
+        "failed": {
+          "type": "integer",
+          "format": "int32"
         }
       }
     },
@@ -4701,7 +4798,8 @@
         "BACKGROUND_QUEUE_KIND_LABEL_DETAILS",
         "BACKGROUND_QUEUE_KIND_COVERS",
         "BACKGROUND_QUEUE_KIND_SMALL_COVERS",
-        "BACKGROUND_QUEUE_KIND_ARTIST_PHOTOS"
+        "BACKGROUND_QUEUE_KIND_ARTIST_PHOTOS",
+        "BACKGROUND_QUEUE_KIND_RELEASE_DETAILS"
       ],
       "default": "BACKGROUND_QUEUE_KIND_UNSPECIFIED"
     },
@@ -5622,6 +5720,25 @@
         }
       }
     },
+    "ListQueueFailuresResponse": {
+      "type": "object",
+      "properties": {
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/QueueFailure"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "ListRecordLabelReleasesResponse": {
       "type": "object",
       "properties": {
@@ -6385,6 +6502,36 @@
         }
       }
     },
+    "QueueFailure": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "release_id": {
+          "type": "string"
+        },
+        "artist_id": {
+          "type": "string"
+        },
+        "record_label_id": {
+          "type": "string"
+        },
+        "pending_item_id": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "failed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
     "RecordLabel": {
       "type": "object",
       "properties": {
@@ -6847,6 +6994,32 @@
       }
     },
     "RetryPendingItemsResponse": {
+      "type": "object",
+      "properties": {
+        "retried_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "RetryQueueFailuresRequest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/BackgroundQueueKind"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "all": {
+          "type": "boolean"
+        }
+      }
+    },
+    "RetryQueueFailuresResponse": {
       "type": "object",
       "properties": {
         "retried_count": {
