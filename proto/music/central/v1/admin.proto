@@ -238,6 +238,10 @@ service AdminService {
     option (google.api.http) = {delete: "/v1/admin/users/{id}/login-block"};
   }
 
+  rpc ListReviews(ListReviewsRequest) returns (ListReviewsResponse) {
+    option (google.api.http) = {get: "/v1/admin/reviews"};
+  }
+
   rpc DeleteUserReview(DeleteUserReviewRequest) returns (DeleteUserReviewResponse) {
     option (google.api.http) = {delete: "/v1/admin/reviews/{id}"};
   }
@@ -521,10 +525,20 @@ message RestorePendingItemResponse {
   PendingItem item = 1;
 }
 
+enum MetadataSearchType {
+  METADATA_SEARCH_TYPE_UNSPECIFIED = 0;
+  METADATA_SEARCH_TYPE_ALBUM = 1;
+  METADATA_SEARCH_TYPE_EP = 2;
+  METADATA_SEARCH_TYPE_SINGLE = 3;
+  METADATA_SEARCH_TYPE_TRACK = 4;
+  METADATA_SEARCH_TYPE_ARTIST = 5;
+}
+
 message SearchMetadataRequest {
   string q = 1;
   int32 page_size = 2;
   string page_token = 3;
+  MetadataSearchType type = 4;
 }
 
 message SearchMetadataResponse {
@@ -838,6 +852,19 @@ message LiftLoginBlockRequest {
 }
 
 message LiftLoginBlockResponse {}
+
+message ListReviewsRequest {
+  string q = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+  int32 page = 4;
+}
+
+message ListReviewsResponse {
+  repeated Review reviews = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
 
 message DeleteUserReviewRequest {
   string id = 1;

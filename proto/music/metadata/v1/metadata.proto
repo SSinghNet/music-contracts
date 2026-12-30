@@ -49,6 +49,7 @@ enum EntityType {
   ENTITY_TYPE_UNSPECIFIED = 0;
   ENTITY_TYPE_ARTIST = 1;
   ENTITY_TYPE_RELEASE = 2;
+  ENTITY_TYPE_TRACK = 3;
 }
 
 enum ArtistType {
@@ -262,6 +263,7 @@ message SearchRequest {
   repeated EntityType types = 2;
   int32 page_size = 3;
   string page_token = 4;
+  repeated ReleaseType release_types = 5;
 }
 
 message SearchResponse {
@@ -270,6 +272,8 @@ message SearchResponse {
   repeated ReleaseSummary releases = 3;
   int32 total_releases = 4;
   string next_page_token = 5;
+  repeated ReleaseMatch tracks = 6;
+  int32 total_tracks = 7;
 }
 
 message GetArtistRequest {
