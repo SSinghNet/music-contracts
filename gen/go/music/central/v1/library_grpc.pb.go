@@ -22,6 +22,7 @@ const (
 	LibraryService_PutReview_FullMethodName           = "/music.central.v1.LibraryService/PutReview"
 	LibraryService_DeleteReview_FullMethodName        = "/music.central.v1.LibraryService/DeleteReview"
 	LibraryService_GetReview_FullMethodName           = "/music.central.v1.LibraryService/GetReview"
+	LibraryService_ListRecentReviews_FullMethodName   = "/music.central.v1.LibraryService/ListRecentReviews"
 	LibraryService_MarkListened_FullMethodName        = "/music.central.v1.LibraryService/MarkListened"
 	LibraryService_UnmarkListened_FullMethodName      = "/music.central.v1.LibraryService/UnmarkListened"
 	LibraryService_ListListened_FullMethodName        = "/music.central.v1.LibraryService/ListListened"
@@ -54,6 +55,7 @@ type LibraryServiceClient interface {
 	PutReview(ctx context.Context, in *PutReviewRequest, opts ...grpc.CallOption) (*PutReviewResponse, error)
 	DeleteReview(ctx context.Context, in *DeleteReviewRequest, opts ...grpc.CallOption) (*DeleteReviewResponse, error)
 	GetReview(ctx context.Context, in *GetReviewRequest, opts ...grpc.CallOption) (*GetReviewResponse, error)
+	ListRecentReviews(ctx context.Context, in *ListRecentReviewsRequest, opts ...grpc.CallOption) (*ListRecentReviewsResponse, error)
 	MarkListened(ctx context.Context, in *MarkListenedRequest, opts ...grpc.CallOption) (*MarkListenedResponse, error)
 	UnmarkListened(ctx context.Context, in *UnmarkListenedRequest, opts ...grpc.CallOption) (*UnmarkListenedResponse, error)
 	ListListened(ctx context.Context, in *ListListenedRequest, opts ...grpc.CallOption) (*ListListenedResponse, error)
@@ -111,6 +113,16 @@ func (c *libraryServiceClient) GetReview(ctx context.Context, in *GetReviewReque
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetReviewResponse)
 	err := c.cc.Invoke(ctx, LibraryService_GetReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *libraryServiceClient) ListRecentReviews(ctx context.Context, in *ListRecentReviewsRequest, opts ...grpc.CallOption) (*ListRecentReviewsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRecentReviewsResponse)
+	err := c.cc.Invoke(ctx, LibraryService_ListRecentReviews_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -354,6 +366,7 @@ type LibraryServiceServer interface {
 	PutReview(context.Context, *PutReviewRequest) (*PutReviewResponse, error)
 	DeleteReview(context.Context, *DeleteReviewRequest) (*DeleteReviewResponse, error)
 	GetReview(context.Context, *GetReviewRequest) (*GetReviewResponse, error)
+	ListRecentReviews(context.Context, *ListRecentReviewsRequest) (*ListRecentReviewsResponse, error)
 	MarkListened(context.Context, *MarkListenedRequest) (*MarkListenedResponse, error)
 	UnmarkListened(context.Context, *UnmarkListenedRequest) (*UnmarkListenedResponse, error)
 	ListListened(context.Context, *ListListenedRequest) (*ListListenedResponse, error)
@@ -395,6 +408,9 @@ func (UnimplementedLibraryServiceServer) DeleteReview(context.Context, *DeleteRe
 }
 func (UnimplementedLibraryServiceServer) GetReview(context.Context, *GetReviewRequest) (*GetReviewResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetReview not implemented")
+}
+func (UnimplementedLibraryServiceServer) ListRecentReviews(context.Context, *ListRecentReviewsRequest) (*ListRecentReviewsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRecentReviews not implemented")
 }
 func (UnimplementedLibraryServiceServer) MarkListened(context.Context, *MarkListenedRequest) (*MarkListenedResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method MarkListened not implemented")
@@ -536,6 +552,24 @@ func _LibraryService_GetReview_Handler(srv interface{}, ctx context.Context, dec
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(LibraryServiceServer).GetReview(ctx, req.(*GetReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _LibraryService_ListRecentReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRecentReviewsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(LibraryServiceServer).ListRecentReviews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: LibraryService_ListRecentReviews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(LibraryServiceServer).ListRecentReviews(ctx, req.(*ListRecentReviewsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -972,6 +1006,10 @@ var LibraryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetReview",
 			Handler:    _LibraryService_GetReview_Handler,
+		},
+		{
+			MethodName: "ListRecentReviews",
+			Handler:    _LibraryService_ListRecentReviews_Handler,
 		},
 		{
 			MethodName: "MarkListened",
