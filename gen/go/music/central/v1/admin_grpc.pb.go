@@ -61,6 +61,8 @@ const (
 	AdminService_LiftLoginBlock_FullMethodName            = "/music.central.v1.AdminService/LiftLoginBlock"
 	AdminService_DeleteUserReview_FullMethodName          = "/music.central.v1.AdminService/DeleteUserReview"
 	AdminService_GetIngestStatus_FullMethodName           = "/music.central.v1.AdminService/GetIngestStatus"
+	AdminService_ListQueueFailures_FullMethodName         = "/music.central.v1.AdminService/ListQueueFailures"
+	AdminService_RetryQueueFailures_FullMethodName        = "/music.central.v1.AdminService/RetryQueueFailures"
 	AdminService_ListScrapeJobs_FullMethodName            = "/music.central.v1.AdminService/ListScrapeJobs"
 )
 
@@ -110,6 +112,8 @@ type AdminServiceClient interface {
 	LiftLoginBlock(ctx context.Context, in *LiftLoginBlockRequest, opts ...grpc.CallOption) (*LiftLoginBlockResponse, error)
 	DeleteUserReview(ctx context.Context, in *DeleteUserReviewRequest, opts ...grpc.CallOption) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(ctx context.Context, in *GetIngestStatusRequest, opts ...grpc.CallOption) (*GetIngestStatusResponse, error)
+	ListQueueFailures(ctx context.Context, in *ListQueueFailuresRequest, opts ...grpc.CallOption) (*ListQueueFailuresResponse, error)
+	RetryQueueFailures(ctx context.Context, in *RetryQueueFailuresRequest, opts ...grpc.CallOption) (*RetryQueueFailuresResponse, error)
 	ListScrapeJobs(ctx context.Context, in *ListScrapeJobsRequest, opts ...grpc.CallOption) (*ListScrapeJobsResponse, error)
 }
 
@@ -541,6 +545,26 @@ func (c *adminServiceClient) GetIngestStatus(ctx context.Context, in *GetIngestS
 	return out, nil
 }
 
+func (c *adminServiceClient) ListQueueFailures(ctx context.Context, in *ListQueueFailuresRequest, opts ...grpc.CallOption) (*ListQueueFailuresResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListQueueFailuresResponse)
+	err := c.cc.Invoke(ctx, AdminService_ListQueueFailures_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *adminServiceClient) RetryQueueFailures(ctx context.Context, in *RetryQueueFailuresRequest, opts ...grpc.CallOption) (*RetryQueueFailuresResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RetryQueueFailuresResponse)
+	err := c.cc.Invoke(ctx, AdminService_RetryQueueFailures_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) ListScrapeJobs(ctx context.Context, in *ListScrapeJobsRequest, opts ...grpc.CallOption) (*ListScrapeJobsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListScrapeJobsResponse)
@@ -597,6 +621,8 @@ type AdminServiceServer interface {
 	LiftLoginBlock(context.Context, *LiftLoginBlockRequest) (*LiftLoginBlockResponse, error)
 	DeleteUserReview(context.Context, *DeleteUserReviewRequest) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(context.Context, *GetIngestStatusRequest) (*GetIngestStatusResponse, error)
+	ListQueueFailures(context.Context, *ListQueueFailuresRequest) (*ListQueueFailuresResponse, error)
+	RetryQueueFailures(context.Context, *RetryQueueFailuresRequest) (*RetryQueueFailuresResponse, error)
 	ListScrapeJobs(context.Context, *ListScrapeJobsRequest) (*ListScrapeJobsResponse, error)
 	mustEmbedUnimplementedAdminServiceServer()
 }
@@ -733,6 +759,12 @@ func (UnimplementedAdminServiceServer) DeleteUserReview(context.Context, *Delete
 }
 func (UnimplementedAdminServiceServer) GetIngestStatus(context.Context, *GetIngestStatusRequest) (*GetIngestStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetIngestStatus not implemented")
+}
+func (UnimplementedAdminServiceServer) ListQueueFailures(context.Context, *ListQueueFailuresRequest) (*ListQueueFailuresResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListQueueFailures not implemented")
+}
+func (UnimplementedAdminServiceServer) RetryQueueFailures(context.Context, *RetryQueueFailuresRequest) (*RetryQueueFailuresResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryQueueFailures not implemented")
 }
 func (UnimplementedAdminServiceServer) ListScrapeJobs(context.Context, *ListScrapeJobsRequest) (*ListScrapeJobsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListScrapeJobs not implemented")
@@ -1514,6 +1546,42 @@ func _AdminService_GetIngestStatus_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_ListQueueFailures_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListQueueFailuresRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ListQueueFailures(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ListQueueFailures_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ListQueueFailures(ctx, req.(*ListQueueFailuresRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AdminService_RetryQueueFailures_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetryQueueFailuresRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).RetryQueueFailures(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_RetryQueueFailures_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).RetryQueueFailures(ctx, req.(*RetryQueueFailuresRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_ListScrapeJobs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListScrapeJobsRequest)
 	if err := dec(in); err != nil {
@@ -1706,6 +1774,14 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetIngestStatus",
 			Handler:    _AdminService_GetIngestStatus_Handler,
+		},
+		{
+			MethodName: "ListQueueFailures",
+			Handler:    _AdminService_ListQueueFailures_Handler,
+		},
+		{
+			MethodName: "RetryQueueFailures",
+			Handler:    _AdminService_RetryQueueFailures_Handler,
 		},
 		{
 			MethodName: "ListScrapeJobs",

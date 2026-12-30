@@ -246,6 +246,17 @@ service AdminService {
     option (google.api.http) = {get: "/v1/admin/ingest"};
   }
 
+  rpc ListQueueFailures(ListQueueFailuresRequest) returns (ListQueueFailuresResponse) {
+    option (google.api.http) = {get: "/v1/admin/queue-failures"};
+  }
+
+  rpc RetryQueueFailures(RetryQueueFailuresRequest) returns (RetryQueueFailuresResponse) {
+    option (google.api.http) = {
+      post: "/v1/admin/queue-failures/retry"
+      body: "*"
+    };
+  }
+
   rpc ListScrapeJobs(ListScrapeJobsRequest) returns (ListScrapeJobsResponse) {
     option (google.api.http) = {get: "/v1/admin/scrape-jobs"};
   }
@@ -266,6 +277,7 @@ enum BackgroundQueueKind {
   BACKGROUND_QUEUE_KIND_COVERS = 4;
   BACKGROUND_QUEUE_KIND_SMALL_COVERS = 5;
   BACKGROUND_QUEUE_KIND_ARTIST_PHOTOS = 6;
+  BACKGROUND_QUEUE_KIND_RELEASE_DETAILS = 7;
 }
 
 enum PendingStatus {
@@ -379,6 +391,18 @@ message BackgroundQueue {
   int32 waiting = 3;
   int32 retrying = 4;
   google.protobuf.Timestamp next_retry_at = 5;
+  int32 failed = 6;
+}
+
+message QueueFailure {
+  string id = 1;
+  string name = 2;
+  string release_id = 3;
+  string artist_id = 4;
+  string record_label_id = 5;
+  string pending_item_id = 6;
+  string error = 7;
+  google.protobuf.Timestamp failed_at = 8;
 }
 
 message SourceCount {
@@ -830,6 +854,29 @@ message GetIngestStatusResponse {
   int32 escalated_count = 4;
   bool lag_unavailable = 5;
   repeated BackgroundQueue queues = 6;
+}
+
+message ListQueueFailuresRequest {
+  BackgroundQueueKind kind = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+  int32 page = 4;
+}
+
+message ListQueueFailuresResponse {
+  repeated QueueFailure failures = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message RetryQueueFailuresRequest {
+  BackgroundQueueKind kind = 1;
+  repeated string ids = 2;
+  bool all = 3;
+}
+
+message RetryQueueFailuresResponse {
+  int32 retried_count = 1;
 }
 
 message ListScrapeJobsRequest {
