@@ -59,6 +59,7 @@ const (
 	AdminService_UpdateUser_FullMethodName                = "/music.central.v1.AdminService/UpdateUser"
 	AdminService_DeleteUserPicture_FullMethodName         = "/music.central.v1.AdminService/DeleteUserPicture"
 	AdminService_LiftLoginBlock_FullMethodName            = "/music.central.v1.AdminService/LiftLoginBlock"
+	AdminService_ListReviews_FullMethodName               = "/music.central.v1.AdminService/ListReviews"
 	AdminService_DeleteUserReview_FullMethodName          = "/music.central.v1.AdminService/DeleteUserReview"
 	AdminService_GetIngestStatus_FullMethodName           = "/music.central.v1.AdminService/GetIngestStatus"
 	AdminService_ListQueueFailures_FullMethodName         = "/music.central.v1.AdminService/ListQueueFailures"
@@ -110,6 +111,7 @@ type AdminServiceClient interface {
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*UpdateUserResponse, error)
 	DeleteUserPicture(ctx context.Context, in *DeleteUserPictureRequest, opts ...grpc.CallOption) (*DeleteUserPictureResponse, error)
 	LiftLoginBlock(ctx context.Context, in *LiftLoginBlockRequest, opts ...grpc.CallOption) (*LiftLoginBlockResponse, error)
+	ListReviews(ctx context.Context, in *ListReviewsRequest, opts ...grpc.CallOption) (*ListReviewsResponse, error)
 	DeleteUserReview(ctx context.Context, in *DeleteUserReviewRequest, opts ...grpc.CallOption) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(ctx context.Context, in *GetIngestStatusRequest, opts ...grpc.CallOption) (*GetIngestStatusResponse, error)
 	ListQueueFailures(ctx context.Context, in *ListQueueFailuresRequest, opts ...grpc.CallOption) (*ListQueueFailuresResponse, error)
@@ -525,6 +527,16 @@ func (c *adminServiceClient) LiftLoginBlock(ctx context.Context, in *LiftLoginBl
 	return out, nil
 }
 
+func (c *adminServiceClient) ListReviews(ctx context.Context, in *ListReviewsRequest, opts ...grpc.CallOption) (*ListReviewsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListReviewsResponse)
+	err := c.cc.Invoke(ctx, AdminService_ListReviews_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *adminServiceClient) DeleteUserReview(ctx context.Context, in *DeleteUserReviewRequest, opts ...grpc.CallOption) (*DeleteUserReviewResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteUserReviewResponse)
@@ -619,6 +631,7 @@ type AdminServiceServer interface {
 	UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserResponse, error)
 	DeleteUserPicture(context.Context, *DeleteUserPictureRequest) (*DeleteUserPictureResponse, error)
 	LiftLoginBlock(context.Context, *LiftLoginBlockRequest) (*LiftLoginBlockResponse, error)
+	ListReviews(context.Context, *ListReviewsRequest) (*ListReviewsResponse, error)
 	DeleteUserReview(context.Context, *DeleteUserReviewRequest) (*DeleteUserReviewResponse, error)
 	GetIngestStatus(context.Context, *GetIngestStatusRequest) (*GetIngestStatusResponse, error)
 	ListQueueFailures(context.Context, *ListQueueFailuresRequest) (*ListQueueFailuresResponse, error)
@@ -753,6 +766,9 @@ func (UnimplementedAdminServiceServer) DeleteUserPicture(context.Context, *Delet
 }
 func (UnimplementedAdminServiceServer) LiftLoginBlock(context.Context, *LiftLoginBlockRequest) (*LiftLoginBlockResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method LiftLoginBlock not implemented")
+}
+func (UnimplementedAdminServiceServer) ListReviews(context.Context, *ListReviewsRequest) (*ListReviewsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListReviews not implemented")
 }
 func (UnimplementedAdminServiceServer) DeleteUserReview(context.Context, *DeleteUserReviewRequest) (*DeleteUserReviewResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteUserReview not implemented")
@@ -1510,6 +1526,24 @@ func _AdminService_LiftLoginBlock_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AdminService_ListReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListReviewsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AdminServiceServer).ListReviews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AdminService_ListReviews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AdminServiceServer).ListReviews(ctx, req.(*ListReviewsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AdminService_DeleteUserReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteUserReviewRequest)
 	if err := dec(in); err != nil {
@@ -1766,6 +1800,10 @@ var AdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LiftLoginBlock",
 			Handler:    _AdminService_LiftLoginBlock_Handler,
+		},
+		{
+			MethodName: "ListReviews",
+			Handler:    _AdminService_ListReviews_Handler,
 		},
 		{
 			MethodName: "DeleteUserReview",
