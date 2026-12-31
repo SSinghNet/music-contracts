@@ -91,6 +91,20 @@ service LibraryService {
     };
   }
 
+  rpc ListCharts(ListChartsRequest) returns (ListChartsResponse) {
+    option (google.api.http) = {get: "/v1/charts"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
+  rpc ListChartYears(ListChartYearsRequest) returns (ListChartYearsResponse) {
+    option (google.api.http) = {get: "/v1/chart-years"};
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: {}
+    };
+  }
+
   rpc ListUserCharts(ListUserChartsRequest) returns (ListUserChartsResponse) {
     option (google.api.http) = {get: "/v1/users/{user_id}/charts"};
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
@@ -255,6 +269,35 @@ message ListUserReviewsResponse {
   repeated Review reviews = 1;
   string next_page_token = 2;
   int32 total_size = 3;
+}
+
+message AverageChartEntry {
+  int32 rank = 1;
+  ReleaseSummary release = 2;
+  double average_score = 3;
+  int32 review_count = 4;
+}
+
+message ListChartsRequest {
+  int32 year = 1;
+  ChartKind kind = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+  int32 page = 5;
+}
+
+message ListChartsResponse {
+  repeated AverageChartEntry entries = 1;
+  string next_page_token = 2;
+  int32 total_size = 3;
+}
+
+message ListChartYearsRequest {
+  ChartKind kind = 1;
+}
+
+message ListChartYearsResponse {
+  repeated int32 years = 1;
 }
 
 message ListUserChartsRequest {

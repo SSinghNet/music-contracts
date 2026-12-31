@@ -2048,6 +2048,107 @@
         "security": []
       }
     },
+    "/v1/chart-years": {
+      "get": {
+        "operationId": "LibraryService_ListChartYears",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListChartYearsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "CHART_KIND_UNSPECIFIED",
+              "CHART_KIND_ALBUM",
+              "CHART_KIND_TRACK"
+            ],
+            "default": "CHART_KIND_UNSPECIFIED"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ],
+        "security": []
+      }
+    },
+    "/v1/charts": {
+      "get": {
+        "operationId": "LibraryService_ListCharts",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListChartsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "CHART_KIND_UNSPECIFIED",
+              "CHART_KIND_ALBUM",
+              "CHART_KIND_TRACK"
+            ],
+            "default": "CHART_KIND_UNSPECIFIED"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "LibraryService"
+        ],
+        "security": []
+      }
+    },
     "/v1/lists": {
       "post": {
         "operationId": "LibraryService_CreateList",
@@ -4871,6 +4972,26 @@
       ],
       "default": "ARTIST_TYPE_UNSPECIFIED"
     },
+    "AverageChartEntry": {
+      "type": "object",
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "release": {
+          "$ref": "#/definitions/ReleaseSummary"
+        },
+        "average_score": {
+          "type": "number",
+          "format": "double"
+        },
+        "review_count": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
     "BackgroundQueue": {
       "type": "object",
       "properties": {
@@ -5620,6 +5741,37 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/ArtistSummary"
+          }
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "total_size": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ListChartYearsResponse": {
+      "type": "object",
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "ListChartsResponse": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/AverageChartEntry"
           }
         },
         "next_page_token": {
