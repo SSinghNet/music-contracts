@@ -38,10 +38,7 @@ jobs:
       - name: Check formatting
         run: go tool -modfile=tools/go.mod buf format -d --exit-code
       - name: Check for breaking changes
-        run: |
-          if git cat-file -e "$BASE_REF:buf.yaml" 2>/dev/null; then
-            go tool -modfile=tools/go.mod buf breaking --against ".git#ref=$BASE_REF"
-          fi
+        run: go tool -modfile=tools/go.mod buf breaking --against ".git#ref=$BASE_REF"
       - name: Check generated code
         run: |
           go tool -modfile=tools/go.mod buf generate
