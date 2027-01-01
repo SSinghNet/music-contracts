@@ -1876,6 +1876,7 @@ type Review struct {
 	TextMarkdown  string                 `protobuf:"bytes,5,opt,name=text_markdown,json=textMarkdown,proto3" json:"text_markdown,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	TextCut       bool                   `protobuf:"varint,8,opt,name=text_cut,json=textCut,proto3" json:"text_cut,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1957,6 +1958,13 @@ func (x *Review) GetUpdatedAt() *timestamppb.Timestamp {
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *Review) GetTextCut() bool {
+	if x != nil {
+		return x.TextCut
+	}
+	return false
 }
 
 type List struct {
@@ -2287,7 +2295,7 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +
 	"\fdisplay_name\x18\x03 \x01(\tR\vdisplayName\x12\x1f\n" +
 	"\vpicture_url\x18\x04 \x01(\tR\n" +
-	"pictureUrl\"\xb8\x02\n" +
+	"pictureUrl\"\xd3\x02\n" +
 	"\x06Review\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x121\n" +
 	"\x04user\x18\x02 \x01(\v2\x1d.music.central.v1.UserSummaryR\x04user\x12:\n" +
@@ -2297,7 +2305,8 @@ const file_music_central_v1_types_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xdd\x02\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x19\n" +
+	"\btext_cut\x18\b \x01(\bR\atextCut\"\xdd\x02\n" +
 	"\x04List\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x121\n" +
 	"\x04user\x18\x02 \x01(\v2\x1d.music.central.v1.UserSummaryR\x04user\x12\x12\n" +
